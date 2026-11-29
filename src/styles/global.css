@@ -291,6 +291,12 @@ h1, h2, h3, p { margin: 0; }
 .seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 .seg.wide { display: grid; grid-template-columns: 1fr 1fr; }
 .calc-input .seg button { padding: 4px 10px; font-size: 15px; }
+.customs-item { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.customs-item .field { padding: 9px 11px; font-size: 14px; }
+.customs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.customs-suffix { display: flex; align-items: center; gap: 4px; color: var(--text-2); }
+.customs-suffix input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; outline: none; font-variant-numeric: tabular-nums; }
+.customs-kv > div { grid-template-columns: 80px minmax(0, 1fr); }
 .modal-back { position: fixed; inset: 0; z-index: 90; background: rgba(15, 20, 28, 0.45); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.15s ease-out; }
 .modal { width: 100%; max-width: var(--maxw); max-height: 92dvh; background: var(--bg); border-radius: 22px 22px 0 0; display: flex; flex-direction: column; animation: up 0.2s ease-out; padding-bottom: env(safe-area-inset-bottom); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; font-size: 16px; }

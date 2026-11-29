@@ -11,7 +11,7 @@ export const trip: Trip = {
   startDate: '2027-01-22',
   endDate: '2027-01-24',
   members: ['조수빈', '이지연', '안광의'],
-  updatedAt: '2026-11-26 22:00',
+  updatedAt: '2026-11-29 14:38',
 
   flights: [
     {
@@ -145,7 +145,7 @@ export const trip: Trip = {
           title: '점심 — 함바그',
           status: 'confirmed',
           places: ['hikiniku'],
-          note: '예약 방식 미정: 12/1 우선 티켓 vs 1/15 자정 무료 일반 예약',
+          note: '12/1 유료 우선 티켓으로 예약 확정(3인 합의) — 조수빈 님이 12/1 오픈 시 온라인 사전 카드 결제로 진행',
         },
         {
           id: 'd2-taxfree',
@@ -153,6 +153,7 @@ export const trip: Trip = {
           title: '면세 일괄 쇼핑 (~15:00)',
           status: 'candidate',
           places: ['iwataya'],
+          note: '귀국 시 입국 관세 예상액은 정보 탭 "입국 관세 계산기"로 확인 (면세 한도 800달러)',
         },
         {
           id: 'd2-route',
@@ -237,15 +238,14 @@ export const trip: Trip = {
   ],
 
   todos: [
-    { id: 't1', date: '2026-12-01', title: '히키니쿠 토 코메 우선 티켓 오픈 — 구매 여부 결정', url: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve' },
+    { id: 't1', date: '2026-12-01', title: '히키니쿠 토 코메 우선 티켓 오픈 — 조수빈 님 결제·예약 (3인 1/23 12:00)', note: '완료 후 예약 결과·취소 규정 공유', url: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve' },
     { id: 't2', date: '2026-12-19', title: '니쿠이치 야쿠인점 예약 오픈', url: 'https://tablecheck.com/ko/nikuichi-yakuin/reserve' },
-    { id: 't3', date: '2027-01-15T00:00', title: '히키니쿠 토 코메 무료 일반 예약 오픈 (자정)', url: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve' },
     { id: 't5', date: '2027-01-21T23:59', title: 'APA 호텔 무료 취소 마감', note: '이후 취소 시 100% 부과' },
   ],
 
   risks: [
     '야구라 카츠동(やぐら): 구글맵상 임시 휴업 표시 — 1월 중순 재개 여부 재확인',
-    '히키니쿠 토 코메 예약 방식(우선 티켓 vs 일반 예약) 결정',
+    '히키니쿠 토 코메 12/1 우선 티켓 예약 결과 확인 — 예약 완료·취소 규정 공유받아 반영',
     '1/23 1차 스시는 워크인 — 키타로 스시 대기 길면 2·3·4순위로 전환, 아카탄 지각 자동 취소라 19:45까지 1차 종료',
   ],
 
@@ -265,10 +265,12 @@ export const trip: Trip = {
     { title: '숙박세', body: '1인 1박 200엔, 3인 2박 총 1,200엔 — 호텔 현장 납부' },
     { title: '면세', body: '세전 5,000엔 이상 구매 시 면세. 2026-11-01부터 공항에서 환급 확인 절차가 생겨 귀국일 12:00 공항 도착 목표' },
     { title: '공항 ↔ 하카타역', body: '지하철 공항선은 국내선역 출발이라 국제선에선 셔틀/버스 환승 필요. 짐 많으면 택시(약 15–20분)가 편함' },
+    { title: '입국 관세', body: '1인 면세 한도 800달러(주류·담배·향수 별도). 초과하면 자진신고 시 관세 30% 경감 — 아래 관세 계산기로 미리 확인' },
     { title: '위탁수하물', body: '진에어 15kg 포함 — 면세 쇼핑 후 무게 체크' },
   ],
 
   links: [
+    { title: '관세계산기 원본 (미니의 일본 관세 계산기)', url: 'https://shimmering-parfait-fcae49.netlify.app/' },
     { title: 'Visit Japan Web (입국 수속)', url: 'https://www.vjw.digital.go.jp/' },
     { title: '진에어 예약 조회', url: 'https://www.jinair.com/' },
     { title: '후쿠오카 공항 국제선', url: 'https://www.fukuoka-airport.jp/ko/' },

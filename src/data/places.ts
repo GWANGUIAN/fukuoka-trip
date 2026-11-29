@@ -182,7 +182,7 @@ export const places: Place[] = [
     reserveUrl: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve',
     reservation: {
       required: true,
-      note: '무료 예약: 7일 전 자정 선착순 / 우선 티켓(1,000엔): 매월 1일 다음달 말까지 오픈',
+      note: '12/1 유료 우선 티켓으로 예약(3인, 온라인 사전 카드 결제) — 무료 일반 예약(7일 전 자정)은 우선 티켓 매진 시 미오픈 위험',
     },
     memo: '함바그 정식. 당일 취소 100%, 1–7일 전 취소 500엔',
   },

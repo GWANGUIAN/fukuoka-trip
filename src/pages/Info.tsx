@@ -1,6 +1,7 @@
-import { ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Smartphone } from 'lucide-react';
+import { ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone } from 'lucide-react';
 import { trip } from '../data/trip';
 import { YenCalculator } from '../components/YenCalculator';
+import { CustomsCalculator } from '../components/CustomsCalculator';
 import { TranslateCard } from '../components/Translate';
 
 export function Info() {
@@ -19,6 +20,11 @@ export function Info() {
       <section>
         <h2 className="section-title"><JapaneseYen size={16} /> 엔화 계산기 · 면세 체크</h2>
         <YenCalculator />
+      </section>
+
+      <section id="customs">
+        <h2 className="section-title"><Plane size={16} /> 입국 관세 계산기</h2>
+        <CustomsCalculator />
       </section>
 
       <section>
