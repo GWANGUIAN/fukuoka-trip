@@ -5,7 +5,7 @@ import pngToIco from 'png-to-ico';
 import { writeFile } from 'node:fs/promises';
 
 const SRC = 'assets/icon-only.png';
-const BG = '#FAF7F2';
+const BG = '#162F4B';
 
 const out = [
   ['public/favicon-32.png', 32],
@@ -30,3 +30,7 @@ console.log('✔ public/maskable-512.png');
 const icoSizes = await Promise.all([16, 32, 48].map((s) => sharp(SRC).resize(s, s).png().toBuffer()));
 await writeFile('public/favicon.ico', await pngToIco(icoSizes));
 console.log('✔ public/favicon.ico');
+
+// Android notification badges use only the alpha channel.
+await sharp('assets/icon-foreground.png').trim().resize(72, 72, { fit: 'contain', background: '#0000' })
+  .png().toFile('public/notification-badge.png');

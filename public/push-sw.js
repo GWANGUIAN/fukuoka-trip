@@ -11,7 +11,7 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(data.title || '후쿠오카 여행', {
       body: data.body || '',
       icon: base + 'pwa-192.png',
-      badge: base + 'favicon-32.png',
+      badge: base + 'notification-badge.png',
       tag: data.tag,
       data: { url: data.url || base },
     }),
