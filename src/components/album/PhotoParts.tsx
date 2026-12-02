@@ -29,7 +29,7 @@ export function UploadButton({ ctx, label = '사진 올리기', className = 'btn
   );
 }
 
-/** 업로드 진행 상태 한 줄 */
+/** 업로드 진행 상태: 어느 화면에서 올려도 보이게 하단 탭 위에 띄운다 */
 export function UploadStatus() {
   const jobs = useUploadJobs();
   if (jobs.length === 0) return null;
@@ -37,7 +37,7 @@ export function UploadStatus() {
   const done = jobs.filter((j) => j.status === 'done').length;
   const failed = jobs.filter((j) => j.status === 'fail');
   return (
-    <div className="card small stack" style={{ gap: 6 }}>
+    <div className="upload-toast card small stack" role="status">
       {active > 0 && (
         <div className="row">
           <span className="spinner" /> 사진 올리는 중 {done}/{done + active}

@@ -44,6 +44,7 @@ src/
                    Translate(TranslateButton/TranslateCard) · album/(Album, PhotoParts: Upload·Thumbs·Lightbox, ItemPhotos)
                    wallet/(Wallet, ExpenseForm)
   pages/           Home · Schedule · MapPage · Checklist · Together(?tab=album|wallet) · Info
+  App.tsx          라우트 · ScrollToTop(탭 이동 시 맨 위) · ErrorBoundary(지도 인증 실패 등 오류 자동 복구) · UploadStatus(전역 업로드 토스트)
   main.tsx         PWA 자동 업데이트 등록 + 앱(Capacitor)에서 target=_blank 링크 처리
   styles/global.css 디자인 토큰(라이트/다크) + 전체 스타일
 worker/            Cloudflare Worker (별도 package, wrangler.toml)
@@ -70,8 +71,8 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 
 ## 화면별 기능
 - **홈**: 히어로(D-day / 여행 중엔 DAY N / 끝!), 여행 중 "오늘 일정" 카드(남은 시간 비 소식), 일자별 카드(날씨 칩 최고/최저), 항공편, 숙소 카드(상태·details·notes·지도 버튼), 다가오는 할 일, `pending` 일정만 모은 "아직 조율 중"(없으면 숨김), 마지막 업데이트.
-- **일정**: DAY 탭(`?day=N`, 여행 당일엔 오늘 자동 선택), 날씨·옷차림 줄, 타임라인, 직전 일정 마지막 장소 → 이번 첫 장소 이동, 장소 간 이동, 대안 접기, 워크인 후보, 현재 시각 하이라이트(1분 갱신), 영업 배지(당일 = 지금 기준 live, 그 외 = 일정 HH:MM 기준 plan), 로그인 시 일정별 사진 줄·업로드, 제외 목록.
-- **함께**: 초대 코드 + 멤버 선택 로그인(AuthGate). 앨범(일자→일정별 그리드, 라이트박스 스와이프·원본·내 사진 삭제) / 지갑(표시 통화 ₩/¥, 3인 공통 환율 `settings.rate`, 총비용·인당, 송금 목록 100원 반올림, 분류별, 일자별 목록). 사전 정산분(`settled=1`, category `prepaid` — 항공·호텔)은 총비용에만 포함, 수정·삭제 불가. 장소 상세 "지출 추가" → `/together?tab=wallet&add=<placeId>&day=N`.
+- **일정**: DAY 탭(`?day=N`, 여행 당일엔 오늘 자동 선택), 날씨·옷차림 줄, 타임라인, 직전 일정 마지막 장소 → 이번 첫 장소 이동, 장소 간 이동, 대안 접기, 워크인 후보, 현재 시각 하이라이트(1분 갱신, 진입 시 현재 일정으로 스크롤), 영업 배지(당일 = 지금 기준 live, 그 외 = 일정 HH:MM 기준 plan), 로그인 시 일정별 사진 줄·업로드, 제외 목록.
+- **함께**: 초대 코드 + 멤버 선택 로그인(AuthGate). 앨범(모아보기 = 일자별 3열 갤러리·촬영 시각 순·전체 이어 넘기기 / 일정별 그리드, 보기 방식 `fk-album-view` 저장, 올린 사람 필터, 라이트박스 스와이프·원본·내 사진 삭제) / 지갑(표시 통화 ₩/¥, 3인 공통 환율 `settings.rate`, 총비용·인당, 송금 목록 100원 반올림, 분류별, 일자별 목록). 사전 정산분(`settled=1`, category `prepaid` — 항공·호텔)은 총비용에만 포함, 수정·삭제 불가. 장소 상세 "지출 추가" → `/together?tab=wallet&add=<placeId>&day=N`.
 - **지도**: 날짜 필터, 일자 색 번호 핀(AdvancedMarker)·폴리라인, fitBounds, 권역별 목록, 바텀시트. API 키 없으면 목록+외부 링크로 fallback.
 - **체크**: 푸시 알림 켜기 카드(PushCard: 켜기·테스트·끄기, 아이폰 비설치·APK·차단 안내), 예약 오픈 D-day + 🔔 남은 알림 시각, risks, packing 체크(localStorage).
 - **정보**: 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(기본 9.3원/엔, 저장됨, 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.

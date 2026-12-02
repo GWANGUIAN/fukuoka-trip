@@ -126,8 +126,11 @@ export function Schedule() {
     [todayDay, day, current, tick],
   );
 
+  // 여행 당일에는 지금 일정에서 시작 (첫 일정이면 날씨 줄까지 보이게 맨 위). 1분 갱신 때는 움직이지 않는다
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const now = document.querySelector('.tl-item.now');
+    if (now && now.previousElementSibling) now.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
   }, [day]);
 
   return (
