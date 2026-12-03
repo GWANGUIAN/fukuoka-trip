@@ -238,7 +238,7 @@ export const trip: Trip = {
   ],
 
   todos: [
-    { id: 't2', date: '2026-12-19', title: '니쿠이치 야쿠인점 예약 오픈', url: 'https://tablecheck.com/ko/nikuichi-yakuin/reserve' },
+    { id: 't2', date: '2026-12-19', title: '니쿠이치 야쿠인점 예약 오픈', url: 'https://www.tablecheck.com/ko/yakiniku-nikuichi/reserve' },
     { id: 't6', date: '2027-01-15', title: '히키니쿠 토 코메 무료 취소 마감 — 일정 변경 여부 확정', note: '1/16부터 우선 티켓 대금(1인 ¥1,000) 환불 불가', url: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve' },
     { id: 't5', date: '2027-01-21T23:59', title: 'APA 호텔 무료 취소 마감', note: '이후 취소 시 100% 부과' },
   ],

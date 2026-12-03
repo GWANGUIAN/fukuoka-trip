@@ -376,7 +376,7 @@ export const places: Place[] = [
     area: 'yakuin',
     lat: 33.5821,
     lng: 130.3993,
-    reserveUrl: 'https://tablecheck.com/ko/nikuichi-yakuin/reserve',
+    reserveUrl: 'https://www.tablecheck.com/ko/yakiniku-nikuichi/reserve',
     reservation: { required: true, note: '12/19 예약 오픈 예정' },
   },
 
