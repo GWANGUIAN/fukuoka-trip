@@ -11,7 +11,7 @@ export const trip: Trip = {
   startDate: '2027-01-22',
   endDate: '2027-01-24',
   members: ['조수빈', '이지연', '안광의'],
-  updatedAt: '2026-11-29 14:38',
+  updatedAt: '2026-12-03 19:15',
 
   flights: [
     {
@@ -143,9 +143,9 @@ export const trip: Trip = {
           id: 'd2-lunch',
           time: '12:00',
           title: '점심 — 함바그',
-          status: 'confirmed',
+          status: 'booked',
           places: ['hikiniku'],
-          note: '12/1 유료 우선 티켓으로 예약 확정(3인 합의) — 조수빈 님이 12/1 오픈 시 온라인 사전 카드 결제로 진행',
+          note: '12:00 성인 3명 · 우선 티켓(조수빈 님 카드 사전 결제) · 10분 이상 지각 시 취소 — 11:45~11:55 도착 · 추가 음료·사이드는 현금 불가(카드·교통카드 준비)',
         },
         {
           id: 'd2-taxfree',
@@ -238,14 +238,15 @@ export const trip: Trip = {
   ],
 
   todos: [
-    { id: 't1', date: '2026-12-01', title: '히키니쿠 토 코메 우선 티켓 오픈 — 조수빈 님 결제·예약 (3인 1/23 12:00)', note: '완료 후 예약 결과·취소 규정 공유', url: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve' },
     { id: 't2', date: '2026-12-19', title: '니쿠이치 야쿠인점 예약 오픈', url: 'https://tablecheck.com/ko/nikuichi-yakuin/reserve' },
+    { id: 't6', date: '2027-01-15', title: '히키니쿠 토 코메 무료 취소 마감 — 일정 변경 여부 확정', note: '1/16부터 우선 티켓 대금(1인 ¥1,000) 환불 불가', url: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve' },
     { id: 't5', date: '2027-01-21T23:59', title: 'APA 호텔 무료 취소 마감', note: '이후 취소 시 100% 부과' },
   ],
 
   risks: [
     '야구라 카츠동(やぐら): 구글맵상 임시 휴업 표시 — 1월 중순 재개 여부 재확인',
-    '히키니쿠 토 코메 12/1 우선 티켓 예약 결과 확인 — 예약 완료·취소 규정 공유받아 반영',
+    '1/23 12:00 히키니쿠 토 코메는 기장·대기 기준 시간 — 10분 이상 지각 시 취소라 12:00 전 도착',
+    '히키니쿠 토 코메 예약 번호·실결제 영수증·좌석/코스 세부는 아직 미공유 — 받으면 정산·일정에 반영',
     '1/23 1차 스시는 워크인 — 키타로 스시 대기 길면 2·3·4순위로 전환, 아카탄 지각 자동 취소라 19:45까지 1차 종료',
   ],
 

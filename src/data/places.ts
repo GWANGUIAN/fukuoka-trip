@@ -182,9 +182,9 @@ export const places: Place[] = [
     reserveUrl: 'https://www.tablecheck.com/shops/hikinikutocome-imaizumi/reserve',
     reservation: {
       required: true,
-      note: '12/1 유료 우선 티켓으로 예약(3인, 온라인 사전 카드 결제) — 무료 일반 예약(7일 전 자정)은 우선 티켓 매진 시 미오픈 위험',
+      note: '1/23(토) 12:00 성인 3명 예약완료 · 우선 티켓(조수빈 님 카드 사전 결제) · 1/15까지 무료 취소, 1/16부터 우선 티켓 대금(1인 ¥1,000) 환불 불가 · 전날~7일 전 취소 시 정식대 중 ¥500 · 당일 취소 100%',
     },
-    memo: '함바그 정식. 당일 취소 100%, 1–7일 전 취소 500엔',
+    memo: '함바그 정식 · 12:00은 기장·대기 기준(10분 이상 지각 시 취소) · 매장 내 추가 음료·사이드는 완전 캐시리스(현금 불가)',
   },
   {
     id: 'iwataya',
