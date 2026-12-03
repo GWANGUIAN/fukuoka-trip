@@ -2,6 +2,7 @@ import { Clock, Info, Ticket, CalendarX } from 'lucide-react';
 import type { Place } from '../data/types';
 import { BlogLinks, PlaceActions } from './PlaceActions';
 import { PlaceExtras } from './PlaceExtras';
+import { StampAction } from './StampAction';
 
 export function PlaceDetail({ place, showPhotos = false }: { place: Place; showPhotos?: boolean }) {
   return (
@@ -21,6 +22,7 @@ export function PlaceDetail({ place, showPhotos = false }: { place: Place; showP
       )}
       <BlogLinks place={place} />
       <PlaceActions place={place} />
+      <StampAction placeId={place.id} />
       <PlaceExtras place={place} showPhotos={showPhotos} />
     </div>
   );

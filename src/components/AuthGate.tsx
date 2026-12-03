@@ -33,7 +33,7 @@ export function AuthGate({ children, compact = false }: { children: ReactNode; c
       <div className="row" style={{ fontWeight: 700 }}>
         <KeyRound size={16} /> 우리끼리 쓰는 기능이에요
       </div>
-      {!compact && <div className="small muted">사진·지갑·번역은 초대 코드로 한 번만 로그인하면 이 기기에서 계속 쓸 수 있어요.</div>}
+      {!compact && <div className="small muted">사진·지갑·번역·스탬프는 초대 코드로 한 번만 로그인하면 이 기기에서 계속 쓸 수 있어요.</div>}
       <div className="xs faint">나는 누구?</div>
       <div className="chips" style={{ flexWrap: 'wrap' }}>
         {trip.members.map((m) => (

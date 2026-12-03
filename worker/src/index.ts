@@ -4,6 +4,7 @@ import { HttpError, corsHeaders, json, withCors, type Env } from './http';
 import { deletePhoto, listPhotos, serveImage, uploadPhoto } from './photos';
 import { translate } from './translate';
 import { pushKey, runCron, subscribe, testPush, unsubscribe } from './notify';
+import { earnStamp, listStamps } from './stamps';
 
 async function route(req: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(req.url);
@@ -19,6 +20,8 @@ async function route(req: Request, env: Env): Promise<Response> {
   const member = await requireMember(req, env);
 
   if (m === 'GET' && pathname === '/me') return json({ member });
+  if (m === 'GET' && pathname === '/stamps') return listStamps(env);
+  if (m === 'POST' && pathname === '/stamps') return earnStamp(req, env, member);
 
   if (seg[0] === 'expenses') {
     if (seg.length === 1 && m === 'GET') return listExpenses(env);
