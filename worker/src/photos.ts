@@ -13,6 +13,12 @@ interface PhotoRow {
   place_id: string | null;
   taken_at: string | null;
   caption: string | null;
+  location_name: string | null;
+  location_source: string | null;
+  google_place_id: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  tags: string | null;
   w: number | null;
   h: number | null;
   thumb_key: string;
@@ -28,6 +34,12 @@ interface PhotoMeta {
   placeId?: string | null;
   takenAt?: string | null;
   caption?: string | null;
+  locationName?: string | null;
+  locationSource?: string | null;
+  googlePlaceId?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  tags?: string[];
   w?: number;
   h?: number;
 }
@@ -44,6 +56,12 @@ async function toApi(req: Request, env: Env, r: PhotoRow) {
     placeId: r.place_id,
     takenAt: r.taken_at,
     caption: r.caption,
+    locationName: r.location_name,
+    locationSource: r.location_source,
+    googlePlaceId: r.google_place_id,
+    latitude: r.latitude,
+    longitude: r.longitude,
+    tags: JSON.parse(r.tags || '[]'),
     w: r.w,
     h: r.h,
     origName: r.orig_name,
@@ -95,9 +113,10 @@ export async function uploadPhoto(req: Request, env: Env, member: string) {
     await env.PHOTOS.put(origKey, orig.stream(), { httpMetadata: { contentType: orig.type } });
   }
   const str = (v: unknown, n: number) => (typeof v === 'string' && v ? v.slice(0, n) : null);
+  const details = normalizeDetails(meta);
   await env.DB.prepare(
-    `INSERT INTO photos (id, member, day, item_id, place_id, taken_at, caption, w, h, thumb_key, orig_key, orig_name, orig_size, created_at)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)`,
+    `INSERT INTO photos (id, member, day, item_id, place_id, taken_at, caption, w, h, thumb_key, orig_key, orig_name, orig_size, created_at, location_name, location_source, google_place_id, latitude, longitude, tags)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20)`,
   )
     .bind(
       id,
@@ -114,10 +133,37 @@ export async function uploadPhoto(req: Request, env: Env, member: string) {
       orig instanceof File ? orig.name.slice(0, 120) : null,
       orig instanceof File ? orig.size : null,
       nowIso(),
+      details.name, details.source, details.googleId, details.latitude, details.longitude, details.tags,
     )
     .run();
   const row = await env.DB.prepare('SELECT * FROM photos WHERE id = ?1').bind(id).first<PhotoRow>();
   return json(await toApi(req, env, row!), 201);
+}
+
+
+function normalizeDetails(meta: PhotoMeta) {
+  const str = (v: unknown, n: number) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null;
+  const source = ['manual', 'gps', 'google', 'existing'].includes(meta.locationSource ?? '') ? meta.locationSource : null;
+  const latitude = typeof meta.latitude === 'number' && Number.isFinite(meta.latitude) && Math.abs(meta.latitude) <= 90 ? meta.latitude : null;
+  const longitude = typeof meta.longitude === 'number' && Number.isFinite(meta.longitude) && Math.abs(meta.longitude) <= 180 ? meta.longitude : null;
+  const tags = Array.isArray(meta.tags) ? [...new Set(meta.tags.filter((v): v is string => typeof v === 'string').map(v => v.trim().replace(/^#+/, '').slice(0, 30)).filter(Boolean))].slice(0, 20) : [];
+  return { source, name: meta.googlePlaceId ? null : str(meta.locationName, 120), googleId: source === 'google' || source === 'gps' ? str(meta.googlePlaceId, 256) : null, latitude: source === 'google' ? null : latitude, longitude: source === 'google' ? null : longitude, tags: JSON.stringify(tags), caption: str(meta.caption, 200), placeId: str(meta.placeId, 64) };
+}
+
+async function saveDetails(env: Env, id: string, meta: PhotoMeta) {
+  const d = normalizeDetails(meta);
+  await env.DB.prepare('UPDATE photos SET place_id = ?1, caption = ?2, location_name = ?3, location_source = ?4, google_place_id = ?5, latitude = ?6, longitude = ?7, tags = ?8 WHERE id = ?9')
+    .bind(d.placeId, d.caption, d.name, d.source, d.googleId, d.latitude, d.longitude, d.tags, id).run();
+}
+
+export async function updatePhoto(req: Request, env: Env, id: string, member: string) {
+  const row = await env.DB.prepare('SELECT * FROM photos WHERE id = ?1').bind(id).first<PhotoRow>();
+  if (!row) throw new HttpError(404, '사진이 없어요');
+  if (row.member !== member) throw new HttpError(403, '올린 사람만 수정할 수 있어요');
+  const meta = await req.json<PhotoMeta>().catch(() => { throw new HttpError(400, '입력 형식이 잘못됐어요'); });
+  await saveDetails(env, id, meta);
+  const updated = await env.DB.prepare('SELECT * FROM photos WHERE id = ?1').bind(id).first<PhotoRow>();
+  return json(await toApi(req, env, updated!));
 }
 
 export async function deletePhoto(env: Env, id: string, member: string) {

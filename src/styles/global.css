@@ -466,3 +466,15 @@ h1, h2, h3, p { margin: 0; }
 .home-weather-range { font-size: 12px; line-height: 1.5; color: var(--text-2); white-space: nowrap; }
 .home-weather > svg:last-child { flex: none; color: var(--text-3); }
 .home-weather:focus-visible { outline: 3px solid var(--st-booked); outline-offset: 3px; }
+
+.photo-editor-backdrop { position: fixed; inset: 0; z-index: 1100; background: #0009; display: flex; justify-content: center; align-items: end; }
+.photo-editor { width: min(100%, 520px); max-height: 92dvh; overflow-y: auto; padding: 20px; display: grid; gap: 16px; border-radius: 20px 20px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.photo-label { display: grid; gap: 6px; font-weight: 650; font-size: 14px; }
+.photo-editor input, .photo-editor select, .photo-editor textarea, .photo-label select { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface-2); font: inherit; }
+.photo-editor .chips { max-height: 120px; overflow: auto; }
+.place-result { display: grid; text-align: left; gap: 3px; padding: 10px; border-radius: 10px; background: var(--surface-2); }
+.google-attribution { width: 70px; height: auto; object-fit: contain; background: white; padding: 3px; }
+.google-attribution.inline { display: inline-block; width: 55px; vertical-align: middle; margin-left: 5px; }
+
+.photo-map-pin { width: 38px; height: 38px; border: 3px solid white; border-radius: 50%; overflow: hidden; box-shadow: 0 2px 7px #0007; }
+.photo-map-pin img { width: 100%; height: 100%; object-fit: cover; }

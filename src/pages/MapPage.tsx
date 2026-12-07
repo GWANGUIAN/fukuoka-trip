@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { APIProvider, AdvancedMarker, Map, useMap } from '@vis.gl/react-google-maps';
+import { APIProvider, AdvancedMarker, Map, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { MapPinOff, Route, X } from 'lucide-react';
 import { trip } from '../data/trip';
 import { placeMap } from '../data/places';
 import type { Place } from '../data/types';
 import { MAP_ID, MAPS_KEY, routeUrl } from '../lib/maps';
 import { AREA_LABEL, CATEGORY_LABEL, DAY_HEX } from '../lib/labels';
+import { usePhotos, type Photo } from '../lib/photos';
+import { Lightbox } from '../components/album/PhotoParts';
 import { PlaceDetail } from '../components/PlaceDetail';
 import { PlaceRow } from '../components/PlaceRow';
 import { CategoryIcon } from '../components/CategoryIcon';
@@ -81,7 +83,27 @@ function FitBounds({ pins }: { pins: Pin[] }) {
   return null;
 }
 
+
+function PhotoPin({ photo, onSelect }: { photo: Photo; onSelect: () => void }) {
+  const lib = useMapsLibrary('places');
+  const [googleLocation, setGoogleLocation] = useState<google.maps.LatLngLiteral | null>(null);
+  useEffect(() => {
+    let live = true;
+    setGoogleLocation(null);
+    if (lib && photo.googlePlaceId && (photo.latitude == null || photo.longitude == null)) {
+      const place = new lib.Place({ id: photo.googlePlaceId });
+      place.fetchFields({ fields: ['location'] }).then(() => { if (live && place.location) setGoogleLocation({ lat: place.location.lat(), lng: place.location.lng() }); }).catch(() => {});
+    }
+    return () => { live = false; };
+  }, [lib, photo.googlePlaceId, photo.latitude, photo.longitude]);
+  const position = photo.latitude != null && photo.longitude != null ? { lat: photo.latitude, lng: photo.longitude } : googleLocation;
+  if (!position) return null;
+  return <AdvancedMarker position={position} onClick={onSelect} title="사진 보기"><div className="photo-map-pin"><img src={photo.thumbUrl} alt="" /></div></AdvancedMarker>;
+}
+
 export function MapPage() {
+  const photos = usePhotos();
+  const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
   const [filter, setFilter] = useState<number>(0); // 0 = 전체
   const [selected, setSelected] = useState<Pin | null>(null);
   const allPins = useMemo(buildPins, []);
@@ -138,6 +160,7 @@ export function MapPage() {
             >
               <Polylines days={days} />
               <FitBounds pins={pins} />
+              {(photos ?? []).filter(p => !filter || p.day === filter).filter(p => p.googlePlaceId || (p.latitude != null && p.longitude != null)).map(p => <PhotoPin key={p.id} photo={p} onSelect={() => setSelectedPhoto(p)} />)}
               {pins.map((p) => (
                 <AdvancedMarker
                   key={p.key}
@@ -186,6 +209,8 @@ export function MapPage() {
           </div>
         ))}
       </section>
+
+      {selectedPhoto && <Lightbox photos={(photos ?? []).filter(p => p.id === selectedPhoto.id)} index={0} onClose={() => setSelectedPhoto(null)} />}
 
       {selected && (
         <div className="sheet">

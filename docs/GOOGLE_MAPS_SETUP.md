@@ -3,7 +3,7 @@
 앱의 **지도 탭**은 Google Maps JavaScript API로 그립니다. 키가 없어도 앱은 동작하고(장소 목록 + 구글맵 링크로 대체), 아래 순서대로 키를 등록하면 지도가 나타납니다.
 
 - 배포 주소: `https://gwanguian.github.io/fukuoka-trip/`
-- 사용하는 API: **Maps JavaScript API** 1개 (장소 검색·길찾기는 구글맵 앱/웹 링크로 처리하므로 Places/Directions API 불필요)
+- 사용하는 API: **Maps JavaScript API** 및 **Places API (New)** (사진 장소 검색용)
 - 키 이름(환경변수): `VITE_GOOGLE_MAPS_API_KEY`, (선택) `VITE_GOOGLE_MAPS_MAP_ID`
 
 ---
@@ -21,12 +21,14 @@ Maps API는 결제 계정이 연결되어 있어야 동작합니다. (안 하면
 
 1. 왼쪽 메뉴 ☰ → **결제(Billing)** → **결제 계정 연결**
 2. 카드 등록 (해외결제 가능한 카드)
-3. 요금 참고: Maps JavaScript API의 *Dynamic Maps*는 매월 일정량 무료 사용량이 제공되고, 이 앱(3명이 여행 중 몇 백 번 열람) 수준이면 **사실상 무료 범위**입니다. 최신 무료 한도는 [가격 페이지](https://mapsplatform.google.com/pricing/)에서 확인하세요.
+3. 요금 참고: Maps JavaScript API의 *Dynamic Maps*는 매월 일정량 무료 사용량이 제공되고, 사용량과 다른 서비스의 과금 항목을 함께 확인하세요. 최신 무료 한도는 [가격 페이지](https://mapsplatform.google.com/pricing/)에서 확인하세요.
 
 ## 3. Maps JavaScript API 사용 설정
 
 1. ☰ → **API 및 서비스 → 라이브러리**
 2. `Maps JavaScript API` 검색 → **사용(Enable)**
+
+추가로 사진 장소 검색에 사용할 `Places API (New)`를 검색해 **사용**으로 설정하세요. 자세한 설명은 [Google Places 설정 가이드](GOOGLE_PLACES_SETUP.md)를 참고하세요.
 
 ## 4. API 키 만들기 + 제한 걸기 (중요)
 
@@ -45,7 +47,7 @@ Maps API는 결제 계정이 연결되어 있어야 동작합니다. (안 하면
   ```
 
 **API 제한사항**
-- `키 제한` 선택 → **Maps JavaScript API** 만 체크
+- `키 제한` 선택 → **Maps JavaScript API**와 **Places API (New)** 체크
 
 4. **저장** (반영까지 최대 5분)
 

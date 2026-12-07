@@ -12,6 +12,12 @@ export interface Photo {
   placeId: string | null;
   takenAt: string | null;
   caption: string | null;
+  locationName: string | null;
+  locationSource: string | null;
+  googlePlaceId: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  tags: string[];
   w: number | null;
   h: number | null;
   origName: string | null;
@@ -35,6 +41,13 @@ export interface UploadContext {
   day?: number | null;
   itemId?: string | null;
   placeId?: string | null;
+  caption?: string | null;
+  locationName?: string | null;
+  locationSource?: string | null;
+  googlePlaceId?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  tags?: string[];
 }
 
 // ───── 간단한 전역 스토어 (앨범·일정·지도가 같은 목록을 공유) ─────
@@ -141,6 +154,13 @@ export function uploadPhotos(files: FileList | File[], ctx: UploadContext = {}) 
   pump();
 }
 
+export function uploadPhotoEntries(entries: { file: File; ctx: UploadContext }[]) {
+  const added = entries.filter(({ file }) => file.type.startsWith('image/')).map(({ file, ctx }) => ({ key: crypto.randomUUID(), name: file.name, status: 'wait' as const, file, ctx }));
+  jobs = [...jobs, ...added];
+  emit();
+  pump();
+}
+
 export function retryFailed() {
   jobs = jobs.map((j) => (j.status === 'fail' ? { ...j, status: 'wait', error: undefined } : j));
   emit();
@@ -149,6 +169,12 @@ export function retryFailed() {
 
 export function dismissFailed() {
   jobs = jobs.filter((j) => j.status !== 'fail');
+  emit();
+}
+
+export async function updatePhoto(id: string, ctx: UploadContext) {
+  const p = await apiFetch<Photo>(`/photos/${id}`, { method: 'PUT', body: JSON.stringify(ctx) });
+  photos = (photos ?? []).map((old) => old.id === id ? p : old);
   emit();
 }
 

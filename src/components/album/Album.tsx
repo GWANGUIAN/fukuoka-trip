@@ -21,12 +21,14 @@ export function Album() {
   const all = usePhotos();
   const [view, setView] = useLocalStorage<'gallery' | 'schedule'>('fk-album-view', 'gallery');
   const [member, setMember] = useState<string | null>(null);
+  const [tag, setTag] = useState<string>('');
   // key: null = 모아보기 전체, 문자열 = 일정별 보기의 한 묶음
   const [open, setOpen] = useState<{ key: string | null; i: number } | null>(null);
 
   const close = useCallback(() => setOpen(null), []);
 
-  const photos = useMemo(() => (all && member ? all.filter((p) => p.member === member) : all), [all, member]);
+  const tags = useMemo(() => [...new Set((all ?? []).flatMap(p => p.tags ?? []))].sort(), [all]);
+  const photos = useMemo(() => all?.filter(p => (!member || p.member === member) && (!tag || (p.tags ?? []).includes(tag))) ?? null, [all, member, tag]);
 
   const groups = useMemo<Group[]>(() => {
     if (!photos) return [];
@@ -81,6 +83,7 @@ export function Album() {
               </button>
             ))}
           </div>
+          {tags.length > 0 && <label className="photo-label">해시태그 필터<select value={tag} onChange={e => setTag(e.target.value)}><option value="">전체 태그</option>{tags.map(t => <option key={t} value={t}>#{t}</option>)}</select></label>}
           {photos?.length === 0 && <div className="small faint">아직 올린 사진이 없어요</div>}
         </div>
       )}

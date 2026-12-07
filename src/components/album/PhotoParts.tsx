@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Download, ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
+import { PhotoEditor, GoogleName } from './PhotoEditor';
 import { trip } from '../../data/trip';
 import { placeMap } from '../../data/places';
 import { shortName, useAuth } from '../../lib/api';
-import { deletePhoto, dismissFailed, downloadUrl, retryFailed, uploadPhotos, useUploadJobs, type Photo, type UploadContext } from '../../lib/photos';
+import { deletePhoto, dismissFailed, downloadUrl, retryFailed, useUploadJobs, type Photo, type UploadContext } from '../../lib/photos';
 
 /** 사진 올리기 버튼 (숨긴 file input) */
 export function UploadButton({ ctx, label = '사진 올리기', className = 'btn primary big' }: { ctx?: UploadContext; label?: string; className?: string }) {
   const ref = useRef<HTMLInputElement>(null);
+  const [files, setFiles] = useState<File[]>([]);
   return (
     <>
       <button className={className} onClick={() => ref.current?.click()}>
@@ -21,10 +23,11 @@ export function UploadButton({ ctx, label = '사진 올리기', className = 'btn
         multiple
         hidden
         onChange={(e) => {
-          if (e.target.files?.length) uploadPhotos(e.target.files, ctx);
+          if (e.target.files?.length) setFiles(Array.from(e.target.files).filter(f => f.type.startsWith('image/')));
           e.target.value = '';
         }}
       />
+      {files.length > 0 && <PhotoEditor files={files} ctx={ctx} onClose={() => setFiles([])} />}
     </>
   );
 }
@@ -81,6 +84,7 @@ const fmtTaken = (s: string | null) => {
 export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: number; onClose: () => void }) {
   const auth = useAuth();
   const [i, setI] = useState(index);
+  const [editing, setEditing] = useState(false);
   const touch = useRef<number | null>(null);
   const p = photos[Math.min(i, photos.length - 1)];
 
@@ -132,10 +136,13 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
       <div className="lb-info">
         <div className="small">
           <b>{shortName(p.member)}</b> · {fmtTaken(p.takenAt)}
-          {(title || place) && <div className="xs" style={{ opacity: 0.75 }}>{[p.day ? `DAY ${p.day}` : '', title, place?.name].filter(Boolean).join(' · ')}</div>}
+          {(title || place || p.locationName || p.googlePlaceId) && <div className="xs" style={{ opacity: 0.75 }}>{[p.day ? `DAY ${p.day}` : '', title, p.locationName || place?.name].filter(Boolean).join(' · ')} {p.googlePlaceId && <GoogleName id={p.googlePlaceId} />}</div>}
+          {p.caption && <div>{p.caption}</div>}
+          {!!p.tags?.length && <div>{p.tags.map(t => `#${t}`).join(' ')}</div>}
         </div>
         <div className="row">
           <a className="btn" href={downloadUrl(p)} target="_blank" rel="noreferrer"><Download size={14} /> 원본</a>
+          {auth?.member === p.member && <button className="btn" onClick={() => setEditing(true)}>기록 수정</button>}
           {auth?.member === p.member && (
             <button
               className="btn"
@@ -154,6 +161,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
           )}
         </div>
       </div>
+      {editing && <PhotoEditor photo={p} onClose={() => setEditing(false)} />}
     </div>,
     document.body,
   );

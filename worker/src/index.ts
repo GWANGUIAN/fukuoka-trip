@@ -4,7 +4,7 @@ import { getCrowd, getFlight } from './airport';
 import { weatherAlerts } from './jma';
 import { getRates } from './rates';
 import { HttpError, corsHeaders, json, withCors, type Env } from './http';
-import { deletePhoto, listPhotos, serveImage, uploadPhoto } from './photos';
+import { deletePhoto, listPhotos, serveImage, updatePhoto, uploadPhoto } from './photos';
 import { translate } from './translate';
 import { pushKey, runCron, subscribe, testPush, unsubscribe } from './notify';
 import { earnStamp, listStamps } from './stamps';
@@ -43,6 +43,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (seg[0] === 'photos') {
     if (seg.length === 1 && m === 'GET') return listPhotos(req, env);
     if (seg.length === 1 && m === 'POST') return uploadPhoto(req, env, member);
+    if (seg.length === 2 && m === 'PUT') return updatePhoto(req, env, seg[1], member);
     if (seg.length === 2 && m === 'DELETE') return deletePhoto(env, seg[1], member);
   }
 
