@@ -134,7 +134,7 @@ export function WhiskyPage() {
       )}
 
       <div className="card small muted">
-        면세 한도: 1인 <b>술 2병 · 합계 2L · $400 이하</b>. 넘으면 정보 탭 <b>입국 관세 계산기</b>로 확인하세요.
+        주류 면세 한도: 1인 <b>합계 2L · $400 이하</b> (병 수 제한 없음). 넘으면 정보 탭 <b>입국 관세 계산기</b>로 확인하세요.
       </div>
 
       {open && (
