@@ -478,3 +478,17 @@ h1, h2, h3, p { margin: 0; }
 
 .photo-map-pin { width: 38px; height: 38px; border: 3px solid white; border-radius: 50%; overflow: hidden; box-shadow: 0 2px 7px #0007; }
 .photo-map-pin img { width: 100%; height: 100%; object-fit: cover; }
+
+.location-preview { display: grid; gap: 7px; }
+.location-preview-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+.location-preview-heading span { color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.location-preview-map { height: 210px; overflow: hidden; border-radius: 12px; background: var(--surface-2); }
+.location-preview p { margin: 0; }
+.location-preview-empty { padding: 15px; border: 1px dashed var(--line); border-radius: 12px; }
+.map-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.map-legend-number { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: white; background: var(--day1); font-weight: 700; font-size: 11px; }
+.map-legend-photo { margin-left: 8px; padding: 3px 7px; border-radius: 8px; background: var(--navy-soft); color: var(--navy); font-weight: 700; font-size: 11px; }
+
+.map-locate { position: absolute; z-index: 2; top: 12px; right: 12px; background: var(--surface); box-shadow: 0 2px 10px #0003; min-height: 42px; }
+.current-location-pin, .map-legend-current { display: block; width: 18px; height: 18px; border: 3px solid white; border-radius: 50%; background: #1672e8; box-shadow: 0 0 0 7px #1672e833, 0 1px 5px #0007; }
+.map-legend-current { width: 13px; height: 13px; border-width: 2px; box-shadow: 0 0 0 3px #1672e833; margin-left: 8px; }

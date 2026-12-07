@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { APIProvider, AdvancedMarker, Map, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
-import { MapPinOff, Route, X } from 'lucide-react';
+import { LocateFixed, MapPinOff, Route, X } from 'lucide-react';
 import { trip } from '../data/trip';
 import { placeMap } from '../data/places';
 import type { Place } from '../data/types';
@@ -84,6 +84,15 @@ function FitBounds({ pins }: { pins: Pin[] }) {
 }
 
 
+function CurrentLocation({ position }: { position: google.maps.LatLngLiteral | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (map && position) { map.panTo(position); map.setZoom(16); }
+  }, [map, position]);
+  if (!position) return null;
+  return <AdvancedMarker position={position} zIndex={30} title="현재 위치"><span className="current-location-pin" aria-label="현재 위치" /></AdvancedMarker>;
+}
+
 function PhotoPin({ photo, onSelect }: { photo: Photo; onSelect: () => void }) {
   const lib = useMapsLibrary('places');
   const [googleLocation, setGoogleLocation] = useState<google.maps.LatLngLiteral | null>(null);
@@ -104,6 +113,9 @@ function PhotoPin({ photo, onSelect }: { photo: Photo; onSelect: () => void }) {
 export function MapPage() {
   const photos = usePhotos();
   const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
+  const [currentLocation, setCurrentLocation] = useState<google.maps.LatLngLiteral | null>(null);
+  const [locationMessage, setLocationMessage] = useState('');
+  const [locating, setLocating] = useState(false);
   const [filter, setFilter] = useState<number>(0); // 0 = 전체
   const [selected, setSelected] = useState<Pin | null>(null);
   const allPins = useMemo(buildPins, []);
@@ -128,11 +140,29 @@ export function MapPage() {
     setSelected(null);
   };
 
+  const locate = () => {
+    if (!navigator.geolocation) { setLocationMessage('이 기기에서는 위치 확인을 사용할 수 없어요.'); return; }
+    setLocating(true);
+    setLocationMessage('현재 위치를 확인하고 있어요…');
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setCurrentLocation({ lat: coords.latitude, lng: coords.longitude });
+        setLocationMessage('파란 점이 현재 위치예요.');
+        setLocating(false);
+      },
+      (error) => {
+        setLocationMessage(error.code === 1 ? '브라우저에서 위치 권한을 허용한 뒤 다시 시도해 주세요.' : error.code === 3 ? '위치 확인 시간이 초과됐어요. 다시 시도해 주세요.' : '현재 위치를 확인하지 못했어요. 기기 위치 설정을 확인해 주세요.');
+        setLocating(false);
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 },
+    );
+  };
+
   return (
     <div className="page">
       <div>
         <h1 className="page-title">지도</h1>
-        <p className="page-sub">일자별 동선 · 핀 번호는 방문 순서, 흐린 핀은 대안</p>
+        <p className="page-sub">일자별 동선 · 번호는 방문 순서 · 사진 표시는 기록한 위치</p>
       </div>
 
       <div className="chips">
@@ -160,6 +190,7 @@ export function MapPage() {
             >
               <Polylines days={days} />
               <FitBounds pins={pins} />
+              <CurrentLocation position={currentLocation} />
               {(photos ?? []).filter(p => !filter || p.day === filter).filter(p => p.googlePlaceId || (p.latitude != null && p.longitude != null)).map(p => <PhotoPin key={p.id} photo={p} onSelect={() => setSelectedPhoto(p)} />)}
               {pins.map((p) => (
                 <AdvancedMarker
@@ -191,7 +222,11 @@ export function MapPage() {
             </a>
           </div>
         )}
+        {MAPS_KEY && <button className="map-locate btn" onClick={locate} disabled={locating} aria-label="현재 위치 확인"><LocateFixed size={17} /> {locating ? '확인 중…' : '현재 위치'}</button>}
       </div>
+      {locationMessage && <div className="small muted" role="status">{locationMessage}</div>}
+
+      <div className="map-legend small muted"><span className="map-legend-number">1</span> 일정 장소 <span className="map-legend-photo">사진</span> 사진 위치 <span className="map-legend-current" /> 현재 위치</div>
 
       {route && (
         <a className="btn navy" style={{ alignSelf: 'flex-start' }} href={route} target="_blank" rel="noreferrer">
