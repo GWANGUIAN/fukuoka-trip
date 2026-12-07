@@ -25,6 +25,7 @@ src/
     types.ts       Status·Category·Area·Place·ScheduleItem·Day·Trip 타입
     trip.ts        항공·숙소(details/notes)·days(items)·todos·risks·packing·tips·links·updatedAt
     places.ts      모든 장소 + placeMap (id → Place)
+    whiskies.ts    일본에서 사올 위스키(위스키갤 「일본」 질문글 댓글 추천, mentions = 추천 글 수, added = 직접 추가)
   lib/
     date.ts        parseDate·daysUntil·ddayLabel·formatDate·weekday·tripPhase(before/during/after)·timeToMinutes
     maps.ts        구글맵 URL 생성(placeUrl·directionsUrl·legUrl·routeUrl), MAPS_KEY·MAP_ID(env)
@@ -43,7 +44,7 @@ src/
                    BottomNav · PullToRefresh · Weather(WeatherChip/DayWeatherLine) · Modal(바텀시트) · AuthGate/WhoAmI
                    Translate(TranslateButton/TranslateCard) · album/(Album, PhotoParts: Upload·Thumbs·Lightbox, ItemPhotos)
                    wallet/(Wallet, ExpenseForm)
-  pages/           Home · Schedule · MapPage · Checklist · Together(?tab=album|wallet) · Info
+  pages/           Home · Schedule · MapPage · Checklist · Together(?tab=album|wallet) · Info · Whisky(/info/whisky)
   App.tsx          라우트 · ScrollToTop(탭 이동 시 맨 위) · ErrorBoundary(지도 인증 실패 등 오류 자동 복구) · UploadStatus(전역 업로드 토스트)
   main.tsx         PWA 자동 업데이트 등록 + 앱(Capacitor)에서 target=_blank 링크 처리
   styles/global.css 디자인 토큰(라이트/다크) + 전체 스타일
@@ -75,7 +76,7 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 - **함께**: 초대 코드 + 멤버 선택 로그인(AuthGate). 앨범(모아보기 = 일자별 3열 갤러리·촬영 시각 순·전체 이어 넘기기 / 일정별 그리드, 보기 방식 `fk-album-view` 저장, 올린 사람 필터, 라이트박스 스와이프·원본·내 사진 삭제) / 지갑(표시 통화 ₩/¥, 3인 공통 환율 `settings.rate`, 총비용·인당, 송금 목록 100원 반올림, 분류별, 일자별 목록). 사전 정산분(`settled=1`, category `prepaid` — 항공·호텔)은 총비용에만 포함, 수정·삭제 불가. 장소 상세 "지출 추가" → `/together?tab=wallet&add=<placeId>&day=N`.
 - **지도**: 날짜 필터, 일자 색 번호 핀(AdvancedMarker)·폴리라인, fitBounds, 권역별 목록, 바텀시트. API 키 없으면 목록+외부 링크로 fallback.
 - **체크**: 푸시 알림 켜기 카드(PushCard: 켜기·테스트·끄기, 아이폰 비설치·APK·차단 안내), 예약 오픈 D-day + 🔔 남은 알림 시각, risks, packing 체크(localStorage).
-- **정보**: 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(기본 9.3원/엔, 저장됨, 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
+- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(기본 9.3원/엔, 저장됨, 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
 
 ## 플랫폼 동작
 - **PWA 자동 업데이트**: `registerSW` — 새 버전 감지 시 즉시 적용·새로고침, 화면 복귀 시와 30분마다 확인. 배포 후 옛 캐시가 보이는 문제를 막기 위한 것이라 제거하지 말 것.

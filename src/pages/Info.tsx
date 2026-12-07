@@ -1,5 +1,7 @@
-import { ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronRight, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Wine } from 'lucide-react';
 import { trip } from '../data/trip';
+import { whiskies } from '../data/whiskies';
 import { YenCalculator } from '../components/YenCalculator';
 import { CustomsCalculator } from '../components/CustomsCalculator';
 import { TranslateCard } from '../components/Translate';
@@ -11,6 +13,15 @@ export function Info() {
         <h1 className="page-title">여행 정보</h1>
         <p className="page-sub">알아두면 좋은 것들</p>
       </div>
+
+      <Link to="/info/whisky" className="card list-row whisky-entry">
+        <span className="whisky-entry-icon"><Wine size={20} /></span>
+        <span style={{ flex: 1 }}>
+          <span className="small" style={{ display: 'block', fontWeight: 700 }}>일본에서 사올 위스키</span>
+          <span className="xs muted">위스키갤 추천 {whiskies.length}개 · 검색·가격대 필터</span>
+        </span>
+        <ChevronRight size={18} className="faint" />
+      </Link>
 
       <section>
         <h2 className="section-title"><Languages size={16} /> 메뉴판 · 간판 번역</h2>

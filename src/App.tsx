@@ -10,6 +10,7 @@ import { MapPage } from './pages/MapPage';
 import { Checklist } from './pages/Checklist';
 import { Info } from './pages/Info';
 import { Together } from './pages/Together';
+import { WhiskyPage } from './pages/Whisky';
 
 function Pages() {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ function Pages() {
         <Route path="/checklist" element={<Checklist />} />
         <Route path="/together" element={<Together />} />
         <Route path="/info" element={<Info />} />
+        <Route path="/info/whisky" element={<WhiskyPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ErrorBoundary>
