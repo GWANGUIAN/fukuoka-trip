@@ -34,11 +34,6 @@ export const WHISKY_CATEGORY_LABEL: Record<WhiskyCategory, string> = {
   world: '대만·아이리시',
 };
 
-export const WHISKY_SOURCE = {
-  label: '디시 위스키 마이너 갤러리 「일본」 질문글 50개 댓글',
-  period: '2026-10 ~ 12',
-};
-
 export const whiskies: Whisky[] = [
   // ── 재패니즈 ──
   { id: 'hibiki-bc', name: '히비키 블렌더스 초이스', nameEn: "Hibiki Blender's Choice", nameJa: '響 ブレンダーズチョイス', category: 'japanese', brand: '산토리', abv: 43, volumeMl: 700, priceYen: 17600, priceNote: '리쿼샵 ≈¥17,600 · 면세 ≈¥16,000 · 돈키호테는 2–3천엔 비쌈', where: '리쿼샵 · 공항 면세', why: '20만원 안쪽 히비키로는 이게 정답이라는 반응. 한국에선 30만원이 넘어 일본에서 사는 게 확실히 이득', mentions: 11, tags: ['선물', '입문', '가성비'] },

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ExternalLink, Search, ThumbsUp, Wine, X } from 'lucide-react';
 import { Modal } from '../components/Modal';
 import { useLocalStorage } from '../lib/storage';
-import { WHISKY_CATEGORY_LABEL, WHISKY_SOURCE, whiskies, type Whisky, type WhiskyCategory } from '../data/whiskies';
+import { WHISKY_CATEGORY_LABEL, whiskies, type Whisky, type WhiskyCategory } from '../data/whiskies';
 
 const PRICE_BANDS = [
   { id: 'all', label: '전체', min: 0, max: Infinity },
@@ -133,13 +133,8 @@ export function WhiskyPage() {
         </div>
       )}
 
-      <div className="card small muted stack">
-        <div>
-          면세 한도: 1인 <b>술 2병 · 합계 2L · $400 이하</b>. 넘으면 정보 탭 <b>입국 관세 계산기</b>로 확인하세요.
-        </div>
-        <div className="xs faint">
-          출처: {WHISKY_SOURCE.label} ({WHISKY_SOURCE.period}). 👍 = 추천한 글 수. 가격은 댓글·일본 판매처 기준 대략값이라 매장마다 다를 수 있어요.
-        </div>
+      <div className="card small muted">
+        면세 한도: 1인 <b>술 2병 · 합계 2L · $400 이하</b>. 넘으면 정보 탭 <b>입국 관세 계산기</b>로 확인하세요.
       </div>
 
       {open && (
