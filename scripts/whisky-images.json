@@ -68,7 +68,7 @@
     "eagle-rare": "Eagle Rare 10 bourbon",
     "russell-reserve": "Russell's Reserve 10 Year bourbon",
     "buffalo-trace": "Buffalo Trace bourbon",
-    "evan-williams-10": "Evan Williams 10 Year bourbon",
+    "evan-williams-12": "Evan Williams 12 Year red label Japan",
     "kavalan-pino": "Kavalan Solist Fino Sherry Cask",
     "kavalan-vinho": "Kavalan Solist Vinho Barrique",
     "kavalan-bourbon": "Kavalan Solist Ex-Bourbon Cask",
@@ -81,7 +81,8 @@
     "hakushu-story": "https://whisky-nights.com/wp-content/uploads/2024/06/hakushu-story-of-the-distillery-2024-edition-1500x2000.webp",
     "akkeshi": "https://media.nicks.com.au/products/edf29d53/81432165132_1.jpg",
     "glenlivet-19": "https://dfds-prod-images.azureedge.net/product/images.cdn.europe-west1.gcp.commercetools.com/5c970f1c-8ca4-4750-85d0-69ae0d221649/3019310glenlivet19yo-mFdKjSgG.jpg?width=1160&height=1160&format=jpg&quality=80&bgcolor=white&rmode=pad",
-    "jd-heritage": "https://www.liquorstore-online.com/product_images/p_167430.webp"
+    "jd-heritage": "https://www.liquorstore-online.com/product_images/p_167430.webp",
+    "evan-williams-12": "https://images.squarespace-cdn.com/content/v1/5faededf048f2f6bde11097c/1f52d5a4-8c04-4195-9ac5-8fd1b3ab7ecf/Evan+Williams+12-1.jpg"
   },
   "sources": {
     "hibiki-bc": "https://bottlebluebook.com/img/bottles/hibiki-blenders-choice.jpg",
@@ -152,12 +153,12 @@
     "eagle-rare": "https://fineliquors.com/cdn/shop/files/EagleRare10YrF.jpg?v=1685729207",
     "russell-reserve": "https://thebourbonculture.com/wp-content/uploads/2024/10/Russells-Reserve-10-Year-Small-Batch-LLME-Vertical-scaled.jpg",
     "buffalo-trace": "https://bottledbond.com/cdn/shop/files/bonded-buffalo-trace.png?v=1792672904&width=2560",
-    "evan-williams-10": "https://flaskfinewines.com/cdn/shop/products/oymyohq479wxgaklap3l.jpg?v=1657326235&width=1080",
     "kavalan-pino": "https://caskcartel.com/cdn/shop/files/KavalanSolistFinoSherryCaskSingleMaltWhisky700ML.jpg?v=1754492529&width=1214",
     "kavalan-vinho": "https://whiskylady.co/wp-content/uploads/2023/12/img_1480.jpeg",
     "kavalan-bourbon": "https://caskcartel.com/cdn/shop/files/23_44987829-5c02-443b-bb02-2a802cbbaeac.webp?v=1732911172&width=1214",
     "kavalan-port": "https://www.der-schnapsstodl.de/media/d1/48/f8/1696235531/kavalan-port-cask-v.jpg?ts=1696235531",
     "kavalan-px": "https://www.whisky-online.com/cdn/shop/files/925471KavalanSolistSherryCaskSingleCaskS100211019ABottled2015.jpg?v=1782375834&width=2000",
-    "redbreast-21": "https://www.thebottleclub.com/cdn/shop/files/redbreast-21-year-old-single-pot-still-irish-whisky-70-cl-whisky-32981820997747.jpg?v=1703683607"
+    "redbreast-21": "https://www.thebottleclub.com/cdn/shop/files/redbreast-21-year-old-single-pot-still-irish-whisky-70-cl-whisky-32981820997747.jpg?v=1703683607",
+    "evan-williams-12": "https://images.squarespace-cdn.com/content/v1/5faededf048f2f6bde11097c/1f52d5a4-8c04-4195-9ac5-8fd1b3ab7ecf/Evan+Williams+12-1.jpg"
   }
 }

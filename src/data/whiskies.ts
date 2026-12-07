@@ -117,7 +117,7 @@ export const whiskies: Whisky[] = [
   { id: 'eagle-rare', name: '이글레어', nameEn: 'Eagle Rare', category: 'bourbon', brand: '버팔로 트레이스', abv: 45, volumeMl: 700, priceYen: 7000, where: '면세', why: '15만원 정도 버번으로 면세에서 사기 추천', mentions: 1, tags: ['면세'] },
   { id: 'russell-reserve', name: '러셀 리저브', nameEn: "Russell's Reserve", category: 'bourbon', brand: '와일드터키', abv: 45, volumeMl: 750, priceYen: 6500, where: '면세', why: '갈 때 면세점에서 사면 아주 싸다는 추천', mentions: 1, tags: ['면세'] },
   { id: 'buffalo-trace', name: '버팔로 트레이스', nameEn: 'Buffalo Trace', category: 'bourbon', brand: '버팔로 트레이스', abv: 45, volumeMl: 750, priceYen: 4500, where: '마트', why: '저가 데일리 버번 추천', mentions: 1, tags: ['데일리', '가성비'] },
-  { id: 'evan-williams-10', name: '에반 윌리엄스 10년', nameEn: 'Evan Williams 10 Year', nameJa: 'エヴァン・ウィリアムス 10年', category: 'bourbon', brand: '헤븐힐', abv: 43, volumeMl: 750, priceYen: 5000, priceNote: '매장에서 가격 확인', where: '리쿼샵 · 마트', why: '직접 추가한 버번. 갤에서는 데일리용으로 에반 블랙도 거론', mentions: 0, tags: ['가성비'], added: true },
+  { id: 'evan-williams-12', name: '에반 윌리엄스 12년 (레드라벨)', nameEn: 'Evan Williams 12 Year Red Label', nameJa: 'エヴァン・ウィリアムス 12年', category: 'bourbon', brand: '헤븐힐', abv: 50.5, volumeMl: 750, priceYen: 5500, priceNote: '≈¥5,000–6,000 · 매장에서 확인', where: '리쿼샵 · 마트', why: '직접 추가한 버번. 빨간 각진 병의 일본 위주 유통판이라 일본에서 사기 좋음. 갤에서는 데일리용으로 에반 블랙도 거론', mentions: 0, tags: ['일본 한정', '가성비', '고도수'], added: true },
 
   // ── 대만·아이리시 ──
   { id: 'kavalan-pino', name: '카발란 솔리스트 피노', nameEn: 'Kavalan Solist Fino Sherry Cask', category: 'world', brand: '카발란', abv: 57, volumeMl: 700, priceYen: 25000, priceNote: '빅카메라 쿠폰 할인 시 ≈20–25만원', where: '빅카메라 · 리쿼샵', why: '"일본 국밥픽". 꾸덕한 셰리를 찾으면 1순위. 빅카메라에 대부분 있음', mentions: 11, tags: ['셰리', '꾸덕', '캐스크 스트렝스'] },
