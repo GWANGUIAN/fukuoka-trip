@@ -4,7 +4,7 @@
 웹(GitHub Pages)과 안드로이드 앱(Capacitor WebView)이 **같은 배포 페이지**를 보여준다.
 
 - 웹: https://gwanguian.github.io/fukuoka-trip/ · 레포: https://github.com/GWANGUIAN/fukuoka-trip (**public**)
-- 사용자 대상 설명은 [README.md](README.md), 지도 키 설정은 [docs/GOOGLE_MAPS_SETUP.md](docs/GOOGLE_MAPS_SETUP.md), 아이콘·OG 이미지는 [docs/IMAGE_PROMPTS.md](docs/IMAGE_PROMPTS.md)
+- 사용자 대상 설명은 [README.md](README.md), 지도 키 설정은 [docs/GOOGLE_MAPS_SETUP.md](docs/GOOGLE_MAPS_SETUP.md), 실시간 정보 키(공공데이터포털·수출입은행)는 [docs/API_KEYS_SETUP.md](docs/API_KEYS_SETUP.md), 아이콘·OG 이미지는 [docs/IMAGE_PROMPTS.md](docs/IMAGE_PROMPTS.md)
 
 ## 작업 규칙
 - **일정 데이터 업데이트**(md 파일·예약 캡처·메시지 반영)는 `update-trip` 스킬([.claude/skills/update-trip/SKILL.md](.claude/skills/update-trip/SKILL.md))을 따른다. 커밋·push 후 배포 대기/확인은 하지 않는다.
@@ -33,7 +33,9 @@ src/
     labels.ts      STATUS/CATEGORY/AREA 라벨, DAY_COLOR(css var)·DAY_HEX(지도용)
     storage.ts     useLocalStorage (체크 상태·환율 등 기기별 저장)
     hours.ts       openStatus(place, at, 'live'|'plan') → 영업 중/곧 마감/브레이크/오픈 전/종료/휴무
-    weather.ts     useWeather (Open-Meteo, 16일 이내만 예보 → 그 전엔 1월 평년값, 3시간 캐시), outfitTips, rainSummary
+    weather.ts     useWeather (Open-Meteo, 16일 이내만 예보 → 그 전엔 1월 평년값, 3시간 캐시), useWeatherWeek(지금·24시간·7일, 30분 캐시), outfitTips, rainSummary
+    live.ts        useLive(Worker 공개 /live/*·/rates를 localStorage 캐시와 함께) · useWeatherAlerts(JMA 특보·지진)
+    rate.ts        useYenRate(직접 입력 fk-rate > 수출입은행 자동 > 9.3, 화면 간 동기화) · useRates · useOverride
     api.ts         API_URL(VITE_API_URL)·apiFetch(Bearer)·useAuth·login (localStorage fk-auth)
     settle.ts      지출 타입·summarize(총비용·인당·분류별·최소 송금)·money
     wallet.ts      useWallet (fk-wallet-cache 캐시 + fk-outbox 오프라인 큐, online/화면 복귀 시 전송)
@@ -44,7 +46,7 @@ src/
                    BottomNav · PullToRefresh · Weather(WeatherChip/DayWeatherLine) · Modal(바텀시트) · AuthGate/WhoAmI
                    Translate(TranslateButton/TranslateCard) · album/(Album, PhotoParts: Upload·Thumbs·Lightbox, ItemPhotos)
                    wallet/(Wallet, ExpenseForm)
-  pages/           Home · Schedule · MapPage · Checklist · Together(?tab=album|wallet) · Info · Whisky(/info/whisky)
+  pages/           Home · Schedule · MapPage · Checklist · Together(?tab=album|wallet) · Info · Whisky(/info/whisky) · Weather(/info/weather)
   App.tsx          라우트 · ScrollToTop(탭 이동 시 맨 위) · ErrorBoundary(지도 인증 실패 등 오류 자동 복구) · UploadStatus(전역 업로드 토스트)
   main.tsx         PWA 자동 업데이트 등록 + 앱(Capacitor)에서 target=_blank 링크 처리
   styles/global.css 디자인 토큰(라이트/다크) + 전체 스타일
@@ -76,7 +78,8 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 - **함께**: 초대 코드 + 멤버 선택 로그인(AuthGate). 앨범(모아보기 = 일자별 3열 갤러리·촬영 시각 순·전체 이어 넘기기 / 일정별 그리드, 보기 방식 `fk-album-view` 저장, 올린 사람 필터, 라이트박스 스와이프·원본·내 사진 삭제) / 지갑(표시 통화 ₩/¥, 3인 공통 환율 `settings.rate`, 총비용·인당, 송금 목록 100원 반올림, 분류별, 일자별 목록). 사전 정산분(`settled=1`, category `prepaid` — 항공·호텔)은 총비용에만 포함, 수정·삭제 불가. 장소 상세 "지출 추가" → `/together?tab=wallet&add=<placeId>&day=N`.
 - **지도**: 날짜 필터, 일자 색 번호 핀(AdvancedMarker)·폴리라인, fitBounds, 권역별 목록, 바텀시트. API 키 없으면 목록+외부 링크로 fallback.
 - **체크**: 푸시 알림 켜기 카드(PushCard: 켜기·테스트·끄기, 아이폰 비설치·APK·차단 안내), 예약 오픈 D-day + 🔔 남은 알림 시각, risks, packing 체크(localStorage).
-- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(기본 9.3원/엔, 저장됨, 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
+- **날씨**(`/info/weather`, 정보 탭 맨 위 카드): JMA 특보 배너(후쿠오카시 4013000, 경보=빨강·주의보=노랑) · 지금(체감·습도·바람·옷차림) · 24시간 가로 스트립 · 7일(최저~최고 막대, 여행일 D 태그) · 여행 3일(7일 밖이면) · 최근 지진(후쿠오카현 체감). 여행 당일 일정 탭 날씨 줄 아래 특보 배지.
+- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(수출입은행 매매기준율 자동, 직접 입력 시 이 기기 우선 + "자동 환율로", 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
 
 ## 플랫폼 동작
 - **PWA 자동 업데이트**: `registerSW` — 새 버전 감지 시 즉시 적용·새로고침, 화면 복귀 시와 30분마다 확인. 배포 후 옛 캐시가 보이는 문제를 막기 위한 것이라 제거하지 말 것.
@@ -108,6 +111,12 @@ android/           Capacitor 생성 프로젝트(커밋됨)
   - 키: `VAPID_PUBLIC`(wrangler.toml vars) · `VAPID_PRIVATE_JWK`(secret, 로컬은 `.dev.vars`). 키를 바꾸면 기존 구독이 전부 무효.
   - 지원: 안드로이드 크롬/크롬 PWA, 아이폰은 홈 화면에 추가한 PWA(iOS 16.4+)만. **APK(Capacitor) 앱은 웹 푸시 불가** → 체크 탭에서 크롬으로 안내.
   - 암호화 검증: `node worker/scripts/test-webpush.mjs` (RFC 8291 부록 A 벡터).
+- **실시간 정보**(키는 `DATA_GO_KR_KEY`·`EXIM_KEY` secret, 로컬 `.dev.vars`): 공개 라우트 `/live/weather-alerts`(jma.ts) · `/live/flight?id&date&dir=dep|arr`·`/live/crowd?date`(airport.ts, 인천공항 운항=당일만, 승객예고=오늘/내일) · `/rates`(rates.ts). workers.dev라 Cache API가 안 돼 isolate 메모(`memo`) + Cache-Control.
+  - JMA 경보는 **r8 경로**(`bosai/warning/data/r8/400000.json`, 배열·종류별 보고 → 코드마다 최신 보고 상태). 예전 `warning/data/warning/…`은 2026-05-28에 멈춤. 공식 API 아님.
+  - cron(runCron): 할 일 알림 + `refreshRates`(정시 첫 cron만: 수출입은행 11시 이후 하루 1번 → `settings.rate_auto`, 관세청 주 1번 → `customs_rate`) + 여행 기간(전날 18시~마지막 날 18시)에 경보 이상·진도 4+ 푸시(`jma:w:<code>:<날짜>`, `jma:q:<eid>`) + 출발일 03시~출발+30분 LJ421 탑승구·지연(15분+)·결항·탑승 푸시(`settings.flight:<편>:<날짜>`에 마지막 상태). 중복 방지는 모두 `push_sent`(`broadcast`). notify.json에 `startDate/endDate/flights`도 들어감.
+  - 지갑 환율: `rate_manual=1`이면 `settings.rate`, 아니면 `rate_auto` → `/expenses`가 `rateSource`·`rateDate` 반환, `DELETE /settings/rate` = 자동 복귀.
+  - 응답 형식 메모: 운항현황 시각은 `"0655"`(HHMM), terminalId P01/P02/P03=T1/탑승동/T2. 승객예고 T2 출국장은 `t2dg1`·`t2dg2`·`t2dgsum2`(마지막 행 atime "합계"). 수출입은행 `deal_bas_r`는 콤마 포함 문자열, 11시 전·휴일은 빈 배열. 관세청은 XML(`<item>`의 `currSgn`·`fxrt`, 필드명은 키 승인 후 재확인).
+  - 로컬 웹이 5174 등 다른 포트로 뜨면 launch.json `api`의 `--var ALLOWED_ORIGINS:` 에 포함돼 있어야 CORS 통과.
 - 제한: 번역 1인 하루 40회, 사진 1인 하루 300장(원본 ≤25MB), 테스트 알림 하루 10회, 로그인 실패 IP당 분당 5회 (`usage` 테이블).
 
 ## 주의할 점 (과거에 겪은 문제)

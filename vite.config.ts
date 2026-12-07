@@ -5,13 +5,16 @@ import { trip } from './src/data/trip';
 
 const APP_NAME = '지연이와 아이들의 후쿠오카 여행';
 
-/** 푸시 알림용: 빌드 때 할 일 목록을 notify.json으로 내보내 Worker cron이 읽게 한다 */
+/** 푸시 알림용: 빌드 때 할 일 목록·여행 기간·항공편을 notify.json으로 내보내 Worker cron이 읽게 한다 */
 function notifyJson(): Plugin {
   return {
     name: 'notify-json',
     generateBundle() {
       const todos = trip.todos.map(({ id, date, title, note, url }) => ({ id, date, title, note, url }));
-      this.emitFile({ type: 'asset', fileName: 'notify.json', source: JSON.stringify({ title: trip.title, updatedAt: trip.updatedAt, todos }, null, 2) });
+      // 여행 기간(기상특보·지진 알림)과 항공편(인천공항 실시간 알림)도 함께
+      const flights = trip.flights.map(({ code, date, direction, depTime, depAirport, arrTime, arrAirport }) => ({ code, date, direction, depTime, depAirport, arrTime, arrAirport }));
+      const data = { title: trip.title, updatedAt: trip.updatedAt, startDate: trip.startDate, endDate: trip.endDate, todos, flights };
+      this.emitFile({ type: 'asset', fileName: 'notify.json', source: JSON.stringify(data, null, 2) });
     },
   };
 }

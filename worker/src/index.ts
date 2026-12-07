@@ -1,5 +1,8 @@
 import { login, requireMember } from './auth';
-import { createExpense, deleteExpense, listExpenses, setRate, updateExpense } from './expenses';
+import { createExpense, deleteExpense, listExpenses, resetRate, setRate, updateExpense } from './expenses';
+import { getCrowd, getFlight } from './airport';
+import { weatherAlerts } from './jma';
+import { getRates } from './rates';
 import { HttpError, corsHeaders, json, withCors, type Env } from './http';
 import { deletePhoto, listPhotos, serveImage, uploadPhoto } from './photos';
 import { translate } from './translate';
@@ -14,6 +17,11 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (m === 'GET' && pathname === '/health') return json({ ok: true });
   if (m === 'POST' && pathname === '/auth') return login(req, env);
   if (m === 'GET' && pathname === '/push/key') return pushKey(env);
+  // 공개 실시간 정보 (외부 API 키는 Worker에만)
+  if (m === 'GET' && pathname === '/live/weather-alerts') return json(await weatherAlerts(), 200, { 'Cache-Control': 'public, max-age=300' });
+  if (m === 'GET' && pathname === '/live/flight') return getFlight(req, env);
+  if (m === 'GET' && pathname === '/live/crowd') return getCrowd(req, env);
+  if (m === 'GET' && pathname === '/rates') return getRates(env);
   // 이미지는 <img>로 불러오므로 헤더 대신 서명 URL로 검증
   if (m === 'GET' && seg[0] === 'img' && seg.length === 3) return serveImage(req, env, seg[1], seg[2]);
 
@@ -30,6 +38,7 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (seg.length === 2 && m === 'DELETE') return deleteExpense(env, seg[1]);
   }
   if (m === 'PUT' && pathname === '/settings/rate') return setRate(req, env);
+  if (m === 'DELETE' && pathname === '/settings/rate') return resetRate(env);
 
   if (seg[0] === 'photos') {
     if (seg.length === 1 && m === 'GET') return listPhotos(req, env);

@@ -1,3 +1,4 @@
+import { rateDateLabel } from '../../lib/rate';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, CloudOff, Plus, Receipt } from 'lucide-react';
@@ -47,8 +48,20 @@ export function Wallet() {
   const prepaidPct = s.total ? (s.prepaid / s.total) * 100 : 0;
 
   const editRate = async () => {
-    const v = prompt('100엔 = 몇 원? (3명 공통 환율)', String(Math.round(w.rate * 1000) / 10));
-    if (!v) return;
+    const v = prompt(
+      `100엔 = 몇 원? (3명 공통 환율)${w.rateSource === 'manual' ? '\n비워 두고 확인하면 자동 환율(수출입은행)로 돌아가요' : '\n직접 정하면 자동 갱신이 멈춰요'}`,
+      String(Math.round(w.rate * 1000) / 10),
+    );
+    if (v === null) return;
+    if (v.trim() === '') {
+      if (w.rateSource !== 'manual') return;
+      try {
+        await w.resetRate();
+      } catch (e) {
+        alert((e as Error).message);
+      }
+      return;
+    }
     const r = Number(v) / 100;
     if (!(r > 1 && r < 30)) return alert('환율이 이상해요');
     try {
@@ -68,8 +81,11 @@ export function Wallet() {
             </button>
           ))}
         </div>
-        <button className="xs faint" onClick={editRate}>
+        <button className="xs faint" onClick={editRate} style={{ textAlign: 'right' }}>
           100엔 = {Math.round(w.rate * 1000) / 10}원 ✎
+          <span style={{ display: 'block', color: w.rateSource === 'manual' ? 'var(--st-pending)' : undefined }}>
+            {w.rateSource === 'manual' ? '직접 설정' : w.rateSource === 'auto' ? `자동 · ${w.rateDate ? rateDateLabel(w.rateDate) : ''} 기준` : '기본값'}
+          </span>
         </button>
       </div>
 

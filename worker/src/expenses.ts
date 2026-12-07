@@ -1,5 +1,7 @@
 import { members } from './auth';
 import { HttpError, json, nowIso, readJson, type Env } from './http';
+import { putSetting } from './http';
+import { walletRate } from './rates';
 
 const CATEGORIES = ['food', 'cafe', 'shopping', 'transport', 'sight', 'bar', 'etc', 'prepaid'];
 
@@ -63,8 +65,8 @@ function validate(env: Env, b: ExpenseInput) {
 
 export async function listExpenses(env: Env) {
   const { results } = await env.DB.prepare('SELECT * FROM expenses ORDER BY settled DESC, day, created_at').all<ExpenseRow>();
-  const rate = await env.DB.prepare(`SELECT value FROM settings WHERE key = 'rate'`).first<{ value: string }>();
-  return json({ expenses: results.map(toApi), rate: Number(rate?.value ?? 9.3) });
+  const r = await walletRate(env);
+  return json({ expenses: results.map(toApi), rate: r.rate, rateSource: r.source, rateDate: r.date ?? null });
 }
 
 /** 클라이언트가 만든 id를 받아 재전송(오프라인 outbox) 시 중복 생성 방지 */
@@ -112,5 +114,12 @@ export async function setRate(req: Request, env: Env) {
   await env.DB.prepare(`INSERT INTO settings (key, value) VALUES ('rate', ?1) ON CONFLICT(key) DO UPDATE SET value = ?1`)
     .bind(String(rate))
     .run();
+  await putSetting(env, 'rate_manual', '1');
   return json({ rate });
+}
+
+/** 직접 설정 해제 → 자동 환율 */
+export async function resetRate(env: Env) {
+  await putSetting(env, 'rate_manual', '0');
+  return json(await walletRate(env));
 }

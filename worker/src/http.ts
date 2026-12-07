@@ -10,6 +10,10 @@ export interface Env {
   VAPID_PUBLIC: string;
   VAPID_SUBJECT: string;
   VAPID_PRIVATE_JWK: string;
+  /** 공공데이터포털 Decoding 키 (인천공항·관세청) — 없으면 해당 기능 비활성 */
+  DATA_GO_KR_KEY?: string;
+  /** 한국수출입은행 환율 키 */
+  EXIM_KEY?: string;
 }
 
 export class HttpError extends Error {
@@ -70,4 +74,32 @@ export async function bumpUsage(env: Env, subject: string, bucket: string, kind:
     .bind(subject, bucket, kind)
     .first<{ count: number }>();
   if ((row?.count ?? 0) > limit) throw new HttpError(429, '오늘 사용 한도를 넘었어요');
+}
+
+/** KST 기준 Date의 시각 필드를 쓰기 위한 변환 (getUTC* 로 읽는다) */
+export const kst = (t = Date.now()) => new Date(t + 9 * 3600_000);
+
+/** 같은 isolate 안 짧은 메모 캐시 (workers.dev에선 Cache API가 동작하지 않음) */
+const memoStore = new Map<string, { at: number; value: unknown }>();
+export async function memo<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
+  const hit = memoStore.get(key);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.value as T;
+  const value = await fn();
+  memoStore.set(key, { at: Date.now(), value });
+  return value;
+}
+
+export async function getSetting<T>(env: Env, key: string): Promise<T | null> {
+  const row = await env.DB.prepare('SELECT value FROM settings WHERE key = ?1').bind(key).first<{ value: string }>();
+  if (!row) return null;
+  try {
+    return JSON.parse(row.value) as T;
+  } catch {
+    return row.value as unknown as T;
+  }
+}
+
+export async function putSetting(env: Env, key: string, value: unknown) {
+  const v = typeof value === 'string' ? value : JSON.stringify(value);
+  await env.DB.prepare('INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = ?2').bind(key, v).run();
 }

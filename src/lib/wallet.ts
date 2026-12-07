@@ -57,10 +57,19 @@ function applyOutbox(list: Expense[], outbox: Op[]): Expense[] {
   return out;
 }
 
+export type RateSource = 'manual' | 'auto' | 'default';
+interface WalletData {
+  expenses: Expense[];
+  rate: number;
+  rateSource?: RateSource;
+  rateDate?: string | null;
+}
+
 export function useWallet(enabled: boolean) {
-  const cached = readJson<{ expenses: Expense[]; rate: number } | null>(CACHE_KEY, null);
+  const cached = readJson<WalletData | null>(CACHE_KEY, null);
   const [server, setServer] = useState<Expense[]>(cached?.expenses ?? []);
   const [rate, setRateState] = useState<number>(cached?.rate ?? 9.3);
+  const [rateInfo, setRateInfo] = useState<{ source: RateSource; date: string | null }>({ source: cached?.rateSource ?? 'default', date: cached?.rateDate ?? null });
   const [outbox, setOutbox] = useState<Op[]>(() => readJson<Op[]>(OUTBOX_KEY, []));
   const [loading, setLoading] = useState(!cached);
   const [error, setError] = useState('');
@@ -72,9 +81,10 @@ export function useWallet(enabled: boolean) {
 
   const reload = useCallback(async () => {
     try {
-      const d = await apiFetch<{ expenses: Expense[]; rate: number }>('/expenses');
+      const d = await apiFetch<WalletData>('/expenses');
       setServer(d.expenses);
       setRateState(d.rate);
+      setRateInfo({ source: d.rateSource ?? 'default', date: d.rateDate ?? null });
       writeJson(CACHE_KEY, d);
       setError('');
     } catch (e) {
@@ -129,6 +139,9 @@ export function useWallet(enabled: boolean) {
   return {
     expenses: applyOutbox(server, outbox),
     rate,
+    /** manual = 누군가 직접 설정 / auto = 수출입은행 자동 / default */
+    rateSource: rateInfo.source,
+    rateDate: rateInfo.date,
     loading,
     error,
     pending: outbox.length,
@@ -136,6 +149,11 @@ export function useWallet(enabled: boolean) {
     remove: (id: string) => run({ kind: 'delete', id }),
     setRate: async (r: number) => {
       await apiFetch('/settings/rate', { method: 'PUT', body: JSON.stringify({ rate: r }) });
+      await reload();
+    },
+    /** 직접 설정 해제 → 자동 환율 */
+    resetRate: async () => {
+      await apiFetch('/settings/rate', { method: 'DELETE' });
       await reload();
     },
   };

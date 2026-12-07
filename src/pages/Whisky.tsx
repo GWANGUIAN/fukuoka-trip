@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ExternalLink, Search, ThumbsUp, Wine, X } from 'lucide-react';
 import { Modal } from '../components/Modal';
-import { useLocalStorage } from '../lib/storage';
+import { useYenRate } from '../lib/rate';
 import { WHISKY_CATEGORY_LABEL, whiskies, type Whisky, type WhiskyCategory } from '../data/whiskies';
 
 const PRICE_BANDS = [
@@ -30,7 +30,7 @@ function Bottle({ w, big }: { w: Whisky; big?: boolean }) {
 }
 
 export function WhiskyPage() {
-  const [rate] = useLocalStorage<number>('fk-rate', 9.3);
+  const { rate } = useYenRate();
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<WhiskyCategory | 'all'>('all');
   const [band, setBand] = useState<BandId>('all');

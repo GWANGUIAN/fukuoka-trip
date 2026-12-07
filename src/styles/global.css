@@ -370,3 +370,66 @@ h1, h2, h3, p { margin: 0; }
 .whisky-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 650; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); }
 .whisky-tag.rec { background: var(--primary-soft); color: var(--primary); }
 .whisky-tag.added { background: var(--navy-soft); color: var(--navy); }
+
+/* ───── 날씨 탭 ───── */
+.wx-entry-icon { background: var(--st-booked-bg); color: var(--st-booked); }
+.wx-entry-icon.warn { background: var(--primary-soft); color: var(--primary); }
+.wx-warn-text { color: var(--primary); font-weight: 600; }
+.wx-alert { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); }
+.wx-alert.none { background: var(--surface-2); }
+.wx-alert.ok { background: var(--st-confirmed-bg); color: var(--st-confirmed); font-weight: 650; padding: 10px 14px; }
+.wx-alert.warning { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+.wx-alert.advisory { background: var(--st-pending-bg); color: var(--st-pending); }
+.wx-badge { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.wx-badge.warning { background: var(--primary-soft); color: var(--primary); }
+.wx-badge.advisory { background: var(--st-pending-bg); color: var(--st-pending); }
+.wx-now { display: grid; gap: 12px; }
+.wx-now-icon { color: var(--text-2); flex: none; }
+.wx-now-temp { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.wx-now-grid { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-2); }
+.wx-now-grid span { display: inline-flex; align-items: center; gap: 4px; }
+.wx-hours { display: flex; gap: 4px; overflow-x: auto; padding: 12px 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.wx-hours::-webkit-scrollbar { display: none; }
+.wx-hour { flex: none; width: 48px; display: grid; justify-items: center; gap: 6px; padding: 6px 0; border-radius: 12px; color: var(--text-2); }
+.wx-hour b { color: var(--text); font-variant-numeric: tabular-nums; }
+.wx-hour.now { background: var(--surface-2); }
+.wx-pop { color: var(--text-3); font-weight: 600; min-height: 1em; font-variant-numeric: tabular-nums; }
+.wx-pop.wet { color: var(--st-booked); }
+.wx-day { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.wx-day:first-child { border-top: 0; }
+.wx-day-name { width: 46px; display: grid; flex: none; }
+.wx-day-icon { width: 24px; display: grid; place-items: center; color: var(--text-2); flex: none; }
+.wx-day .wx-pop { width: 32px; text-align: right; flex: none; }
+.wx-t { width: 28px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.wx-bar { flex: 1; height: 5px; border-radius: 999px; background: var(--surface-2); position: relative; min-width: 40px; }
+.wx-bar span { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--st-booked), var(--st-pending)); }
+.wx-daytag { flex: none; font-size: 10px; font-weight: 800; color: #fff; padding: 2px 5px; border-radius: 6px; }
+.wx-int { width: 32px; height: 32px; flex: none; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--surface-2); color: var(--text-2); }
+.wx-int.strong { background: var(--primary-soft); color: var(--primary); }
+.rate-reset { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 650; color: var(--st-booked); padding: 2px 8px; border-radius: 999px; background: var(--st-booked-bg); }
+
+/* ───── 항공편 실시간 · 출국장 혼잡도 ───── */
+.flight-live { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 12px; color: var(--text-2); }
+.flight-live span { display: inline-flex; align-items: center; gap: 3px; }
+.flight-live b { color: var(--text); }
+.live-chip { font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.live-chip.ok { color: var(--st-confirmed); background: var(--st-confirmed-bg); }
+.live-chip.info { color: var(--st-booked); background: var(--st-booked-bg); }
+.live-chip.warn { color: var(--st-pending); background: var(--st-pending-bg); }
+.live-chip.bad { color: var(--primary); background: var(--primary-soft); }
+.btn:disabled { opacity: 0.5; }
+.crowd-rec { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary); }
+.crowd-rec .muted { color: inherit; opacity: 0.8; }
+.crowd-rec-time { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.crowd-bars { display: grid; gap: 6px; }
+.crowd-row { display: grid; grid-template-columns: 34px 1fr 62px 30px; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; }
+.crowd-row.mine { background: var(--surface-2); }
+.crowd-h { font-weight: 700; color: var(--text-2); }
+.crowd-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.crowd-row.mine .crowd-track { background: var(--surface); }
+.crowd-fill { display: block; height: 100%; border-radius: 999px; }
+.crowd-fill.calm, .crowd-lv.calm { background: var(--st-confirmed); }
+.crowd-fill.mid, .crowd-lv.mid { background: var(--st-pending); }
+.crowd-fill.busy, .crowd-lv.busy { background: var(--primary); }
+.crowd-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.crowd-lv { color: #fff; font-weight: 700; text-align: center; border-radius: 6px; padding: 1px 0; }

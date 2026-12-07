@@ -1,5 +1,6 @@
-import { Plus, ShieldCheck, X } from 'lucide-react';
+import { Plus, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { useLocalStorage } from '../lib/storage';
+import { rateDateLabel, useOverride, useRates } from '../lib/rate';
 
 /**
  * 귀국 시 입국 관세 계산기 (조수빈 님 공유 '미니의 일본 관세 계산기' 산식 이식)
@@ -30,7 +31,7 @@ const catOf = (id: string) => CATS.find((c) => c.id === id) ?? CATS[CATS.length 
 
 type Item = { id: number; name: string; cat: string; rate: string; yen: string; disc: number };
 type Rates = { jpy: number; krw: number }; // 1달러 = jpy엔 / krw원
-const DEFAULT_RATES: Rates = { jpy: 158, krw: 1342 }; // 2026.11 3주차 참고값
+const DEFAULT_RATES: Rates = { jpy: 158, krw: 1342 }; // 관세청 값이 없을 때 참고값 (2026.11 3주차)
 
 const num = (s: string) => {
   const n = parseFloat(s.replace(/,/g, ''));
@@ -89,7 +90,14 @@ function calc(items: Item[], r: Rates) {
 
 export function CustomsCalculator() {
   const [items, setItems] = useLocalStorage<Item[]>('fk-customs', []);
-  const [rates, setRates] = useLocalStorage<Rates>('fk-usd-rates', DEFAULT_RATES);
+  // 직접 입력(이 기기) > 관세청 과세환율(주 단위, Worker) > 참고값
+  const [manual, setManual] = useOverride<Rates>('fk-usd-rates');
+  const { data } = useRates();
+  const c = data?.customs;
+  const official: Rates | null = c ? { jpy: Math.round((c.usdKrw / (c.jpyKrw / 100)) * 100) / 100, krw: Math.round(c.usdKrw) } : null;
+  const rates = manual ?? official ?? DEFAULT_RATES;
+  const setRates = (r: Rates) => setManual(r);
+  const rateLabel = manual ? '직접 입력' : c ? `관세청 과세환율 ${rateDateLabel(c.from)}~ 적용` : '참고값 (관세청 환율 불러오기 전)';
 
   const update = (id: number, patch: Partial<Item>) =>
     setItems(items.map((it) => (it.id === id ? { ...it, ...patch } : it)));
@@ -109,6 +117,12 @@ export function CustomsCalculator() {
         <input className="rate-input" type="number" step="1" value={rates.krw}
           onChange={(e) => setRates({ ...rates, krw: Number(e.target.value) })} aria-label="원/달러 환율" />
         원
+      </div>
+      <div className="row xs faint" style={{ gap: 6, flexWrap: 'wrap', marginTop: -6 }}>
+        환율: <b style={{ color: manual ? 'var(--st-pending)' : undefined }}>{rateLabel}</b>
+        {manual && (
+          <button className="rate-reset" onClick={() => setManual(null)}><RotateCcw size={11} /> {c ? '관세청 환율로' : '기본값으로'}</button>
+        )}
       </div>
 
       {items.map((it, i) => {

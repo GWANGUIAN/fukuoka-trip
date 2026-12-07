@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ChevronDown, Route } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AlertTriangle, ChevronDown, Route } from 'lucide-react';
 import { trip } from '../data/trip';
 import { placeMap } from '../data/places';
 import type { Place, ScheduleItem } from '../data/types';
@@ -12,6 +12,7 @@ import { StatusBadge } from '../components/StatusBadge';
 import { PlaceRow, type OpenAt } from '../components/PlaceRow';
 import { DayWeatherLine } from '../components/Weather';
 import { useWeather } from '../lib/weather';
+import { hasWarning, useWeatherAlerts } from '../lib/live';
 import { ItemPhotos } from '../components/album/ItemPhotos';
 
 function nowItemId(items: ScheduleItem[]): string | null {
@@ -114,6 +115,8 @@ export function Schedule() {
   const current = trip.days[day - 1];
   const color = DAY_COLOR[day - 1];
   const weather = useWeather();
+  // 기상특보 배지는 여행 중에만 (그 전엔 부르지 않음)
+  const { data: alerts } = useWeatherAlerts(todayDay != null);
 
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -158,6 +161,11 @@ export function Schedule() {
         <div className="t">{current.title}</div>
         <div className="small muted">{current.theme}</div>
         <DayWeatherLine w={weather[current.date]} />
+        {todayDay === day && alerts && alerts.warnings.length > 0 && (
+          <Link to="/info/weather" className={`wx-badge ${hasWarning(alerts) ? 'warning' : 'advisory'}`}>
+            <AlertTriangle size={13} /> {alerts.warnings.map((w) => w.label).join(' · ')}
+          </Link>
+        )}
       </div>
 
       <div className="timeline">

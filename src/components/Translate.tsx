@@ -3,6 +3,7 @@ import { Camera, ImageIcon, Languages, RotateCcw } from 'lucide-react';
 import { apiFetch, useAuth } from '../lib/api';
 import { resizeImage } from '../lib/image';
 import { useLocalStorage } from '../lib/storage';
+import { useYenRate } from '../lib/rate';
 import { AuthGate } from './AuthGate';
 import { Modal } from './Modal';
 
@@ -34,7 +35,7 @@ function useRecent() {
 }
 
 function ResultView({ r }: { r: TranslateResult }) {
-  const [rate] = useLocalStorage<number>('fk-rate', 9.3);
+  const { rate } = useYenRate();
   return (
     <div className="stack" style={{ gap: 8 }}>
       {r.summary && <div className="small muted">{r.summary}</div>}

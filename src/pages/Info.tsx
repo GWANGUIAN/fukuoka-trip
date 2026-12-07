@@ -1,10 +1,30 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Wine } from 'lucide-react';
+import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Wine } from 'lucide-react';
 import { trip } from '../data/trip';
 import { whiskies } from '../data/whiskies';
 import { YenCalculator } from '../components/YenCalculator';
 import { CustomsCalculator } from '../components/CustomsCalculator';
 import { TranslateCard } from '../components/Translate';
+import { useWeatherWeek, weatherInfo } from '../lib/weather';
+import { hasWarning, useWeatherAlerts } from '../lib/live';
+
+function WeatherEntry() {
+  const { data } = useWeatherWeek();
+  const { data: alerts } = useWeatherAlerts();
+  const warn = hasWarning(alerts);
+  const now = data ? `지금 ${data.now.temp}° ${weatherInfo(data.now.code).label}` : '지금 날씨';
+  const alert = !alerts ? '시간별 · 7일 예보' : alerts.warnings.length ? `${alerts.warnings[0].label}${alerts.warnings.length > 1 ? ` 외 ${alerts.warnings.length - 1}` : ''}` : '특보 없음';
+  return (
+    <Link to="/info/weather" className="card list-row whisky-entry">
+      <span className={`whisky-entry-icon wx-entry-icon${warn ? ' warn' : ''}`}>{warn ? <AlertTriangle size={20} /> : <CloudSun size={20} />}</span>
+      <span style={{ flex: 1 }}>
+        <span className="small" style={{ display: 'block', fontWeight: 700 }}>후쿠오카 날씨</span>
+        <span className={`xs ${warn ? 'wx-warn-text' : 'muted'}`}>{now} · {alert}</span>
+      </span>
+      <ChevronRight size={18} className="faint" />
+    </Link>
+  );
+}
 
 export function Info() {
   return (
@@ -13,6 +33,8 @@ export function Info() {
         <h1 className="page-title">여행 정보</h1>
         <p className="page-sub">알아두면 좋은 것들</p>
       </div>
+
+      <WeatherEntry />
 
       <Link to="/info/whisky" className="card list-row whisky-entry">
         <span className="whisky-entry-icon"><Wine size={20} /></span>

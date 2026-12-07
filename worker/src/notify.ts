@@ -1,5 +1,8 @@
 import { HttpError, bumpUsage, jstDate, json, nowIso, readJson, type Env } from './http';
-import { dueNotices, type Notice, type NotifyTodo } from './notifyRules';
+import { dueNotices, kstToEpoch, type Notice, type NotifyTodo } from './notifyRules';
+import { intensityLabel, intensityRank, weatherAlerts } from './jma';
+import { refreshRates } from './rates';
+import { flightNotices, type NotifyFlight } from './airport';
 import { sendPush, type PushSubscriptionJSON, type Vapid } from './webpush';
 
 interface SubRow {
@@ -46,22 +49,87 @@ const noticePayload = (env: Env, n: Notice) => ({
   url: n.url ?? `${APP_URL(env)}#/checklist`,
 });
 
-/** cron: 배포된 notify.json을 읽어 때가 된 알림 전송 */
+interface NotifySource {
+  todos: NotifyTodo[];
+  startDate?: string;
+  endDate?: string;
+  flights?: NotifyFlight[];
+}
+
+/** 같은 key는 한 번만: push_sent에 먼저 기록되면(새 key일 때만) 전원에게 보낸다 */
+async function broadcast(env: Env, subs: () => Promise<SubRow[]>, key: string, payload: unknown) {
+  const r = await env.DB.prepare('INSERT OR IGNORE INTO push_sent (key, sent_at) VALUES (?1, ?2)').bind(key, nowIso()).run();
+  if (!r.meta.changes) return;
+  const list = await subs();
+  const ok = await deliver(env, list, payload);
+  console.log('notice', key, `${ok}/${list.length}`);
+}
+
+/** 여행 기간(전날 18시 ~ 마지막 날 18시, KST)인지 */
+function inTripWindow(src: NotifySource, now: number) {
+  if (!src.startDate || !src.endDate) return false;
+  return now >= kstToEpoch(`${src.startDate}T18:00`) - 86400_000 && now <= kstToEpoch(`${src.endDate}T18:00`);
+}
+
+/** 기상청: 후쿠오카시 경보 이상(하루 1번씩) · 후쿠오카현 진도 4 이상 */
+async function jmaNotices(env: Env, subs: () => Promise<SubRow[]>, now: number) {
+  const a = await weatherAlerts(now);
+  const day = jstDate();
+  const url = `${APP_URL(env)}#/info/weather`;
+  for (const w of a.warnings) {
+    if (w.severity === 'advisory') continue;
+    await broadcast(env, subs, `jma:w:${w.code}:${day}`, {
+      title: `⚠️ 후쿠오카시 ${w.label}`,
+      body: `${w.labelJa} · 일본 기상청 발표. 날씨 탭에서 확인하세요`,
+      tag: `jma-w-${w.code}`,
+      url,
+    });
+  }
+  for (const q of a.quakes) {
+    if (intensityRank(q.intensity) < intensityRank('4')) continue;
+    if (now - new Date(q.at).getTime() > 60 * 60_000) continue; // 1시간 넘게 지난 건 버림
+    await broadcast(env, subs, `jma:q:${q.id}`, {
+      title: `🌏 지진 · 후쿠오카현 ${intensityLabel(q.intensity)}`,
+      body: `${q.place}${q.mag != null ? ` 규모 ${q.mag}` : ''}. 흔들림이 멈추면 주변 안전을 확인하세요`,
+      tag: `jma-q-${q.id}`,
+      url,
+    });
+  }
+}
+
+/** cron: 예약 오픈·할 일 알림 + 환율 갱신 + (여행 기간) 기상특보·지진 + (출발일) 항공편 */
 export async function runCron(env: Env, now = Date.now()) {
   const res = await fetch(env.NOTIFY_SOURCE, { cf: { cacheTtl: 300 } } as RequestInit);
   if (!res.ok) throw new Error(`notify.json ${res.status}`);
-  const { todos } = (await res.json()) as { todos: NotifyTodo[] };
-  const { results: sentRows } = await env.DB.prepare('SELECT key FROM push_sent').all<{ key: string }>();
-  const due = dueNotices(todos, now, new Set(sentRows.map((r) => r.key)));
-  if (due.length === 0) return { sent: 0 };
-  const { results: subs } = await env.DB.prepare('SELECT endpoint, member, p256dh, auth FROM push_subs').all<SubRow>();
-  for (const n of due) {
-    // 먼저 기록해서 다음 cron과 겹쳐도 두 번 가지 않게
-    await env.DB.prepare('INSERT OR IGNORE INTO push_sent (key, sent_at) VALUES (?1, ?2)').bind(n.key, nowIso()).run();
-    const ok = await deliver(env, subs, noticePayload(env, n));
-    console.log('notice', n.key, `${ok}/${subs.length}`);
+  const src = (await res.json()) as NotifySource;
+  let subsCache: SubRow[] | null = null;
+  const subs = async () =>
+    (subsCache ??= (await env.DB.prepare('SELECT endpoint, member, p256dh, auth FROM push_subs').all<SubRow>()).results);
+
+  const tasks: [string, () => Promise<unknown>][] = [
+    ['todos', async () => {
+      const { results: sentRows } = await env.DB.prepare('SELECT key FROM push_sent').all<{ key: string }>();
+      for (const n of dueNotices(src.todos, now, new Set(sentRows.map((r) => r.key)))) {
+        await broadcast(env, subs, n.key, noticePayload(env, n));
+      }
+    }],
+    ['rates', () => refreshRates(env, now)],
+    ['jma', async () => {
+      if (inTripWindow(src, now)) await jmaNotices(env, subs, now);
+    }],
+    ['flights', async () => {
+      for (const n of await flightNotices(env, src.flights ?? [], now)) {
+        await broadcast(env, subs, n.key, { title: n.title, body: n.body, tag: n.key.split(':').slice(0, 3).join('-'), url: `${APP_URL(env)}#/` });
+      }
+    }],
+  ];
+  for (const [name, fn] of tasks) {
+    try {
+      await fn();
+    } catch (e) {
+      console.error('cron', name, e);
+    }
   }
-  return { sent: due.length };
 }
 
 // ───── API ─────
