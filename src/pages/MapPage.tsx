@@ -222,7 +222,7 @@ export function MapPage() {
             </a>
           </div>
         )}
-        {MAPS_KEY && <button className="map-locate btn" onClick={locate} disabled={locating} aria-label="현재 위치 확인"><LocateFixed size={17} /> {locating ? '확인 중…' : '현재 위치'}</button>}
+        {MAPS_KEY && <button className="map-locate" onClick={locate} disabled={locating} aria-label={locating ? '현재 위치 확인 중' : '현재 위치로 이동'} title="현재 위치로 이동"><LocateFixed size={21} aria-hidden="true" /></button>}
       </div>
       {locationMessage && <div className="small muted" role="status">{locationMessage}</div>}
 

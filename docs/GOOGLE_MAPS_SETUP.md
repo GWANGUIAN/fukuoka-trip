@@ -42,9 +42,11 @@ Maps API는 결제 계정이 연결되어 있어야 동작합니다. (안 하면
 - `웹사이트(HTTP 리퍼러)` 선택
 - 웹사이트 제한사항에 아래 2줄 추가
   ```
-  https://gwanguian.github.io/fukuoka-trip/*
+  https://gwanguian.github.io/*
   http://localhost:5173/*
   ```
+
+브라우저가 다른 도메인으로 요청할 때 리퍼러를 `https://gwanguian.github.io/`처럼 출처만 전달할 수 있습니다. 따라서 `/fukuoka-trip/*` 경로만 허용하면 Places 검색이 거부될 수 있어 위와 같이 호스트 전체를 허용해야 합니다. 이 설정은 해당 GitHub Pages 호스트의 다른 경로에도 키 사용을 허용하므로 API 제한과 할당량을 반드시 함께 설정하세요.
 
 **API 제한사항**
 - `키 제한` 선택 → **Maps JavaScript API**와 **Places API (New)** 체크

@@ -23,9 +23,21 @@ function PlaceSearch({ onSelect, coords }: { onSelect: (id: string, nearby: bool
       const response = nearby && coords
         ? await lib.Place.searchNearby({ fields: ['id', 'displayName', 'formattedAddress'], locationRestriction: { center: coords, radius: 500 }, maxResultCount: 10 })
         : await lib.Place.searchByText({ textQuery: query + ' 후쿠오카', fields: ['id', 'displayName', 'formattedAddress'], maxResultCount: 10, locationBias: { center: coords ?? { lat: 33.5902, lng: 130.408 }, radius: 30000 } });
-      setNearbyResults(nearby); setResults(response.places);
-      if (!response.places.length) setError('검색 결과가 없어요. 장소 이름을 직접 입력할 수 있어요.');
-    } catch { setError('장소 검색에 실패했어요. API 설정을 확인하거나 직접 입력해 주세요.'); }
+      const matches = response.places ?? [];
+      setNearbyResults(nearby); setResults(matches);
+      if (!matches.length) setError('검색 결과가 없어요. 검색어를 바꾸거나 장소 이름을 직접 입력해 주세요.');
+    } catch (cause) {
+      setResults([]);
+      const message = cause instanceof Error ? cause.message : String(cause);
+      console.warn('Places search failed:', message);
+      if (/PERMISSION_DENIED|REQUEST_DENIED/i.test(message)) {
+        setError('장소 검색 권한이 거부됐어요. Google Cloud의 Places API (New), 결제 및 API 키 제한을 확인해 주세요. (PERMISSION_DENIED)');
+      } else if (/RESOURCE_EXHAUSTED|OVER_QUERY_LIMIT/i.test(message)) {
+        setError('장소 검색 요청 한도에 도달했어요. 잠시 후 다시 시도하거나 장소 이름을 직접 입력해 주세요.');
+      } else {
+        setError('장소 검색에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요. 계속 실패하면 장소 이름을 직접 입력할 수 있어요.');
+      }
+    }
     finally { setBusy(false); }
   }
   return <div className="stack" style={{ gap: 8 }}>

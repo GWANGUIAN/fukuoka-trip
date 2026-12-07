@@ -7,7 +7,7 @@
 1. [Google Cloud 콘솔](https://console.cloud.google.com/)에서 기존 지도에 사용하는 프로젝트를 선택합니다.
 2. 프로젝트에 결제 계정이 연결되어 있는지 확인합니다. 무료 제공량 내에서 사용하더라도 결제 계정이 필요합니다.
 3. **API 및 서비스 → 라이브러리**에서 **Maps JavaScript API**와 **Places API (New)**를 각각 사용 설정합니다.
-4. **API 및 서비스 → 사용자 인증 정보**에서 웹용 API 키를 열고 API 제한에 두 API를 허용합니다. 기존 [지도 설정 가이드](GOOGLE_MAPS_SETUP.md)의 웹사이트 리퍼러 제한을 유지하고 실제 배포 및 개발 주소가 포함됐는지 확인합니다.
+4. **API 및 서비스 → 사용자 인증 정보**에서 웹용 API 키를 열고 API 제한에 두 API를 허용합니다. [지도 설정 가이드](GOOGLE_MAPS_SETUP.md)의 웹사이트 리퍼러 제한에 `https://gwanguian.github.io/*`와 개발 주소가 포함됐는지 확인합니다. 브라우저는 요청 시 경로를 제외한 출처만 보낼 수 있으므로 `https://gwanguian.github.io/fukuoka-trip/*`만 허용하면 검색이 거부될 수 있습니다. 호스트 전체 허용은 같은 호스트의 다른 경로까지 허용하므로 API 제한과 할당량도 적용합니다.
 
 ## 2. 키와 배포
 
@@ -27,7 +27,7 @@
 
 ## 문제 해결
 
-- 검색을 불러오지 못하면 키, 리퍼러 제한, Maps JavaScript API와 Places API (New)의 활성화 및 키의 API 제한을 확인합니다.
+- `PERMISSION_DENIED` / `ACCESS_DENIED`가 나타나면 키의 웹사이트 제한에 `https://gwanguian.github.io/*`가 있는지, Maps JavaScript API와 Places API (New)가 활성화되어 있고 키의 API 제한에도 허용되어 있는지 확인합니다. 브라우저 요청은 전체 경로 대신 출처만 전달할 수 있습니다.
 - 결제 오류가 나타나면 선택한 Google Cloud 프로젝트의 결제 계정 상태를 확인합니다.
 - 검색 결과가 없으면 검색어를 바꾸거나 직접 입력합니다. 할당량 도달 시 제한과 사용량을 확인합니다.
 - GPS가 실패하면 HTTPS 사용 여부, 기기의 위치 설정 및 브라우저 권한을 확인합니다.
