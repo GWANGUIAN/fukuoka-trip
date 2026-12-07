@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ChevronLeft, Clock, CloudSun, Droplets, ExternalLink, Shirt, ShieldCheck, Thermometer, Wind, Activity } from 'lucide-react';
 import { trip } from '../data/trip';
+import { WeatherArt } from '../components/WeatherArt';
 import { DAY_COLOR } from '../lib/labels';
 import { formatDate, weekday } from '../lib/date';
 import { API_URL } from '../lib/api';
@@ -56,7 +57,7 @@ export function AlertBanner({ a, failed }: { a: WeatherAlerts | null; failed?: b
 }
 
 function DayRow({ w, lo, hi, label }: { w: DayWeather; lo: number; hi: number; label: string }) {
-  const { Icon, label: wl } = weatherInfo(w.code);
+  const { label: wl } = weatherInfo(w.code);
   const day = tripDay(w.date);
   const span = Math.max(1, hi - lo);
   return (
@@ -66,7 +67,7 @@ function DayRow({ w, lo, hi, label }: { w: DayWeather; lo: number; hi: number; l
         <span className="xs faint">{formatDate(w.date, false)}</span>
       </div>
       <span className="wx-day-icon" title={wl}>
-        <Icon size={20} />
+        <WeatherArt code={w.code} size={32} />
       </span>
       <span className={`xs wx-pop${w.pop >= 30 ? ' wet' : ''}`}>{w.pop >= 10 ? `${w.pop}%` : ''}</span>
       <span className="small muted wx-t">{w.min}°</span>
@@ -110,16 +111,17 @@ export function WeatherPage() {
       <AlertBanner a={alerts} failed={alertsFailed} />
 
       {data && cur ? (
-        <div className="card wx-now">
-          <div className="row" style={{ gap: 14 }}>
-            <cur.Icon size={52} strokeWidth={1.6} className="wx-now-icon" />
+        <div className={`card wx-now ${data.now.isDay ? 'day' : 'night'}`}>
+          <div className="wx-now-main">
             <div>
+              <div className="wx-now-eyebrow">FUKUOKA · 지금</div>
               <div className="wx-now-temp">{data.now.temp}°</div>
               <div className="small" style={{ fontWeight: 700 }}>
                 {cur.label}
                 {today && <span className="muted" style={{ fontWeight: 500 }}> · 최고 {today.max}° 최저 {today.min}°</span>}
               </div>
             </div>
+            <WeatherArt code={data.now.code} isDay={data.now.isDay} size={112} />
           </div>
           <div className="wx-now-grid">
             <span><Thermometer size={14} /> 체감 {data.now.feels}°</span>
@@ -141,11 +143,11 @@ export function WeatherPage() {
           <h2 className="section-title"><Clock size={16} /> 시간별</h2>
           <div className="card wx-hours" data-no-ptr>
             {data.hours.map((h, i) => {
-              const { Icon } = weatherInfo(h.code, h.hour >= 6 && h.hour < 18);
+              const weatherLabel = weatherInfo(h.code, h.hour >= 6 && h.hour < 18).label;
               return (
                 <div key={h.time} className={`wx-hour${i === 0 ? ' now' : ''}`}>
                   <span className="xs muted">{i === 0 ? '지금' : h.hour === 0 ? '내일' : `${h.hour}시`}</span>
-                  <Icon size={20} />
+                  <span title={weatherLabel} aria-label={weatherLabel}><WeatherArt code={h.code} isDay={h.hour >= 6 && h.hour < 18} size={38} /></span>
                   <b className="small">{h.temp}°</b>
                   <span className={`xs wx-pop${h.pop >= 30 ? ' wet' : ''}`}>{h.pop >= 10 ? `${h.pop}%` : ' '}</span>
                 </div>
@@ -173,14 +175,14 @@ export function WeatherPage() {
             {trip.days.map((d) => {
               const w = tripWeather[d.date];
               if (!w) return null;
-              const { Icon, label } = weatherInfo(w.code);
+              const { label } = weatherInfo(w.code);
               return (
                 <div key={d.date} className="wx-day">
                   <div className="wx-day-name">
                     <b className="small" style={{ color: DAY_COLOR[d.day - 1] }}>DAY {d.day}</b>
                     <span className="xs faint">{formatDate(d.date)}</span>
                   </div>
-                  <span className="wx-day-icon"><Icon size={20} /></span>
+                  <span className="wx-day-icon" title={label}><WeatherArt code={w.code} size={32} /></span>
                   <span className="small" style={{ flex: 1 }}>{w.normal ? '1월 평년' : label} · 강수 {w.pop}%</span>
                   <span className="small"><b>{w.max}°</b> <span className="muted">/ {w.min}°</span></span>
                 </div>
