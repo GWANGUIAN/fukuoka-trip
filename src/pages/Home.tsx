@@ -7,12 +7,14 @@ import { FlightRow } from '../components/FlightCard';
 import { StatusBadge } from '../components/StatusBadge';
 import { PlaceActions } from '../components/PlaceActions';
 import { DAY_COLOR } from '../lib/labels';
-import { rainSummary, useWeather } from '../lib/weather';
+import { rainSummary, useWeather, useWeatherWeek, weatherInfo } from '../lib/weather';
+import { WeatherArt } from '../components/WeatherArt';
 import { WeatherChip } from '../components/Weather';
 
 export function Home() {
   const phase = tripPhase();
   const weather = useWeather();
+  const { data: currentWeather, failed: weatherFailed } = useWeatherWeek();
   const todayWeather = phase.kind === 'during' ? weather[trip.days[phase.day - 1]?.date] : undefined;
   const todayRain = todayWeather ? rainSummary(todayWeather) : null;
   const hotel = placeMap[trip.hotel.placeId];
@@ -40,6 +42,25 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <Link to="/info/weather" state={{ from: 'home' }} className="home-weather" aria-label="후쿠오카 날씨 자세히 보기">
+        {currentWeather ? (
+          <>
+            <WeatherArt code={currentWeather.now.code} isDay={currentWeather.now.isDay} size={54} />
+            <div className="home-weather-copy">
+              <span className="home-weather-label">후쿠오카 지금{weatherFailed ? ' · 마지막 정보' : ''}</span>
+              <span><strong>{currentWeather.now.temp}°</strong> <b>{weatherInfo(currentWeather.now.code, currentWeather.now.isDay).label}</b></span>
+            </div>
+            {currentWeather.days[0] && <span className="home-weather-range">최고 {currentWeather.days[0].max}°<br />최저 {currentWeather.days[0].min}°</span>}
+          </>
+        ) : (
+          <div className="home-weather-copy">
+            <span className="home-weather-label">후쿠오카 지금</span>
+            <b>{weatherFailed ? '날씨를 불러오지 못했어요' : '날씨 확인 중…'}</b>
+          </div>
+        )}
+        <ChevronRight size={18} aria-hidden="true" />
+      </Link>
 
       {phase.kind === 'during' && (
         <Link to={`/schedule?day=${phase.day}`} className="card today-card row">

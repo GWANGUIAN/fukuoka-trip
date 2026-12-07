@@ -455,3 +455,14 @@ h1, h2, h3, p { margin: 0; }
 @keyframes wx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @media (prefers-reduced-motion: reduce) { .wx-now-main > .wx-art { animation: none; } }
 @media (max-width: 360px) { .wx-now { padding: 18px; } .wx-now-main > .wx-art { width: 88px; height: 88px; } .wx-day { gap: 5px; } .wx-day-name { width: 40px; } .wx-bar { min-width: 20px; } }
+
+/* Compact current weather on the home screen */
+.home-weather { display: flex; align-items: center; gap: 12px; min-height: 78px; padding: 10px 15px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.home-weather > .wx-art { flex: none; }
+.home-weather-copy { display: grid; flex: 1; min-width: 0; gap: 1px; }
+.home-weather-label { font-size: 12px; font-weight: 650; color: var(--text-2); }
+.home-weather-copy strong { font-size: 23px; line-height: 1.2; letter-spacing: -.03em; }
+.home-weather-copy b { font-size: 14px; }
+.home-weather-range { font-size: 12px; line-height: 1.5; color: var(--text-2); white-space: nowrap; }
+.home-weather > svg:last-child { flex: none; color: var(--text-3); }
+.home-weather:focus-visible { outline: 3px solid var(--st-booked); outline-offset: 3px; }

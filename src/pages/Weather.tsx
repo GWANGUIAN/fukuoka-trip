@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AlertTriangle, ChevronLeft, Clock, CloudSun, Droplets, ExternalLink, Shirt, ShieldCheck, Thermometer, Wind, Activity } from 'lucide-react';
 import { trip } from '../data/trip';
 import { WeatherArt } from '../components/WeatherArt';
@@ -85,6 +85,11 @@ function DayRow({ w, lo, hi, label }: { w: DayWeather; lo: number; hi: number; l
 }
 
 export function WeatherPage() {
+  const location = useLocation();
+  const origin = location.state as { from?: string; day?: number } | null;
+  const back = origin?.from === 'home' ? { to: '/', label: '홈' }
+    : origin?.from === 'schedule' ? { to: `/schedule?day=${origin.day ?? 1}`, label: '일정' }
+    : { to: '/info', label: '정보' };
   const { data, failed } = useWeatherWeek();
   const { data: alerts, failed: alertsFailed } = useWeatherAlerts();
   const tripWeather = useWeather();
@@ -99,7 +104,7 @@ export function WeatherPage() {
   return (
     <div className="page">
       <div>
-        <Link to="/info" className="back-link"><ChevronLeft size={16} /> 정보</Link>
+        <Link to={back.to} className="back-link"><ChevronLeft size={16} /> {back.label}</Link>
         <h1 className="page-title">후쿠오카 날씨</h1>
         <p className="page-sub">
           후쿠오카시 기준

@@ -162,7 +162,7 @@ export function Schedule() {
         <div className="small muted">{current.theme}</div>
         <DayWeatherLine w={weather[current.date]} />
         {todayDay === day && alerts && alerts.warnings.length > 0 && (
-          <Link to="/info/weather" className={`wx-badge ${hasWarning(alerts) ? 'warning' : 'advisory'}`}>
+          <Link to="/info/weather" state={{ from: 'schedule', day }} className={`wx-badge ${hasWarning(alerts) ? 'warning' : 'advisory'}`}>
             <AlertTriangle size={13} /> {alerts.warnings.map((w) => w.label).join(' · ')}
           </Link>
         )}
