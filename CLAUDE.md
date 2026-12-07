@@ -115,7 +115,7 @@ android/           Capacitor 생성 프로젝트(커밋됨)
   - JMA 경보는 **r8 경로**(`bosai/warning/data/r8/400000.json`, 배열·종류별 보고 → 코드마다 최신 보고 상태). 예전 `warning/data/warning/…`은 2026-05-28에 멈춤. 공식 API 아님.
   - cron(runCron): 할 일 알림 + `refreshRates`(정시 첫 cron만: 수출입은행 11시 이후 하루 1번 → `settings.rate_auto`, 관세청 주 1번 → `customs_rate`) + 여행 기간(전날 18시~마지막 날 18시)에 경보 이상·진도 4+ 푸시(`jma:w:<code>:<날짜>`, `jma:q:<eid>`) + 출발일 03시~출발+30분 LJ421 탑승구·지연(15분+)·결항·탑승 푸시(`settings.flight:<편>:<날짜>`에 마지막 상태). 중복 방지는 모두 `push_sent`(`broadcast`). notify.json에 `startDate/endDate/flights`도 들어감.
   - 지갑 환율: `rate_manual=1`이면 `settings.rate`, 아니면 `rate_auto` → `/expenses`가 `rateSource`·`rateDate` 반환, `DELETE /settings/rate` = 자동 복귀.
-  - 응답 형식 메모: 운항현황 시각은 `"0655"`(HHMM), terminalId P01/P02/P03=T1/탑승동/T2. 승객예고 T2 출국장은 `t2dg1`·`t2dg2`·`t2dgsum2`(마지막 행 atime "합계"). 수출입은행 `deal_bas_r`는 콤마 포함 문자열, 11시 전·휴일은 빈 배열. 관세청은 XML(`<item>`의 `currSgn`·`fxrt`, 필드명은 키 승인 후 재확인).
+  - 응답 형식 메모: 운항현황 시각은 `"0655"`(HHMM), terminalId P01/P02/P03=T1/탑승동/T2. 승객예고 T2 출국장은 `t2dg1`·`t2dg2`·`t2dgsum2`(마지막 행 atime "합계"). 수출입은행 `deal_bas_r`는 콤마 포함 문자열, 11시 전·휴일은 빈 배열. 관세청은 XML(`getRetrieveTrifFxrtInfo`, `<item>`의 `currSgn`·`fxrt`·`aplyBgnDt`, 58개 통화 한 번에, **JPY는 1엔당**(8.29) → 100엔 단위로 변환).
   - 로컬 웹이 5174 등 다른 포트로 뜨면 launch.json `api`의 `--var ALLOWED_ORIGINS:` 에 포함돼 있어야 CORS 통과.
 - 제한: 번역 1인 하루 40회, 사진 1인 하루 300장(원본 ≤25MB), 테스트 알림 하루 10회, 로그인 실패 IP당 분당 5회 (`usage` 테이블).
 

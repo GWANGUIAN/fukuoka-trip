@@ -29,7 +29,7 @@
 |---|---|
 | 인천국제공항공사_여객편 운항현황(다국어) | https://www.data.go.kr/data/15095093/openapi.do |
 | 인천국제공항공사_승객예고-출·입국장별 | https://www.data.go.kr/data/15095066/openapi.do |
-| 관세청_관세환율정보(GW) | 포털 검색창에 `관세환율정보` 검색 → **관세청_관세환율정보(GW)** (오픈 API) |
+| 관세청_관세환율정보(GW) | 포털 검색창에 `관세환율정보` 검색 → **관세청_관세환율정보(GW)** (오픈 API, End Point `https://apis.data.go.kr/1220000/retrieveTrifFxrtInfo`) |
 
 양식 작성 팁
 - **활용 목적**: `웹 사이트 개발` (또는 기타)
@@ -123,4 +123,4 @@ npx wrangler secret list
 - `DATA_GO_KR_KEY`, `EXIM_KEY`: 배포 Worker 시크릿 + `worker/.dev.vars` 등록 완료
 - 인천공항 운항현황·승객예고: 동작 확인
 - 수출입은행: 동작 확인 (12/7 JPY(100) 819.7원)
-- 관세청 관세환율: 403 — 활용신청 필요
+- 관세청 관세환율: 동작 확인 (12/6~ 주 USD 1,329.32원 · JPY 8.2917원/엔)

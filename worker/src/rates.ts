@@ -57,7 +57,7 @@ async function fetchCustoms(env: Env, now: number): Promise<CustomsRate | null> 
   const jpy = find('JPY');
   const usdKrw = num(usd?.fxrt);
   let jpyKrw = num(jpy?.fxrt);
-  if (jpyKrw > 0 && jpyKrw < 50) jpyKrw *= 100; // 1엔 단위로 오면 100엔 단위로
+  if (jpyKrw > 0 && jpyKrw < 50) jpyKrw = Math.round(jpyKrw * 10000) / 100; // 1엔 단위(8.2917)로 오므로 100엔 단위로
   if (!(usdKrw > 500 && usdKrw < 5000) || !(jpyKrw > 100 && jpyKrw < 3000)) throw new Error(`customs rate ${usd?.fxrt} ${jpy?.fxrt}`);
   const d = (jpy?.aplyBgnDt || usd?.aplyBgnDt || '').replace(/\D/g, '');
   const from = d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : ymd(now);
