@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Wine } from 'lucide-react';
+import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Store, Wine } from 'lucide-react';
 import { trip } from '../data/trip';
+import { items as conbiniItems } from '../data/conbini';
 import { whiskies } from '../data/whiskies';
 import { YenCalculator } from '../components/YenCalculator';
 import { CustomsCalculator } from '../components/CustomsCalculator';
@@ -36,8 +37,17 @@ export function Info() {
 
       <WeatherEntry />
 
+      <Link to="/info/conbini" className="card list-row whisky-entry">
+        <span className="whisky-entry-icon cvs"><Store size={20} /></span>
+        <span style={{ flex: 1 }}>
+          <span className="small" style={{ display: 'block', fontWeight: 700 }}>편의점 추천 상품</span>
+          <span className="xs muted">세븐·로손·패밀리마트 {conbiniItems.length}개 · 유튜브 영상</span>
+        </span>
+        <ChevronRight size={18} className="faint" />
+      </Link>
+
       <Link to="/info/whisky" className="card list-row whisky-entry">
-        <span className="whisky-entry-icon"><Wine size={20} /></span>
+        <span className="whisky-entry-icon whisky"><Wine size={20} /></span>
         <span style={{ flex: 1 }}>
           <span className="small" style={{ display: 'block', fontWeight: 700 }}>일본에서 사올 위스키</span>
           <span className="xs muted">위스키갤 추천 {whiskies.length}개 · 검색·가격대 필터</span>

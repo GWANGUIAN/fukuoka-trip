@@ -64,7 +64,7 @@ export function WhiskyPage() {
       <div>
         <Link to="/info" className="back-link"><ChevronLeft size={16} /> 정보</Link>
         <h1 className="page-title">일본에서 사올 위스키</h1>
-        <p className="page-sub">위스키갤 추천 {whiskies.length}개 · 가격은 대략값</p>
+        <p className="page-sub">위스키갤 추천 {whiskies.length}개</p>
       </div>
 
       <label className="whisky-search">

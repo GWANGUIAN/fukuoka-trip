@@ -371,8 +371,28 @@ h1, h2, h3, p { margin: 0; }
 .whisky-tag.rec { background: var(--primary-soft); color: var(--primary); }
 .whisky-tag.added { background: var(--navy-soft); color: var(--navy); }
 
+/* 편의점 추천 (정보 › 편의점 추천 상품) — whisky-* 목록 스타일 재사용 */
+.cv-img { position: relative; width: 72px; height: 72px; flex: none; border-radius: 12px; background: #f6f4f1; display: grid; place-items: center; overflow: hidden; color: var(--text-3); }
+.cv-img img { width: 100%; height: 100%; object-fit: cover; }
+.cv-img.big { width: min(260px, 70vw); height: min(260px, 70vw); margin: 0 auto; border-radius: var(--radius-sm); }
+.cv-logo { display: block; width: auto; max-width: 64px; object-fit: contain; }
+.cv-chip-logo { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; background: #fff; }
+.cv-chip-logo.sm { height: 16px; min-width: 16px; padding: 0 3px; border-radius: 4px; border: 1px solid var(--line); }
+.chip.active .cv-chip-logo { background: #fff; }
+.cv-chain-chip { padding-left: 8px; }
+.cv-videos { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.cv-video { flex: none; width: 168px; display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; color: inherit; background: none; }
+.cv-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.cv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv-play { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .65); color: #fff; }
+.cv-video-title { font-size: 12.5px; font-weight: 650; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cv-player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden; background: #000; }
+.cv-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
 /* ───── 날씨 탭 ───── */
 .wx-entry-icon { background: var(--st-booked-bg); color: var(--st-booked); }
+.whisky-entry-icon.whisky { background: var(--st-pending-bg); color: var(--st-pending); }
+.whisky-entry-icon.cvs { background: var(--st-confirmed-bg); color: var(--st-confirmed); }
 .wx-entry-icon.warn { background: var(--primary-soft); color: var(--primary); }
 .wx-warn-text { color: var(--primary); font-weight: 600; }
 .wx-alert { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); }

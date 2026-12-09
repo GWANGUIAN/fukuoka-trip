@@ -11,6 +11,7 @@ import { Checklist } from './pages/Checklist';
 import { Info } from './pages/Info';
 import { Together } from './pages/Together';
 import { WhiskyPage } from './pages/Whisky';
+import { ConbiniPage } from './pages/Conbini';
 import { WeatherPage } from './pages/Weather';
 
 function Pages() {
@@ -25,6 +26,7 @@ function Pages() {
         <Route path="/together" element={<Together />} />
         <Route path="/info" element={<Info />} />
         <Route path="/info/whisky" element={<WhiskyPage />} />
+        <Route path="/info/conbini" element={<ConbiniPage />} />
         <Route path="/info/weather" element={<WeatherPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

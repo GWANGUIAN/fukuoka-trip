@@ -44,7 +44,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,ico,svg}', 'whisky/*.webp'],
+        globPatterns: ['**/*.{js,css,html,png,ico,svg}', 'whisky/*.webp', 'conbini/*.webp'],
         navigateFallback: 'index.html',
         // 푸시 수신·알림 클릭 처리 (public/push-sw.js)
         importScripts: ['push-sw.js'],
