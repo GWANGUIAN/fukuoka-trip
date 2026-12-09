@@ -491,6 +491,15 @@ h1, h2, h3, p { margin: 0; }
 .photo-editor-backdrop { position: fixed; inset: 0; z-index: 1100; background: #0009; display: flex; justify-content: center; align-items: end; }
 .photo-editor { width: min(100%, 520px); max-height: 92dvh; overflow-y: auto; padding: 20px; display: grid; gap: 16px; border-radius: 20px 20px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
 .photo-label { display: grid; gap: 6px; font-weight: 650; font-size: 14px; }
+.photo-editor-head { position: sticky; top: -20px; z-index: 2; margin: -20px -20px 0; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.photo-editor-head h2 { margin: 0; font-size: 16px; }
+.photo-editor-preview { position: relative; margin: 0 -20px; aspect-ratio: 1 / 1; max-height: 46dvh; width: calc(100% + 40px); background: #000; display: flex; justify-content: center; }
+.photo-editor-preview img { width: 100%; height: 100%; object-fit: contain; }
+.photo-editor-count { position: absolute; top: 10px; right: 10px; padding: 2px 8px; border-radius: 999px; background: #0009; color: #fff; font-size: 12px; }
+.photo-editor-strip { display: flex; gap: 6px; overflow-x: auto; }
+.photo-editor-strip button { flex: none; width: 56px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; opacity: .6; }
+.photo-editor-strip button.active { border-color: var(--primary, #3b82f6); opacity: 1; }
+.photo-editor-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo-editor input, .photo-editor select, .photo-editor textarea, .photo-label select { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface-2); font: inherit; }
 .photo-editor .chips { max-height: 120px; overflow: auto; }
 .place-result { display: grid; text-align: left; gap: 3px; padding: 10px; border-radius: 10px; background: var(--surface-2); }

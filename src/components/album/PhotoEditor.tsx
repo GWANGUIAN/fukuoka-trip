@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { APIProvider, AdvancedMarker, Map, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { places, placeMap } from '../../data/places';
@@ -117,6 +117,11 @@ export function PhotoEditor({ files, ctx, photo, onClose }: { files?: File[]; ct
   const [selected, setSelected] = useState(-1);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const urls = useMemo(() => (files ?? []).map(f => URL.createObjectURL(f)), [files]);
+  useEffect(() => () => urls.forEach(u => URL.revokeObjectURL(u)), [urls]);
+  const multi = urls.length > 1;
+  const current = selected >= 0 ? selected : 0;
+  const previewSrc = photo ? photo.thumbUrl : urls[current];
   const updateCommon = (value: Draft) => { setCommon(value); setDrafts(old => old.map(d => ({ ...d, ...value }))); };
   const save = async () => {
     const values = photo ? [common] : drafts;
@@ -126,10 +131,11 @@ export function PhotoEditor({ files, ctx, photo, onClose }: { files?: File[]; ct
     else if (files) { uploadPhotoEntries(files.map((file, i) => ({ file, ctx: drafts[i] }))); onClose(); }
   };
   return createPortal(<div className="photo-editor-backdrop" data-no-ptr><section className="photo-editor card" role="dialog" aria-modal="true" aria-label={photo ? '사진 기록 수정' : '사진 등록'}>
-    <div className="row"><h2 style={{ flex: 1, margin: 0 }}>{photo ? '사진 기록 수정' : '사진 등록'}</h2><button className="btn" onClick={onClose}>닫기</button></div>
-    {files && files.length > 1 && <><p className="small muted">공통 내용을 입력한 뒤 사진을 골라 개별 수정할 수 있어요. 공통 내용을 다시 바꾸면 모든 사진에 적용됩니다.</p><div className="chips"><button className={`chip${selected === -1 ? ' active' : ''}`} onClick={() => setSelected(-1)}>공통</button>{files.map((file, i) => <button key={i} className={`chip${selected === i ? ' active' : ''}`} onClick={() => setSelected(i)}>{i + 1}. {file.name}</button>)}</div></>}
+    <div className="photo-editor-head"><button className="btn" onClick={onClose}>닫기</button><h2>{photo ? '기록 수정' : '새 사진'}</h2><button className="btn primary" disabled={busy} onClick={() => void save()}>{photo ? '저장' : `${files?.length ?? 0}장 등록`}</button></div>
+    {previewSrc && <div className="photo-editor-preview"><img src={previewSrc} alt="" />{multi && <span className="photo-editor-count">{current + 1}/{urls.length}</span>}</div>}
+    {multi && <><div className="photo-editor-strip">{urls.map((u, i) => <button key={i} className={i === selected ? 'active' : ''} aria-label={`${i + 1}번 사진 편집`} onClick={() => setSelected(i)}><img src={u} alt="" /></button>)}</div>
+      <div className="chips"><button className={`chip${selected === -1 ? ' active' : ''}`} onClick={() => setSelected(-1)}>전체 공통</button><span className="xs muted">{selected === -1 ? '모든 사진에 적용돼요' : `${selected + 1}번 사진만 수정 중`}</span></div></>}
     <EditorFields key={selected} value={selected === -1 ? common : drafts[selected]} onChange={v => selected === -1 ? updateCommon(v) : setDrafts(old => old.map((d, i) => i === selected ? v : d))} />
     {error && <p role="alert">{error}</p>}
-    <button className="btn primary big" disabled={busy} onClick={() => void save()}>{photo ? '저장' : `${files?.length ?? 0}장 등록`}</button>
   </section></div>, document.body);
 }
