@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ExternalLink, Play, Search, Store, ThumbsUp, Utensils, X } from 'lucide-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
 import { Modal } from '../components/Modal';
 import { useYenRate } from '../lib/rate';
 import { CATEGORY_LABEL, CHAIN_LABEL, items, videos, type Chain, type ConbiniCategory, type ConbiniItem, type ConbiniVideo } from '../data/conbini';
@@ -114,17 +116,21 @@ export function ConbiniPage() {
 
       <div className="stack" style={{ gap: 8 }}>
         <div className="section-title" style={{ margin: 0 }}>추천 영상</div>
-        <div className="cv-videos" data-no-ptr>
-          {videos.map((v) => (
-            <button key={v.id} className="cv-video" onClick={() => openVideo(v.id, 0)}>
-              <span className="cv-thumb">
-                <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
-                <span className="cv-play"><Play size={16} fill="currentColor" /></span>
-              </span>
-              <span className="cv-video-title">{v.title}</span>
-              <span className="xs faint">{v.channel}</span>
-            </button>
-          ))}
+        <div data-no-ptr>
+          <Swiper className="cv-videos" slidesPerView="auto" slidesPerGroup={1} speed={300} threshold={5} spaceBetween={10} slidesOffsetBefore={16} slidesOffsetAfter={16}>
+            {videos.map((v) => (
+              <SwiperSlide key={v.id} className="cv-slide">
+                <button className="cv-video" onClick={() => openVideo(v.id, 0)}>
+                  <span className="cv-thumb">
+                    <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
+                    <span className="cv-play"><Play size={16} fill="currentColor" /></span>
+                  </span>
+                  <span className="cv-video-title">{v.title}</span>
+                  <span className="xs faint">{v.channel}</span>
+                </button>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
 
