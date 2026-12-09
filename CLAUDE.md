@@ -26,6 +26,7 @@ src/
     trip.ts        항공·숙소(details/notes)·days(items)·todos·risks·packing·tips·links·updatedAt
     places.ts      모든 장소 + placeMap (id → Place)
     conbini.ts     편의점 추천 상품(items: 체인·분류·한줄평·엔 가격·mentions·video{id,t}) + 유튜브 videos(챕터 초). 사진 public/conbini/<id>.webp, 체인 로고 public/conbini/logo-*.svg(Wikimedia Commons). 사진은 400px webp, 원본 URL 기록은 scripts/conbini-sources.json (Bing 이미지 썸네일 검색으로 수집 — 사진을 추가·교체할 땐 같은 방식으로 받아 sharp로 400×400 webp 변환)
+    spots.ts       일정 밖 추천 여행지(타입·필터 라벨) + spots-city/spots-daytrip(데이터 24곳, sections·imgs 번호) + spot-images.json(사진 개수, 스크립트가 기록). 사진 public/spots/<id>/<n>.webp(PWA 프리캐시 제외, 런타임 캐시) — `node scripts/fetch-spot-images.mjs [id]`(Bing, 검색어는 scripts/spot-images.json, 엉뚱한 사진은 파일 지우고 번호 당기기)
     whiskies.ts    일본에서 사올 위스키(위스키갤 「일본」 질문글 댓글 추천, mentions = 추천 글 수, added = 직접 추가)
   lib/
     date.ts        parseDate·daysUntil·ddayLabel·formatDate·weekday·tripPhase(before/during/after)·timeToMinutes
@@ -81,6 +82,7 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 - **체크**: 푸시 알림 켜기 카드(PushCard: 켜기·테스트·끄기, 아이폰 비설치·APK·차단 안내), 예약 오픈 D-day + 🔔 남은 알림 시각, risks, packing 체크(localStorage).
 - **날씨**(`/info/weather`, 정보 탭 맨 위 카드): JMA 특보 배너(후쿠오카시 4013000, 경보=빨강·주의보=노랑) · 지금(체감·습도·바람·옷차림) · 24시간 가로 스트립 · 7일(최저~최고 막대, 여행일 D 태그) · 여행 3일(7일 밖이면) · 최근 지진(후쿠오카현 체감). 여행 당일 일정 탭 날씨 줄 아래 특보 배지.
 - **편의점**(`/info/conbini`, 정보 탭 카드): 추천 영상 가로 목록(youtube-nocookie iframe, 챕터 칩으로 `start` 변경) · 검색 · 체인 로고 칩(세븐/로손/패밀리마트/공통) · 분류 칩 · 추천/가격순 · 상품 시트(해당 영상 시작 시각부터 재생). 사진이 없으면 아이콘 fallback.
+- **여행지 추천**(`/info/spots`, `/info/spots/:id`, 정보 탭 위스키 아래): 쇼츠식 Swiper 카드 · 검색 · 종류/거리/소요/분위기 필터(쿼리스트링 저장) · 추천/가까운 순 → 상세(블로그식 글·사진·라이트박스·지도·가는 법·1월 팁).
 - **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(수출입은행 매매기준율 자동, 직접 입력 시 이 기기 우선 + "자동 환율로", 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
 
 ## 플랫폼 동작

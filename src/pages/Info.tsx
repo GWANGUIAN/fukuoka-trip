@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Store, Wine } from 'lucide-react';
+import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Store, Wine, Compass } from 'lucide-react';
 import { trip } from '../data/trip';
 import { items as conbiniItems } from '../data/conbini';
 import { whiskies } from '../data/whiskies';
+import { spots } from '../data/spots';
 import { YenCalculator } from '../components/YenCalculator';
 import { CustomsCalculator } from '../components/CustomsCalculator';
 import { TranslateCard } from '../components/Translate';
@@ -51,6 +52,15 @@ export function Info() {
         <span style={{ flex: 1 }}>
           <span className="small" style={{ display: 'block', fontWeight: 700 }}>일본에서 사올 위스키</span>
           <span className="xs muted">위스키갤 추천 {whiskies.length}개 · 검색·가격대 필터</span>
+        </span>
+        <ChevronRight size={18} className="faint" />
+      </Link>
+
+      <Link to="/info/spots" className="card list-row whisky-entry">
+        <span className="whisky-entry-icon spots"><Compass size={20} /></span>
+        <span style={{ flex: 1 }}>
+          <span className="small" style={{ display: 'block', fontWeight: 700 }}>일정 밖 추천 여행지</span>
+          <span className="xs muted">시내 · 근교 당일치기 {spots.length}곳 · 사진과 글 · 필터</span>
         </span>
         <ChevronRight size={18} className="faint" />
       </Link>

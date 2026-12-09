@@ -1,7 +1,7 @@
 import type { Place } from '../data/types';
 
 /** 두 장소 직선거리 (m) */
-export function distanceM(a: Place, b: Place): number {
+export function distanceM(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
   const R = 6371000;
   const toRad = (d: number) => (d * Math.PI) / 180;
   const dLat = toRad(b.lat - a.lat);

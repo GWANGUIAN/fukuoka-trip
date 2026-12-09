@@ -46,6 +46,14 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,ico,svg}', 'whisky/*.webp', 'conbini/*.webp'],
         navigateFallback: 'index.html',
+        // 여행지 사진은 용량이 커서 프리캐시 대신 본 만큼만 캐시
+        runtimeCaching: [
+          {
+            urlPattern: /\/spots\/.*\.webp$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'spot-images', expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+          },
+        ],
         // 푸시 수신·알림 클릭 처리 (public/push-sw.js)
         importScripts: ['push-sw.js'],
       },

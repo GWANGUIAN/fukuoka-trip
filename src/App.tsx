@@ -13,6 +13,8 @@ import { Together } from './pages/Together';
 import { WhiskyPage } from './pages/Whisky';
 import { ConbiniPage } from './pages/Conbini';
 import { WeatherPage } from './pages/Weather';
+import { SpotsPage } from './pages/Spots';
+import { SpotDetailPage } from './pages/SpotDetail';
 
 function Pages() {
   const { pathname } = useLocation();
@@ -26,6 +28,8 @@ function Pages() {
         <Route path="/together" element={<Together />} />
         <Route path="/info" element={<Info />} />
         <Route path="/info/whisky" element={<WhiskyPage />} />
+        <Route path="/info/spots" element={<SpotsPage />} />
+        <Route path="/info/spots/:id" element={<SpotDetailPage />} />
         <Route path="/info/conbini" element={<ConbiniPage />} />
         <Route path="/info/weather" element={<WeatherPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
