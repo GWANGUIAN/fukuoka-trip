@@ -363,7 +363,7 @@ h1, h2, h3, p { margin: 0; }
 .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.12); color: #fff; }
 .lb-nav.left { left: 10px; }
 .lb-nav.right { right: 10px; }
-.lb-details { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.lb-details { flex: 1; min-height: 0; display: flex; overflow: hidden; }
 .lb-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 12px 0; }
 .lb-action { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 6px; color: var(--text-2); font-size: 12px; }
 .lb-like { color: var(--text); font-size: 14px; font-weight: 700; }
@@ -375,16 +375,21 @@ h1, h2, h3, p { margin: 0; }
 .lb-tags { color: var(--primary); }
 .lb-meta { color: var(--text-2); font-size: 12px; }
 .lb-like-error { color: var(--primary); }
-.photo-comments { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 18px; border-top: 1px solid var(--line); }
-.photo-comments-title { font-weight: 750; font-size: 14px; }
-.photo-comments-list { display: grid; gap: 10px; font-size: 14px; overflow-wrap: anywhere; }
+.photo-comments { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.photo-comments-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.photo-comments-title { padding: 12px 16px 0; border-top: 1px solid var(--line); font-weight: 750; font-size: 14px; }
+.photo-comments-list { display: grid; gap: 16px; padding: 14px 16px 18px; font-size: 14px; overflow-wrap: anywhere; }
 .photo-comments-list p { color: var(--text-2); }
 .photo-comments-list p button { color: var(--primary); text-decoration: underline; }
-.photo-comment { display: flex; gap: 8px; align-items: start; justify-content: space-between; }
-.photo-comment div { display: flex; flex-wrap: wrap; gap: 4px 8px; white-space: pre-wrap; }
-.photo-comment button { display: grid; place-items: center; min-width: 40px; min-height: 40px; color: var(--text-2); }
-.photo-comment-form { display: flex; gap: 8px; align-items: center; }
-.photo-comment-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 24px; padding: 11px 14px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; }
+.photo-comment { display: flex; gap: 10px; align-items: flex-start; }
+.comment-avatar { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--navy-soft); color: var(--navy); font-size: 13px; font-weight: 800; }
+.comment-content { flex: 1; min-width: 0; white-space: pre-wrap; line-height: 1.45; }
+.photo-comments-list .comment-content p { color: var(--text); }
+.comment-content b { margin-right: 4px; }
+.comment-content time { display: block; margin-top: 4px; color: var(--text-2); font-size: 12px; }
+.photo-comment button { display: grid; place-items: center; min-width: 40px; min-height: 40px; margin: -3px -8px 0 0; color: var(--text-2); }
+.photo-comment-form { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--surface); }
+.photo-comment-form input { min-width: 0; flex: 1; border: 0; border-radius: 0; padding: 11px 4px; background: transparent; color: var(--text); font: inherit; font-size: 16px; }
 .photo-comment-form button { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--primary); border-radius: 50%; }
 .photo-comment-form button:disabled { opacity: .45; }
 .lb-content :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

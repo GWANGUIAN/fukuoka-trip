@@ -135,6 +135,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
         {i < photos.length - 1 && <button className="lb-nav right" onClick={() => setI(i + 1)} aria-label="다음"><ChevronRight size={22} /></button>}
       </div>
       <div className="lb-details">
+        <PhotoComments key={p.id} photoId={p.id}>
         <div className="lb-actions">
           <button className={`lb-action lb-like${reaction?.liked ? ' is-liked' : ''}`} disabled={!reactions.likes || reactions.busy} aria-pressed={!!reaction?.liked} aria-label={`좋아요 ${reaction?.count ?? 0}개${reaction?.liked ? ', 취소' : ', 누르기'}`} onClick={() => void reactions.toggle(p.id)}>
             <Heart size={25} fill={reaction?.liked ? 'currentColor' : 'none'} /> <span>{reaction?.count ?? 0}</span>
@@ -160,7 +161,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
           </div>
         </div>
         <div className="lb-caption">{p.caption && <p><b>{shortName(p.member)}</b> {p.caption}</p>}{!!p.tags?.length && <p className="lb-tags">{p.tags.map(t => `#${t}`).join(' ')}</p>}<p className="lb-meta">{[fmtTaken(p.takenAt), p.day ? `DAY ${p.day}` : '', title, p.locationName || place?.name].filter(Boolean).join(' · ')} {p.googlePlaceId && <GoogleName id={p.googlePlaceId} />}</p>{reactions.error && <p className="lb-like-error" role="status">{reactions.error}</p>}</div>
-        <PhotoComments key={p.id} photoId={p.id} />
+        </PhotoComments>
       </div>
       </div>
       {editing && <PhotoEditor photo={p} onClose={() => setEditing(false)} />}
