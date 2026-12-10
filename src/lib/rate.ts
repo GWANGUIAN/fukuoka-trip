@@ -61,7 +61,7 @@ export interface YenRate {
   setManual: (r: number | null) => void;
 }
 
-/** 엔화 계산기·위스키·번역 공통 환율: 직접 입력(이 기기) > 자동(수출입은행) > 9.3 */
+/** 엔화 계산기·위스키 공통 환율: 직접 입력(이 기기) > 자동(수출입은행) > 9.3 */
 export function useYenRate(): YenRate {
   const [manual, setManual] = useOverride<number>('fk-rate');
   const { data } = useRates();

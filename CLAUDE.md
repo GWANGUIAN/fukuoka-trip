@@ -16,7 +16,7 @@
 ## 스택
 Vite 6 · React 18 · TypeScript · React Router 6 (**HashRouter**, `base: '/fukuoka-trip/'`) · lucide-react 아이콘 · Pretendard(CDN) ·
 vite-plugin-pwa(autoUpdate) · `@vis.gl/react-google-maps` · Capacitor 7 (appId `io.github.gwanguian.fukuokatrip`).
-백엔드: `worker/` Cloudflare Worker `fukuoka-trip-api` (D1 `fukuoka-trip` · R2 `fukuoka-trip-photos` · Workers AI) — https://fukuoka-trip-api.bbaa3218.workers.dev
+백엔드: `worker/` Cloudflare Worker `fukuoka-trip-api` (D1 `fukuoka-trip` · R2 `fukuoka-trip-photos`) — https://fukuoka-trip-api.bbaa3218.workers.dev
 
 ## 구조
 ```
@@ -44,9 +44,9 @@ src/
     photos.ts      사진 전역 스토어(usePhotos)·업로드 큐(동시 2장, 1600px webp + 원본)·촬영 시각 → 일정 자동 매칭
     image.ts       resizeImage(canvas)·exifTakenAt(JPEG EXIF)
   components/      StatusBadge · CategoryIcon · PlaceRow(펼침, 영업 배지) · PlaceDetail · PlaceActions(지도/길찾기/예약/블로그)
-                   PlaceExtras(로그인 시 메뉴 번역·지출 추가·지도에선 장소 사진) · LegRow · FlightCard · YenCalculator
+                   PlaceExtras(로그인 시 지출 추가·지도에선 장소 사진) · LegRow · FlightCard · YenCalculator
                    BottomNav · PullToRefresh · Weather(WeatherChip/DayWeatherLine) · Modal(바텀시트) · AuthGate/WhoAmI
-                   Translate(TranslateButton/TranslateCard) · album/(Album, PhotoParts: Upload·Thumbs·Lightbox, ItemPhotos)
+                   album/(Album, PhotoParts: Upload·Thumbs·Lightbox, ItemPhotos)
                    wallet/(Wallet, ExpenseForm)
   pages/           Home · Schedule · MapPage · Checklist · Together(?tab=album|wallet) · Info · Whisky(/info/whisky) · Weather(/info/weather)
   App.tsx          라우트 · ScrollToTop(탭 이동 시 맨 위) · ErrorBoundary(지도 인증 실패 등 오류 자동 복구) · UploadStatus(전역 업로드 토스트)
@@ -54,7 +54,7 @@ src/
   styles/global.css 디자인 토큰(라이트/다크) + 전체 스타일
 worker/            Cloudflare Worker (별도 package, wrangler.toml)
   src/index.ts     라우터·CORS·에러 → http.ts(Env·json·usage 제한) auth.ts(초대코드 로그인·HMAC 토큰·이미지 서명 URL)
-                   expenses.ts · photos.ts(R2 thumb/orig, /img 서명 URL, ?dl=1 다운로드) · translate.ts
+                   expenses.ts · photos.ts(R2 thumb/orig, /img 서명 URL, ?dl=1 다운로드)
   migrations/      D1 스키마 (photos · expenses · settings(rate) · usage)
 scripts/           make-web-icons.mjs(npm run icons:web) · make-og.mjs(npm run og, Jua 폰트 경로 변환) · make-placeholders.mjs
 assets/            Capacitor 아이콘·스플래시 소스, fonts/Jua
@@ -83,7 +83,7 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 - **날씨**(`/info/weather`, 정보 탭 맨 위 카드): JMA 특보 배너(후쿠오카시 4013000, 경보=빨강·주의보=노랑) · 지금(체감·습도·바람·옷차림) · 24시간 가로 스트립 · 7일(최저~최고 막대, 여행일 D 태그) · 여행 3일(7일 밖이면) · 최근 지진(후쿠오카현 체감). 여행 당일 일정 탭 날씨 줄 아래 특보 배지.
 - **편의점**(`/info/conbini`, 정보 탭 카드): 추천 영상 가로 목록(youtube-nocookie iframe, 챕터 칩으로 `start` 변경) · 검색 · 체인 로고 칩(세븐/로손/패밀리마트/공통) · 분류 칩 · 추천/가격순 · 상품 시트(해당 영상 시작 시각부터 재생). 사진이 없으면 아이콘 fallback.
 - **여행지 추천**(`/info/spots`, `/info/spots/:id`, 정보 탭 위스키 아래): 쇼츠식 Swiper 카드 · 검색 · 종류/거리/소요/분위기 필터(쿼리스트링 저장) · 추천/가까운 순 → 상세(블로그식 글·사진·라이트박스·지도·가는 법·1월 팁).
-- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 메뉴판·간판 번역(사진 → 1280px jpeg → Worker: Llama 4 Scout로 글자 읽기 → gpt-oss-120b(reasoning low)로 한국어 이름·설명, 20–40초, 번역 형식 깨지면 1회 재시도 후 원문+"다시 번역", 1인 하루 40회, 최근 5개 기기 저장), 엔→원 계산기(수출입은행 매매기준율 자동, 직접 입력 시 이 기기 우선 + "자동 환율로", 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
+- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 엔→원 계산기(수출입은행 매매기준율 자동, 직접 입력 시 이 기기 우선 + "자동 환율로", 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
 
 ## 플랫폼 동작
 - **PWA 자동 업데이트**: `registerSW` — 새 버전 감지 시 즉시 적용·새로고침, 화면 복귀 시와 30분마다 확인. 배포 후 옛 캐시가 보이는 문제를 막기 위한 것이라 제거하지 말 것.
@@ -104,11 +104,8 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 - 비밀값: `INVITE_CODE`·`TOKEN_SECRET`은 `wrangler secret`으로만 저장, 로컬은 gitignore된 `worker/.dev.vars`. 레포(공개)에 커밋 금지.
 - 사진·지출 금액은 D1/R2에만 있고 레포에는 없다. 사전 정산분 seed도 `wrangler d1 execute --remote`로 넣었다(레포에 SQL 없음).
 - CORS: `ALLOWED_ORIGINS`(wrangler.toml vars)에 있는 origin만 반사. OPTIONS는 인증 전 204, 모든 에러 응답에도 CORS 헤더. 쿠키 없이 Bearer 토큰. `<img>`는 서명 URL(`/img/:id/:variant?exp&sig`, 하루 단위 만료로 URL 고정 → 캐시).
-- 프론트 API 주소: GitHub repo variable `VITE_API_URL` → deploy.yml. 로컬은 `.env.local`. 로컬 Worker로 테스트하려면 `.env.development.local`에 `VITE_API_URL=http://localhost:8787` + launch.json `api`(wrangler dev, D1·R2 로컬, AI는 원격).
-- Workers AI 응답 형식은 모델마다 다름: Llama류는 `{response}`, gpt-oss·Qwen·Gemma 등은 OpenAI식 `choices[0].message.content` → translate.ts `outputOf`로 둘 다 처리. (Gemma 4·Qwen 3.8은 번역에 50초 넘게 걸리고 결과도 비어서 제외)
+- 프론트 API 주소: GitHub repo variable `VITE_API_URL` → deploy.yml. 로컬은 `.env.local`. 로컬 Worker로 테스트하려면 `.env.development.local`에 `VITE_API_URL=http://localhost:8787` + launch.json `api`(wrangler dev, D1·R2 로컬).
 - 개발 서버(5173)에서 옛 화면이 보이면 같은 포트의 `web-prod`가 등록한 서비스워커 때문일 수 있음 → SW 해제 후 새로고침.
-- Workers AI 무료 플랜: Gemma 3·DeepSeek 등 일부 모델은 막혀 있고 Qwen3-30B는 지원 종료. 모델 바꿀 땐 `npx wrangler ai models`로 확인.
-  하루 10,000 뉴런 무료(넘으면 과금 없이 요청 실패). 번역 1회 ≈ 200–300 뉴런 → 3인 합계 하루 40–50회 정도. 출력 토큰 단가가 커서 모델 고를 땐 출력 단가를 본다(gpt-oss-120b 68k/M < Llama 3.3 70B 205k/M 뉴런).
 - **푸시 알림**(예약 오픈·할 일만): 빌드 때 vite 플러그인이 `trip.todos` → `dist/notify.json`. Worker cron(`*/5 * * * *`) → `runCron`(notify.ts)이 그 json을 읽고 `dueNotices`(worker/src/notifyRules.ts — 프론트 체크 탭 🔔 표시도 같은 파일을 import)로 계산 → `push_subs` 전체에 Web Push(webpush.ts: RFC 8291 aes128gcm + VAPID, 의존성 없음) → `push_sent`에 키 기록(중복 방지, 날짜 바뀌면 새 키).
   - 규칙: 시각 있음 = 전날 21:00 + 10분 전 / 날짜만 = 전날 21:00 + 당일 09:00 (KST), 1시간 넘게 늦은 알림은 버림.
   - 서비스워커: `public/push-sw.js`(push·notificationclick)를 workbox `importScripts`로 포함. 개발 서버(`npm run dev`)에선 SW가 없으니 `web-prod`(빌드 후 vite preview) 설정으로 확인.
@@ -121,7 +118,7 @@ android/           Capacitor 생성 프로젝트(커밋됨)
   - 지갑 환율: `rate_manual=1`이면 `settings.rate`, 아니면 `rate_auto` → `/expenses`가 `rateSource`·`rateDate` 반환, `DELETE /settings/rate` = 자동 복귀.
   - 응답 형식 메모: 운항현황 시각은 `"0655"`(HHMM), terminalId P01/P02/P03=T1/탑승동/T2. 승객예고 T2 출국장은 `t2dg1`·`t2dg2`·`t2dgsum2`(마지막 행 atime "합계"). 수출입은행 `deal_bas_r`는 콤마 포함 문자열, 11시 전·휴일은 빈 배열. 관세청은 XML(`getRetrieveTrifFxrtInfo`, `<item>`의 `currSgn`·`fxrt`·`aplyBgnDt`, 58개 통화 한 번에, **JPY는 1엔당**(8.29) → 100엔 단위로 변환).
   - 로컬 웹이 5174 등 다른 포트로 뜨면 launch.json `api`의 `--var ALLOWED_ORIGINS:` 에 포함돼 있어야 CORS 통과.
-- 제한: 번역 1인 하루 40회, 사진 1인 하루 300장(원본 ≤25MB), 테스트 알림 하루 10회, 로그인 실패 IP당 분당 5회 (`usage` 테이블).
+- 제한: 사진 1인 하루 300장(원본 ≤25MB), 테스트 알림 하루 10회, 로그인 실패 IP당 분당 5회 (`usage` 테이블).
 
 ## 주의할 점 (과거에 겪은 문제)
 - `useEffect(() => window.scrollTo(0,0))`처럼 값을 반환하는 화살표 함수는 "destroy is not a function" 에러 → 블록 본문으로.

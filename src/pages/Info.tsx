@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Languages, Lightbulb, Link2, Plane, Smartphone, Store, Wine, Compass } from 'lucide-react';
+import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Lightbulb, Link2, Plane, Smartphone, Store, Wine, Compass } from 'lucide-react';
 import { trip } from '../data/trip';
 import { items as conbiniItems } from '../data/conbini';
 import { whiskies } from '../data/whiskies';
 import { spots } from '../data/spots';
 import { YenCalculator } from '../components/YenCalculator';
 import { CustomsCalculator } from '../components/CustomsCalculator';
-import { TranslateCard } from '../components/Translate';
 import { useWeatherWeek, weatherInfo } from '../lib/weather';
 import { hasWarning, useWeatherAlerts } from '../lib/live';
 
@@ -64,11 +63,6 @@ export function Info() {
         </span>
         <ChevronRight size={18} className="faint" />
       </Link>
-
-      <section>
-        <h2 className="section-title"><Languages size={16} /> 메뉴판 · 간판 번역</h2>
-        <TranslateCard />
-      </section>
 
       <section>
         <h2 className="section-title"><JapaneseYen size={16} /> 엔화 계산기 · 면세 체크</h2>

@@ -1,7 +1,6 @@
 export interface Env {
   DB: D1Database;
   PHOTOS: R2Bucket;
-  AI: Ai;
   ALLOWED_ORIGINS: string;
   MEMBERS: string;
   INVITE_CODE: string;

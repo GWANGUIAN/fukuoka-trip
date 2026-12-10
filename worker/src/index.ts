@@ -5,7 +5,6 @@ import { weatherAlerts } from './jma';
 import { getRates } from './rates';
 import { HttpError, corsHeaders, json, withCors, type Env } from './http';
 import { deletePhoto, listPhotos, serveImage, updatePhoto, uploadPhoto } from './photos';
-import { translate } from './translate';
 import { pushKey, runCron, subscribe, testPush, unsubscribe } from './notify';
 import { earnStamp, listStamps } from './stamps';
 
@@ -46,8 +45,6 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (seg.length === 2 && m === 'PUT') return updatePhoto(req, env, seg[1], member);
     if (seg.length === 2 && m === 'DELETE') return deletePhoto(env, seg[1], member);
   }
-
-  if (m === 'POST' && pathname === '/translate') return translate(req, env, member);
 
   if (m === 'POST' && pathname === '/push/subscribe') return subscribe(req, env, member);
   if (m === 'DELETE' && pathname === '/push/subscribe') return unsubscribe(req, env);
