@@ -1,38 +1,38 @@
 :root {
-  --bg: #ffffff;
+  --bg: #f2f4f7;
   --surface: #ffffff;
-  --surface-2: #f4f5f7;
-  --line: #e9eaee;
-  --text: #1f2a37;
-  --text-2: #5b6573;
-  --text-3: #9aa1ab;
-  --primary: #f2665a;
-  --primary-soft: #fde7e4;
+  --surface-2: #eef1f5;
+  --line: #dfe4eb;
+  --text: #191f28;
+  --text-2: #4e5968;
+  --text-3: #737e8c;
+  --primary: #e5484d;
+  --primary-soft: #fdebec;
   --navy: #1f3a5f;
-  --navy-soft: #e5ebf3;
+  --navy-soft: #e6edf7;
 
-  --st-confirmed: #1f9d6b;
-  --st-confirmed-bg: #e3f5ed;
-  --st-booked: #2f6fdb;
-  --st-booked-bg: #e5eefc;
-  --st-pending: #d98a12;
-  --st-pending-bg: #fcf1dd;
-  --st-walkin: #0e8f9a;
-  --st-walkin-bg: #ddf3f4;
-  --st-candidate: #7a5bd6;
-  --st-candidate-bg: #efeafb;
-  --st-optional: #6b7280;
-  --st-optional-bg: #eef0f2;
-  --st-excluded: #9aa1ab;
-  --st-excluded-bg: #f1f2f4;
+  --st-confirmed: #087f5b;
+  --st-confirmed-bg: #e3f6ee;
+  --st-booked: #2563d9;
+  --st-booked-bg: #e8f0fd;
+  --st-pending: #a86200;
+  --st-pending-bg: #fff2d9;
+  --st-walkin: #0b7a87;
+  --st-walkin-bg: #e0f4f6;
+  --st-candidate: #6c4fd0;
+  --st-candidate-bg: #f0ecfc;
+  --st-optional: #5c6675;
+  --st-optional-bg: #eef0f4;
+  --st-excluded: #808a97;
+  --st-excluded-bg: #f0f2f5;
 
-  --day1: #f2665a;
-  --day2: #2f6fdb;
-  --day3: #1f9d6b;
+  --day1: #e5484d;
+  --day2: #2563d9;
+  --day3: #087f5b;
 
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow: 0 1px 2px rgba(31, 42, 55, 0.04), 0 4px 16px rgba(31, 42, 55, 0.05);
+  --shadow: 0 1px 2px rgba(25, 31, 40, 0.04), 0 6px 20px rgba(25, 31, 40, 0.05);
   --nav-h: 64px;
   --maxw: 520px;
   color-scheme: light;
@@ -168,6 +168,7 @@ h1, h2, h3, p { margin: 0; }
 .day-head { padding: 4px 2px; }
 .day-head .t { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 .wx-line { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); display: grid; gap: 4px; }
+:root[data-theme='light'] .wx-line { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .wx-line .row { flex-wrap: wrap; }
 .wx-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
 

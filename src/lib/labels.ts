@@ -30,4 +30,4 @@ export const AREA_LABEL: Record<Area, string> = {
 };
 
 export const DAY_COLOR = ['var(--day1)', 'var(--day2)', 'var(--day3)'];
-export const DAY_HEX = ['#F2665A', '#2F6FDB', '#1F9D6B'];
+export const DAY_HEX = ['#E5484D', '#2563D9', '#087F5B'];

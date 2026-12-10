@@ -5,7 +5,7 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 
 // index.html의 첫 페인트용 스크립트도 같은 키·색을 쓴다
 const KEY = 'fk-theme';
-const THEME_COLOR = { light: '#FFFFFF', dark: '#14181F' };
+const THEME_COLOR = { light: '#F2F4F7', dark: '#14181F' };
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 function readMode(): ThemeMode {
