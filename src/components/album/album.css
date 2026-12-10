@@ -46,3 +46,17 @@
 .profile-edit-button, .profile-reset { min-height:40px; padding:0 9px; font-size:12px; font-weight:700; color:var(--text-2); }
 .profile-edit-button { display:inline-flex; align-items:center; gap:4px; border-radius:10px; background:var(--navy-soft); color:var(--navy); }
 .profile-error { width:100%; color:var(--primary); font-size:12px; }
+
+.profile-crop-dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 20px; border: 0; border-radius: 18px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); overflow-y: auto; }
+.profile-crop-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.profile-crop-dialog > p { margin: 8px 0 12px; color: var(--text-2); font-size: 13px; }
+.profile-crop-head { display: flex; align-items: center; justify-content: space-between; }
+.profile-crop-head h2 { margin: 0; font-size: 17px; }
+.profile-crop-head button { min-height: 44px; padding: 0 8px; color: var(--text-2); }
+.profile-crop-preview { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1; margin: auto; border-radius: 12px; background: var(--surface-2); touch-action: none; cursor: grab; }
+.profile-crop-preview:active { cursor: grabbing; }
+.profile-crop-controls { display: grid; gap: 4px; margin: 14px 0; }
+.profile-crop-controls label { display: grid; grid-template-columns: 70px 1fr; align-items: center; min-height: 40px; gap: 10px; color: var(--text-2); font-size: 13px; }
+.profile-crop-controls input { width: 100%; accent-color: var(--navy); }
+.profile-crop-save { width: 100%; min-height: 44px; }
+.profile-crop-dialog :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
