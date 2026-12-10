@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ExternalLink, Play, Search, Store, ThumbsUp, Utensils, X } from 'lucide-react';
+import { InfoBackLink } from '../components/InfoBackLink';
+import { ExternalLink, Play, Search, Store, ThumbsUp, Utensils, X } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import { Modal } from '../components/Modal';
@@ -109,7 +109,7 @@ export function ConbiniPage() {
   return (
     <div className="page">
       <div>
-        <Link to="/info" className="back-link"><ChevronLeft size={16} /> 정보</Link>
+        <InfoBackLink />
         <h1 className="page-title">편의점 추천 상품</h1>
         <p className="page-sub">유튜브·여행 후기 기반 {items.length}개</p>
       </div>

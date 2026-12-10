@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { APIProvider, AdvancedMarker, Map } from '@vis.gl/react-google-maps';
 import { ChevronLeft, ChevronRight, Clock, ExternalLink, MapPinOff, Navigation, Snowflake, Ticket, TrainFront, X, CalendarX } from 'lucide-react';
 import { trip } from '../data/trip';
@@ -34,6 +34,7 @@ function Viewer({ spot, count, index, onClose, onGo }: { spot: Spot; count: numb
 
 export function SpotDetailPage() {
   const { id = '' } = useParams();
+  const { state } = useLocation();
   const spot = spotMap[id];
   const [view, setView] = useState(0);
   useEffect(() => { window.scrollTo(0, 0); setView(0); }, [id]);
@@ -49,7 +50,7 @@ export function SpotDetailPage() {
     return best;
   }, [spot]);
 
-  if (!spot) return <Navigate to="/info/spots" replace />;
+  if (!spot) return <Navigate to="/info/spots" state={state} replace />;
 
   const count = spotImageCount(spot.id);
   const idx = spots.findIndex((s) => s.id === spot.id);
@@ -64,7 +65,7 @@ export function SpotDetailPage() {
 
   return (
     <div className="page spot-detail">
-      <Link to="/info/spots" className="back-link"><ChevronLeft size={16} /> 여행지 추천</Link>
+      <Link to="/info/spots" state={state} className="back-link"><ChevronLeft size={16} /> 여행지 추천</Link>
 
       <div className="spot-hero">
         {count > 0 ? <img src={spotImg(spot.id, 1)} alt={spot.name} onClick={() => setView(1)} /> : <div className="spot-noimg spot-hero-img" />}
@@ -156,15 +157,15 @@ export function SpotDetailPage() {
       </section>
 
       <div className="spot-pn">
-        <Link to={`/info/spots/${prev.id}`}><ChevronLeft size={16} /> {prev.name}</Link>
-        <Link to={`/info/spots/${next.id}`}>{next.name} <ChevronRight size={16} /></Link>
+        <Link to={`/info/spots/${prev.id}`} state={state}><ChevronLeft size={16} /> {prev.name}</Link>
+        <Link to={`/info/spots/${next.id}`} state={state}>{next.name} <ChevronRight size={16} /></Link>
       </div>
 
       <section className="spot-sec">
         <h2>비슷한 여행지</h2>
         <div className="spot-sim">
           {similar.map((s) => (
-            <Link key={s.id} to={`/info/spots/${s.id}`}>
+            <Link key={s.id} to={`/info/spots/${s.id}`} state={state}>
               <SpotThumb s={s} className="spot-sim-img" />
               <span>{s.name}</span>
             </Link>

@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
-import { AlertCircle, BedDouble, CalendarClock, ChevronRight, Plane, Sun } from 'lucide-react';
+import { AlertCircle, BedDouble, CalendarClock, ChevronRight, Compass, Plane, Store, Sun, Wine } from 'lucide-react';
 import { trip } from '../data/trip';
+import { items as conbiniItems } from '../data/conbini';
+import { whiskies } from '../data/whiskies';
+import { spots } from '../data/spots';
 import { placeMap } from '../data/places';
 import { ddayLabel, daysUntil, formatDate, tripPhase } from '../lib/date';
 import { FlightRow } from '../components/FlightCard';
@@ -10,6 +13,12 @@ import { DAY_COLOR } from '../lib/labels';
 import { rainSummary, useWeather, useWeatherWeek, weatherInfo } from '../lib/weather';
 import { WeatherArt } from '../components/WeatherArt';
 import { WeatherChip } from '../components/Weather';
+
+const PICKS = [
+  { to: '/info/conbini', icon: Store, tone: 'cvs', label: '편의점', sub: `추천 ${conbiniItems.length}개` },
+  { to: '/info/whisky', icon: Wine, tone: 'whisky', label: '위스키', sub: `추천 ${whiskies.length}개` },
+  { to: '/info/spots', icon: Compass, tone: 'spots', label: '여행지', sub: `일정 밖 ${spots.length}곳` },
+];
 
 export function Home() {
   const phase = tripPhase();
@@ -93,6 +102,16 @@ export function Home() {
           ))}
         </div>
       </section>
+
+      <nav className="home-picks" aria-label="추천 모음">
+        {PICKS.map(({ to, icon: Icon, tone, label, sub }) => (
+          <Link key={to} to={to} state={{ from: 'home' }} className="card home-pick">
+            <span className={`whisky-entry-icon ${tone}`}><Icon size={20} /></span>
+            <span className="small" style={{ fontWeight: 700 }}>{label}</span>
+            <span className="xs faint">{sub}</span>
+          </Link>
+        ))}
+      </nav>
 
       <section>
         <h2 className="section-title"><Plane size={16} /> 항공편 <span className="more">{trip.baggage}</span></h2>

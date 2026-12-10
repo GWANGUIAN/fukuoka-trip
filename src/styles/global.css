@@ -527,6 +527,10 @@ h1, h2, h3, p { margin: 0; }
 .map-legend-current { width: 13px; height: 13px; border-width: 2px; box-shadow: 0 0 0 3px #1672e833; margin-left: 8px; }
 
 /* ===== 여행지 추천 (spots) ===== */
+/* 홈: 추천 모음 바로가기 */
+.home-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.home-pick { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 6px; text-align: center; }
+.home-pick .whisky-entry-icon { margin-bottom: 3px; }
 .whisky-entry-icon.spots { background: var(--navy-soft); color: var(--navy); }
 .spot-chip-gap { flex: none; width: 6px; }
 .chips .chip { flex: none; white-space: nowrap; }

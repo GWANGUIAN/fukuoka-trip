@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ExternalLink, Search, ThumbsUp, Wine, X } from 'lucide-react';
+import { InfoBackLink } from '../components/InfoBackLink';
+import { ExternalLink, Search, ThumbsUp, Wine, X } from 'lucide-react';
 import { Modal } from '../components/Modal';
 import { useYenRate } from '../lib/rate';
 import { WHISKY_CATEGORY_LABEL, whiskies, type Whisky, type WhiskyCategory } from '../data/whiskies';
@@ -62,7 +62,7 @@ export function WhiskyPage() {
   return (
     <div className="page">
       <div>
-        <Link to="/info" className="back-link"><ChevronLeft size={16} /> 정보</Link>
+        <InfoBackLink />
         <h1 className="page-title">일본에서 사올 위스키</h1>
         <p className="page-sub">위스키갤 추천 {whiskies.length}개</p>
       </div>

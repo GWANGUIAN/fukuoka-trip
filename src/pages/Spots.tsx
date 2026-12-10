@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, Clock, Compass, Search, TrainFront, X } from 'lucide-react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { InfoBackLink } from '../components/InfoBackLink';
+import { Clock, Compass, Search, TrainFront, X } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import {
@@ -25,6 +26,7 @@ function Chip<T extends string>({ cur, val, label, on }: { cur: T | 'all'; val: 
 
 export function SpotsPage() {
   const [sp, setSp] = useSearchParams();
+  const { state } = useLocation();
   const q = sp.get('q') ?? '';
   const kind = (sp.get('kind') ?? 'all') as SpotKind | 'all';
   const range = (sp.get('range') ?? 'all') as SpotRange | 'all';
@@ -36,7 +38,7 @@ export function SpotsPage() {
     const n = new URLSearchParams(sp);
     if (!v || v === 'all' || (k === 'sort' && v === 'rec')) n.delete(k);
     else n.set(k, v);
-    setSp(n, { replace: true });
+    setSp(n, { replace: true, state });
   };
 
   const list = useMemo(() => {
@@ -51,13 +53,13 @@ export function SpotsPage() {
   }, [q, kind, range, dur, season, sort]);
 
   const filtered = q || kind !== 'all' || range !== 'all' || dur !== 'all' || season !== 'all';
-  const reset = () => setSp(new URLSearchParams(), { replace: true });
+  const reset = () => setSp(new URLSearchParams(), { replace: true, state });
   const shorts = list.filter((s) => spotImageCount(s.id) > 0);
 
   return (
     <div className="page">
       <div>
-        <Link to="/info" className="back-link"><ChevronLeft size={16} /> 정보</Link>
+        <InfoBackLink />
         <h1 className="page-title">일정 밖 추천 여행지</h1>
         <p className="page-sub">시내 · 근교 당일치기 {spots.length}곳 · 일정에 아직 없는 곳들</p>
       </div>
@@ -66,7 +68,7 @@ export function SpotsPage() {
         <Swiper className="spot-shorts" slidesPerView="auto" spaceBetween={10} data-no-ptr>
           {shorts.map((s) => (
             <SwiperSlide key={s.id} className="spot-short">
-              <Link to={`/info/spots/${s.id}`}>
+              <Link to={`/info/spots/${s.id}`} state={state}>
                 <img src={spotImg(s.id, 1)} alt={s.name} loading="lazy" />
                 <span className="spot-short-badges">
                   <b>{KIND_LABEL[s.kind]}</b>
@@ -122,7 +124,7 @@ export function SpotsPage() {
       ) : (
         <div className="stack" style={{ gap: 12 }}>
           {list.map((s) => (
-            <Link key={s.id} to={`/info/spots/${s.id}`} className="card spot-card">
+            <Link key={s.id} to={`/info/spots/${s.id}`} state={state} className="card spot-card">
               <SpotThumb s={s} className="spot-card-img" />
               <div className="spot-card-body">
                 <div className="spot-card-tags xs">
