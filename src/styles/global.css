@@ -335,7 +335,10 @@ h1, h2, h3, p { margin: 0; }
 .tl-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .cal-btn { width: 28px; height: 28px; margin: -4px -4px -4px 0; }
 .cal-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-weight: 650; font-size: 14px; }
-.cal-option img, .cal-option svg { width: 28px; height: 28px; flex: none; }
+.cal-option img { width: 28px; height: 28px; flex: none; }
+.cal-option img.apple { border-radius: 7px; border: 1px solid var(--line); }
+/* 삼성 아이콘은 배경이 투명하고 숫자가 검정이라 흰 바탕이 필요 */
+.cal-option img.samsung { background: #fff; border-radius: 7px; padding: 2px; }
 
 /* ───── 앨범 ───── */
 .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }

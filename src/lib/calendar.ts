@@ -76,6 +76,24 @@ export function eventRange(e: CalEvent) {
   return { begin: at(e.time.start), end: at(e.time.end), allDay: false };
 }
 
+/**
+ * 웹에서 삼성 캘린더 작성 화면을 여는 Chrome intent 링크 (시험용).
+ * Chrome은 BROWSABLE을 허용한 화면만 열어서 폰에 따라 안 열릴 수 있다 → 그땐 fallback 주소로 돌아온다.
+ */
+export function samsungIntentUrl(e: CalEvent, fallback: string): string {
+  const { begin, end, allDay } = eventRange(e);
+  const extras = [
+    `S.title=${encodeURIComponent(e.title)}`,
+    `S.eventLocation=${encodeURIComponent(e.location)}`,
+    `S.description=${encodeURIComponent(e.description)}`,
+    `l.beginTime=${begin}`,
+    `l.endTime=${end}`,
+    `B.allDay=${allDay}`,
+    `S.browser_fallback_url=${encodeURIComponent(fallback)}`,
+  ];
+  return `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event;package=com.samsung.android.calendar;${extras.join(';')};end`;
+}
+
 export function googleCalendarUrl(e: CalEvent): string {
   const dates = e.time ? `${utc(e.date, e.time.start)}/${utc(e.date, e.time.end)}` : `${dateOnly(e.date)}/${dateOnly(e.date, 1)}`;
   const q = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates, details: e.description, location: e.location, ctz: 'Asia/Tokyo' });
