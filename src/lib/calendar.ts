@@ -68,6 +68,14 @@ const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}
 const dateOnly = (date: string, addDays = 0) => stamp(new Date(Date.parse(`${date}T00:00:00Z`) + addDays * 86_400_000)).slice(0, 8);
 const utc = (date: string, minutes: number) => stamp(new Date(Date.parse(`${date}T00:00:00Z`) + (minutes - JST_OFFSET) * 60_000));
 
+/** 안드로이드 캘린더 앱에 넘길 시작·종료(epoch ms). 종일 일정은 UTC 자정 기준 */
+export function eventRange(e: CalEvent) {
+  const midnight = Date.parse(`${e.date}T00:00:00Z`);
+  if (!e.time) return { begin: midnight, end: midnight + 86_400_000, allDay: true };
+  const at = (minutes: number) => midnight + (minutes - JST_OFFSET) * 60_000;
+  return { begin: at(e.time.start), end: at(e.time.end), allDay: false };
+}
+
 export function googleCalendarUrl(e: CalEvent): string {
   const dates = e.time ? `${utc(e.date, e.time.start)}/${utc(e.date, e.time.end)}` : `${dateOnly(e.date)}/${dateOnly(e.date, 1)}`;
   const q = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates, details: e.description, location: e.location, ctz: 'Asia/Tokyo' });
