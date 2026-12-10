@@ -1,3 +1,4 @@
+import { listProfiles, updateProfile } from './profiles';
 import { login, requireMember } from './auth';
 import { createExpense, deleteExpense, listExpenses, resetRate, setRate, updateExpense } from './expenses';
 import { getCrowd, getFlight } from './airport';
@@ -36,6 +37,9 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (seg.length === 3 && m === 'POST') return createPhotoComment(req, env, seg[1], member);
     if (seg.length === 4 && m === 'DELETE') return deletePhotoComment(env, seg[1], seg[3], member);
   }
+
+  if (m === 'GET' && pathname === '/profiles') return listProfiles(env);
+  if ((m === 'PUT' || m === 'DELETE') && pathname === '/profiles/me') return updateProfile(req, env, member);
 
   if (m === 'GET' && pathname === '/me') return json({ member });
   if (m === 'GET' && pathname === '/flight-booking') return json({ reference: env.FLIGHT_BOOKING_REFERENCE ?? null }, 200, { 'Cache-Control': 'private, no-store' });

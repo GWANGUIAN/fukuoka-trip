@@ -1,3 +1,4 @@
+import { ProfileAvatar } from './ProfileAvatar';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Download, Heart, ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
@@ -124,7 +125,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
     <div className="lightbox" data-no-ptr>
       <div className="lb-content">
       <div className="lb-top">
-        <div className="lb-profile"><span className="lb-avatar" aria-hidden="true">{shortName(p.member).slice(0, 1)}</span><span><b>{shortName(p.member)}</b><small>{p.locationName || place?.name || '우리의 여행'} · {i + 1} / {photos.length}</small></span></div>
+        <div className="lb-profile"><ProfileAvatar member={p.member} className="lb-avatar" /><span><b>{shortName(p.member)}</b><small>{p.locationName || place?.name || '우리의 여행'} · {i + 1} / {photos.length}</small></span></div>
         <button className="lb-close" onClick={onClose} aria-label="닫기"><X size={22} /></button>
       </div>
       <Swiper className="lb-swiper" modules={[Virtual]} virtual initialSlide={index} onSwiper={(instance) => { swiper.current = instance; }} onSlideChange={(instance) => { setI(instance.activeIndex); setEditing(false); }} onTouchStart={() => setDragging(true)} onTouchEnd={() => setDragging(false)} touchStartPreventDefault={false} aria-label="사진과 댓글, 좌우로 밀어 이동">

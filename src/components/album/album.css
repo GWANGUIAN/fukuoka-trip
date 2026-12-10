@@ -39,3 +39,10 @@
 .album-schedule-title { color: var(--text-2); font-size: 12px; font-weight: 650; }
 .album button:focus-visible, .album select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 @media (max-width: 340px) { .album-heading { gap: 4px; } .album-upload { padding-inline: 11px; } }
+
+.profile-editor { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; border-radius:14px; background:var(--surface, var(--navy-soft)); }
+.profile-editor-copy { flex:1; min-width:100px; display:grid; gap:2px; font-size:13px; }
+.profile-editor-copy span { color:var(--text-2); font-size:12px; }
+.profile-edit-button, .profile-reset { min-height:40px; padding:0 9px; font-size:12px; font-weight:700; color:var(--text-2); }
+.profile-edit-button { display:inline-flex; align-items:center; gap:4px; border-radius:10px; background:var(--navy-soft); color:var(--navy); }
+.profile-error { width:100%; color:var(--primary); font-size:12px; }

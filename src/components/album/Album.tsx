@@ -7,6 +7,7 @@ import { formatDate } from '../../lib/date';
 import { refreshPhotos, usePhotos, type Photo } from '../../lib/photos';
 import { useLocalStorage } from '../../lib/storage';
 import { Lightbox, Thumbs, UploadButton } from './PhotoParts';
+import { ProfileEditor } from './ProfileAvatar';
 import './album.css';
 
 interface Group {
@@ -59,6 +60,8 @@ export function Album() {
         <button className="album-refresh" onClick={() => refreshPhotos()} aria-label="사진 새로고침"><RefreshCw size={17} /></button>
         <UploadButton label="사진 추가" className="album-upload" />
       </div>
+
+      <ProfileEditor />
 
       {all && all.length === 0 && (
         <div className="album-empty">
