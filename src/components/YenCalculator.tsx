@@ -64,8 +64,11 @@ export function YenCalculator() {
       )}
       <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
         {[1000, 5500, 10000, 30000].map((v) => (
-          <button key={v} className="btn" onClick={() => setInput(String(v))}>{yen(v)}</button>
+          <button key={v} className="btn" onClick={() => setInput(String(price + v))}>+{yen(v)}</button>
         ))}
+        {price > 0 && (
+          <button className="btn" onClick={() => setInput('')}><RotateCcw size={14} /> 지우기</button>
+        )}
       </div>
       <div className="xs faint row" style={{ flexWrap: 'wrap', gap: 6 }}>
         <Calculator size={12} />
