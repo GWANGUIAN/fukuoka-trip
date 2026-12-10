@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Download, Heart, ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
+import { Download, Heart, ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Virtual } from 'swiper/modules';
+import type { Swiper as SwiperInstance } from 'swiper';
+import 'swiper/css';
+import 'swiper/css/virtual';
 import { PhotoEditor, GoogleName } from './PhotoEditor';
 import { trip } from '../../data/trip';
 import { placeMap } from '../../data/places';
@@ -88,15 +93,15 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
   const reactions = usePhotoLikes();
   const [i, setI] = useState(index);
   const [editing, setEditing] = useState(false);
-  const touch = useRef<number | null>(null);
+  const swiper = useRef<SwiperInstance | null>(null);
   const p = photos[Math.min(i, photos.length - 1)];
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === 'ArrowLeft') setI((x) => Math.max(0, x - 1));
-      if (e.key === 'ArrowRight') setI((x) => Math.min(photos.length - 1, x + 1));
+      if (e.key === 'ArrowLeft') swiper.current?.slidePrev();
+      if (e.key === 'ArrowRight') swiper.current?.slideNext();
     };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -113,8 +118,6 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
 
   if (!p) return null;
   const place = p.placeId ? placeMap[p.placeId] : undefined;
-  const title = itemTitle(p);
-  const reaction = reactions.likes?.find((item) => item.photoId === p.id);
 
   return createPortal(
     <div className="lightbox" data-no-ptr>
@@ -123,33 +126,29 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
         <div className="lb-profile"><span className="lb-avatar" aria-hidden="true">{shortName(p.member).slice(0, 1)}</span><span><b>{shortName(p.member)}</b><small>{p.locationName || place?.name || '우리의 여행'} · {i + 1} / {photos.length}</small></span></div>
         <button className="lb-close" onClick={onClose} aria-label="닫기"><X size={22} /></button>
       </div>
-      <div className="lb-img" onTouchStart={(e) => (touch.current = e.touches[0].clientX)} onTouchEnd={(e) => {
-        if (touch.current === null) return;
-        const dx = e.changedTouches[0].clientX - touch.current;
-        touch.current = null;
-        if (dx > 50) setI((x) => Math.max(0, x - 1));
-        if (dx < -50) setI((x) => Math.min(photos.length - 1, x + 1));
-      }}>
-        <img key={p.id} src={p.thumbUrl} alt={p.caption || '여행 사진'} />
-        {i > 0 && <button className="lb-nav left" onClick={() => setI(i - 1)} aria-label="이전"><ChevronLeft size={22} /></button>}
-        {i < photos.length - 1 && <button className="lb-nav right" onClick={() => setI(i + 1)} aria-label="다음"><ChevronRight size={22} /></button>}
-      </div>
-      <div className="lb-details">
-        <PhotoComments key={p.id} photoId={p.id}>
+      <Swiper className="lb-swiper" modules={[Virtual]} virtual initialSlide={index} onSwiper={(instance) => { swiper.current = instance; }} onSlideChange={(instance) => { setI(instance.activeIndex); setEditing(false); }} touchStartPreventDefault={false} aria-label="사진과 댓글, 좌우로 밀어 이동">
+        {photos.map((photo, photoIndex) => {
+          const photoPlace = photo.placeId ? placeMap[photo.placeId] : undefined;
+          const title = itemTitle(photo);
+          const reaction = reactions.likes?.find((item) => item.photoId === photo.id);
+          return <SwiperSlide key={photo.id} virtualIndex={photoIndex}>
+            {({ isActive }) => isActive ? <div className="lb-details">
+        <PhotoComments key={photo.id} photoId={photo.id}>
+        <div className="lb-img"><img src={photo.thumbUrl} alt={photo.caption || '여행 사진'} draggable={false} onDragStart={(event) => event.preventDefault()} /></div>
         <div className="lb-actions">
-          <button className={`lb-action lb-like${reaction?.liked ? ' is-liked' : ''}`} disabled={!reactions.likes || reactions.busy} aria-pressed={!!reaction?.liked} aria-label={`좋아요 ${reaction?.count ?? 0}개${reaction?.liked ? ', 취소' : ', 누르기'}`} onClick={() => void reactions.toggle(p.id)}>
+          <button className={`lb-action lb-like${reaction?.liked ? ' is-liked' : ''}`} disabled={!reactions.likes || reactions.busy} aria-pressed={!!reaction?.liked} aria-label={`좋아요 ${reaction?.count ?? 0}개${reaction?.liked ? ', 취소' : ', 누르기'}`} onClick={() => void reactions.toggle(photo.id)}>
             <Heart size={25} fill={reaction?.liked ? 'currentColor' : 'none'} /> <span>{reaction?.count ?? 0}</span>
           </button>
-          <div className="lb-tools"><a className="lb-action" href={downloadUrl(p)} target="_blank" rel="noreferrer"><Download size={17} /> 원본</a>
-          {auth?.member === p.member && <button className="lb-action" onClick={() => setEditing(true)}>수정</button>}
-          {auth?.member === p.member && (
+          <div className="lb-tools"><a className="lb-action" href={downloadUrl(photo)} target="_blank" rel="noreferrer"><Download size={17} /> 원본</a>
+          {auth?.member === photo.member && <button className="lb-action" onClick={() => setEditing(true)}>수정</button>}
+          {auth?.member === photo.member && (
             <button
               className="lb-action"
               onClick={async () => {
                 if (!confirm('이 사진을 지울까요? 3명 모두에게서 사라져요.')) return;
                 try {
-                  await deletePhoto(p.id);
-                  setI((x) => Math.max(0, x - (x === photos.length - 1 ? 1 : 0)));
+                  await deletePhoto(photo.id);
+                  if (photoIndex === photos.length - 1) swiper.current?.slidePrev(0);
                 } catch (e) {
                   alert((e as Error).message);
                 }
@@ -160,9 +159,12 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
           )}
           </div>
         </div>
-        <div className="lb-caption">{p.caption && <p><b>{shortName(p.member)}</b> {p.caption}</p>}{!!p.tags?.length && <p className="lb-tags">{p.tags.map(t => `#${t}`).join(' ')}</p>}<p className="lb-meta">{[fmtTaken(p.takenAt), p.day ? `DAY ${p.day}` : '', title, p.locationName || place?.name].filter(Boolean).join(' · ')} {p.googlePlaceId && <GoogleName id={p.googlePlaceId} />}</p>{reactions.error && <p className="lb-like-error" role="status">{reactions.error}</p>}</div>
+        <div className="lb-caption">{photo.caption && <p><b>{shortName(photo.member)}</b> {photo.caption}</p>}{!!photo.tags?.length && <p className="lb-tags">{photo.tags.map(t => `#${t}`).join(' ')}</p>}<p className="lb-meta">{[fmtTaken(photo.takenAt), photo.day ? `DAY ${photo.day}` : '', title, photo.locationName || photoPlace?.name].filter(Boolean).join(' · ')} {photo.googlePlaceId && <GoogleName id={photo.googlePlaceId} />}</p>{reactions.error && <p className="lb-like-error" role="status">{reactions.error}</p>}</div>
         </PhotoComments>
-      </div>
+      </div> : <div className="lb-slide-preview" aria-hidden="true"><img src={photo.thumbUrl} alt="" draggable={false} onDragStart={(event) => event.preventDefault()} /></div>}
+          </SwiperSlide>;
+        })}
+      </Swiper>
       </div>
       {editing && <PhotoEditor photo={p} onClose={() => setEditing(false)} />}
     </div>,
