@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
+import { initTheme } from './lib/theme';
 import './styles/global.css';
 
 // 새 배포가 있으면 서비스워커를 갱신하고 페이지를 자동 새로고침 (일정 업데이트 즉시 반영)
@@ -18,6 +19,8 @@ const updateSW = registerSW({
     updateSW(true);
   },
 });
+
+initTheme();
 
 // 안드로이드 앱(Capacitor WebView) 안에서는 target=_blank 링크가 열리지 않으므로
 // 외부 링크(구글맵·예약·블로그)를 직접 이동시켜 시스템 브라우저/구글맵 앱으로 넘깁니다.

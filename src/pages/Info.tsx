@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, JapaneseYen, Lightbulb, Link2, Plane, Smartphone } from 'lucide-react';
+import { ExternalLink, JapaneseYen, Lightbulb, Link2, Plane, Smartphone, SunMoon } from 'lucide-react';
 import { trip } from '../data/trip';
 import { items as conbiniItems } from '../data/conbini';
 import { whiskies } from '../data/whiskies';
 import { spots } from '../data/spots';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { YenCalculator } from '../components/YenCalculator';
 import { CustomsCalculator } from '../components/CustomsCalculator';
 import { useWeatherWeek, weatherInfo } from '../lib/weather';
@@ -99,6 +100,11 @@ export function Info() {
           <div>아이폰: 사파리 공유 버튼 → <b>홈 화면에 추가</b> → 추가된 앱에서 체크 탭 알림 켜기.</div>
           <div>한 번 열어두면 오프라인에서도 일정을 볼 수 있어요.</div>
         </div>
+      </section>
+
+      <section>
+        <h2 className="section-title"><SunMoon size={16} /> 화면 테마</h2>
+        <ThemeToggle />
       </section>
 
       <div className="footer-note">

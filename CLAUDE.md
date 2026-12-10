@@ -85,7 +85,7 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 - **날씨**(`/info/weather`, 정보 탭 맨 위 카드): JMA 특보 배너(후쿠오카시 4013000, 경보=빨강·주의보=노랑) · 지금(체감·습도·바람·옷차림) · 24시간 가로 스트립 · 7일(최저~최고 막대, 여행일 D 태그) · 여행 3일(7일 밖이면) · 최근 지진(후쿠오카현 체감). 여행 당일 일정 탭 날씨 줄 아래 특보 배지.
 - **편의점**(`/info/conbini`, 정보 탭 카드): 추천 영상 가로 목록(youtube-nocookie iframe, 챕터 칩으로 `start` 변경) · 검색 · 체인 로고 칩(세븐/로손/패밀리마트/공통) · 분류 칩 · 추천/가격순 · 상품 시트(해당 영상 시작 시각부터 재생). 사진이 없으면 아이콘 fallback.
 - **여행지 추천**(`/info/spots`, `/info/spots/:id`, 정보 탭 위스키 아래): 쇼츠식 Swiper 카드 · 검색 · 종류/거리/소요/분위기 필터(쿼리스트링 저장) · 추천/가까운 순 → 상세(블로그식 글·사진·라이트박스·지도·가는 법·1월 팁).
-- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 엔→원 계산기(수출입은행 매매기준율 자동, 직접 입력 시 이 기기 우선 + "자동 환율로", 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내.
+- **정보**: 상단 "일본에서 사올 위스키" 카드 → `/info/whisky`(검색 = 이름·브랜드·종류·태그, 종류·가격대(엔) 칩, 추천순/가격순, 바텀시트, 원화는 `fk-rate` 환율). 사진은 `public/whisky/<id>.webp` — `node scripts/fetch-whisky-images.mjs [id]`(Bing 검색, 엉뚱한 사진은 `scripts/whisky-images.json` overrides에 URL 지정), PWA 프리캐시에 포함. 엔→원 계산기(수출입은행 매매기준율 자동, 직접 입력 시 이 기기 우선 + "자동 환율로", 세전 ¥5,000 면세 체크 = 가격/1.1), tips, links, 앱 설치 안내, 맨 아래 화면 테마(시스템/라이트/다크, `fk-theme` — `lib/theme.ts`가 `<html data-theme>`를 설정하고 CSS 다크 토큰은 `:root[data-theme='dark']`에 정의. 첫 페인트용 스크립트는 index.html).
 
 ## 플랫폼 동작
 - **PWA 자동 업데이트**: `registerSW` — 새 버전 감지 시 즉시 적용·새로고침, 화면 복귀 시와 30분마다 확인. 배포 후 옛 캐시가 보이는 문제를 막기 위한 것이라 제거하지 말 것.

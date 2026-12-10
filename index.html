@@ -7,6 +7,20 @@
     <meta name="description" content="수빈 · 지연 · 광의의 2027.1.22 – 1.24 후쿠오카 2박 3일 여행 일정" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#14181F" media="(prefers-color-scheme: dark)" />
+    <script>
+      // 첫 화면이 깜빡이지 않도록 저장된 테마를 먼저 적용 (src/lib/theme.ts와 같은 규칙)
+      (function () {
+        var m = null;
+        try { m = JSON.parse(localStorage.getItem('fk-theme')); } catch (e) {}
+        var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (m === 'dark' || m === 'light') {
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (el) {
+            el.setAttribute('content', dark ? '#14181F' : '#FFFFFF');
+          });
+        }
+      })();
+    </script>
     <link rel="icon" href="/fukuoka-trip/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/fukuoka-trip/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/fukuoka-trip/apple-touch-icon.png" />
