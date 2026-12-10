@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CalendarPlus } from 'lucide-react';
 import { trip } from '../data/trip';
 import type { ScheduleItem } from '../data/types';
-import { calendarEvent, eventRange, googleCalendarUrl, samsungIntentUrl, type CalEvent } from '../lib/calendar';
+import { calendarEvent, eventRange, googleCalendarUrl, type CalEvent } from '../lib/calendar';
 import { Modal } from './Modal';
 
 const APK_URL = 'https://github.com/GWANGUIAN/fukuoka-trip/releases/latest/download/fukuoka-trip.apk';
@@ -55,12 +55,6 @@ export function CalendarButton({ day, item }: { day: number; item: ScheduleItem 
                 삼성 캘린더
               </button>
             )}
-            {os === 'android' && !native && (
-              <a className="cal-option" href={samsungIntentUrl(event, window.location.href)} onClick={() => setOpen(false)}>
-                <img className="samsung" src={`${base}calendar/samsung-calendar.png`} alt="" />
-                삼성 캘린더 (시험)
-              </a>
-            )}
             {os === 'apple' && !native && (
               // iOS는 .ics 링크를 열면 파일 저장 없이 "일정 추가" 화면이 뜬다
               <a className="cal-option" href={`${base}ics/${item.id}.ics`} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
@@ -74,7 +68,7 @@ export function CalendarButton({ day, item }: { day: number; item: ScheduleItem 
             </a>
             {os === 'android' && !device && (
               <div className="xs faint">
-                {native ? '삼성 캘린더는 새 버전 안드로이드 앱에서 추가할 수 있어요.' : '삼성 캘린더가 안 열리면 안드로이드 앱에서 추가해 주세요.'}{' '}
+                삼성 캘린더는 {native ? '새 버전 ' : ''}안드로이드 앱에서 추가할 수 있어요.{' '}
                 <a href={APK_URL} style={{ textDecoration: 'underline' }}>앱 받기</a>
               </div>
             )}
