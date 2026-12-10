@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ChevronRight, CloudSun, ExternalLink, JapaneseYen, Lightbulb, Link2, Plane, Smartphone, Store, Wine, Compass } from 'lucide-react';
+import { ExternalLink, JapaneseYen, Lightbulb, Link2, Plane, Smartphone } from 'lucide-react';
 import { trip } from '../data/trip';
 import { items as conbiniItems } from '../data/conbini';
 import { whiskies } from '../data/whiskies';
@@ -16,13 +16,11 @@ function WeatherEntry() {
   const now = data ? `지금 ${data.now.temp}° ${weatherInfo(data.now.code).label}` : '지금 날씨';
   const alert = !alerts ? '시간별 · 7일 예보' : alerts.warnings.length ? `${alerts.warnings[0].label}${alerts.warnings.length > 1 ? ` 외 ${alerts.warnings.length - 1}` : ''}` : '특보 없음';
   return (
-    <Link to="/info/weather" className="card list-row whisky-entry">
-      <span className={`whisky-entry-icon wx-entry-icon${warn ? ' warn' : ''}`}>{warn ? <AlertTriangle size={20} /> : <CloudSun size={20} />}</span>
-      <span style={{ flex: 1 }}>
-        <span className="small" style={{ display: 'block', fontWeight: 700 }}>후쿠오카 날씨</span>
-        <span className={`xs ${warn ? 'wx-warn-text' : 'muted'}`}>{now} · {alert}</span>
+    <Link to="/info/weather" className="menu-banner menu-banner--weather info-banner">
+      <span>
+        <span className="menu-banner-title">후쿠오카 날씨</span>
+        <span className="menu-banner-sub">{now} · {warn ? `⚠ ${alert}` : alert}</span>
       </span>
-      <ChevronRight size={18} className="faint" />
     </Link>
   );
 }
@@ -37,31 +35,25 @@ export function Info() {
 
       <WeatherEntry />
 
-      <Link to="/info/conbini" className="card list-row whisky-entry">
-        <span className="whisky-entry-icon cvs"><Store size={20} /></span>
-        <span style={{ flex: 1 }}>
-          <span className="small" style={{ display: 'block', fontWeight: 700 }}>편의점 추천 상품</span>
-          <span className="xs muted">세븐·로손·패밀리마트 {conbiniItems.length}개 · 유튜브 영상</span>
+      <Link to="/info/conbini" className="menu-banner menu-banner--cvs info-banner">
+        <span>
+          <span className="menu-banner-title">편의점 추천 상품</span>
+          <span className="menu-banner-sub">세븐·로손·패밀리마트 {conbiniItems.length}개 · 유튜브 영상</span>
         </span>
-        <ChevronRight size={18} className="faint" />
       </Link>
 
-      <Link to="/info/whisky" className="card list-row whisky-entry">
-        <span className="whisky-entry-icon whisky"><Wine size={20} /></span>
-        <span style={{ flex: 1 }}>
-          <span className="small" style={{ display: 'block', fontWeight: 700 }}>일본에서 사올 위스키</span>
-          <span className="xs muted">위스키갤 추천 {whiskies.length}개 · 검색·가격대 필터</span>
+      <Link to="/info/whisky" className="menu-banner menu-banner--whisky info-banner">
+        <span>
+          <span className="menu-banner-title">일본에서 사올 위스키</span>
+          <span className="menu-banner-sub">위스키갤 추천 {whiskies.length}개 · 검색·가격대 필터</span>
         </span>
-        <ChevronRight size={18} className="faint" />
       </Link>
 
-      <Link to="/info/spots" className="card list-row whisky-entry">
-        <span className="whisky-entry-icon spots"><Compass size={20} /></span>
-        <span style={{ flex: 1 }}>
-          <span className="small" style={{ display: 'block', fontWeight: 700 }}>일정 밖 추천 여행지</span>
-          <span className="xs muted">시내 · 근교 당일치기 {spots.length}곳 · 사진과 글 · 필터</span>
+      <Link to="/info/spots" className="menu-banner menu-banner--spots info-banner">
+        <span>
+          <span className="menu-banner-title">일정 밖 추천 여행지</span>
+          <span className="menu-banner-sub">시내 · 근교 당일치기 {spots.length}곳 · 사진과 글 · 필터</span>
         </span>
-        <ChevronRight size={18} className="faint" />
       </Link>
 
       <section>

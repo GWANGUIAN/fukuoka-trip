@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertCircle, BedDouble, CalendarClock, ChevronRight, Compass, Plane, Store, Sun, Wine } from 'lucide-react';
+import { AlertCircle, BedDouble, CalendarClock, ChevronRight, Plane, Sun } from 'lucide-react';
 import { trip } from '../data/trip';
 import { items as conbiniItems } from '../data/conbini';
 import { whiskies } from '../data/whiskies';
@@ -15,9 +15,9 @@ import { WeatherArt } from '../components/WeatherArt';
 import { WeatherChip } from '../components/Weather';
 
 const PICKS = [
-  { to: '/info/conbini', icon: Store, tone: 'cvs', label: '편의점', sub: `추천 ${conbiniItems.length}개` },
-  { to: '/info/whisky', icon: Wine, tone: 'whisky', label: '위스키', sub: `추천 ${whiskies.length}개` },
-  { to: '/info/spots', icon: Compass, tone: 'spots', label: '여행지', sub: `일정 밖 ${spots.length}곳` },
+  { to: '/info/conbini', tone: 'cvs', label: '편의점', sub: `추천 ${conbiniItems.length}개` },
+  { to: '/info/whisky', tone: 'whisky', label: '위스키', sub: `추천 ${whiskies.length}개` },
+  { to: '/info/spots', tone: 'spots', label: '여행지', sub: `일정 밖 ${spots.length}곳` },
 ];
 
 export function Home() {
@@ -104,11 +104,10 @@ export function Home() {
       </section>
 
       <nav className="home-picks" aria-label="추천 모음">
-        {PICKS.map(({ to, icon: Icon, tone, label, sub }) => (
-          <Link key={to} to={to} state={{ from: 'home' }} className="card home-pick">
-            <span className={`whisky-entry-icon ${tone}`}><Icon size={20} /></span>
-            <span className="small" style={{ fontWeight: 700 }}>{label}</span>
-            <span className="xs faint">{sub}</span>
+        {PICKS.map(({ to, tone, label, sub }) => (
+          <Link key={to} to={to} state={{ from: 'home' }} className={`menu-banner menu-banner--${tone} home-pick`}>
+            <span className="menu-banner-title">{label}</span>
+            <span className="menu-banner-sub">{sub}</span>
           </Link>
         ))}
       </nav>

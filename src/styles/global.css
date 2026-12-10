@@ -536,8 +536,19 @@ h1, h2, h3, p { margin: 0; }
 /* ===== 여행지 추천 (spots) ===== */
 /* 홈: 추천 모음 바로가기 */
 .home-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.home-pick { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 6px; text-align: center; }
-.home-pick .whisky-entry-icon { margin-bottom: 3px; }
+.menu-banner { position: relative; overflow: hidden; display: flex; color: #fff; background-color: #263645; background-size: cover; background-position: center; border-radius: 14px; text-decoration: none; isolation: isolate; }
+.menu-banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 17, 26, .88), rgba(10, 17, 26, .48) 65%, rgba(10, 17, 26, .2)); }
+.menu-banner:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.menu-banner--cvs { background-image: url('../assets/banners/cvs.webp'); }
+.menu-banner--whisky { background-image: url('../assets/banners/whisky.webp'); }
+.menu-banner--spots { background-image: url('../assets/banners/spots.webp'); }
+.menu-banner--weather { background-image: url('../assets/banners/weather.webp'); }
+.menu-banner-title, .menu-banner-sub { display: block; }
+.menu-banner-title { font-size: 15px; font-weight: 800; line-height: 1.35; }
+.menu-banner-sub { margin-top: 5px; font-size: 12px; line-height: 1.4; color: #fff; }
+.home-pick { min-height: 108px; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 12px; background-position: 70% center; }
+.home-pick::before { background: linear-gradient(0deg, rgba(10, 17, 26, .9), rgba(10, 17, 26, .15)); }
+.info-banner { min-height: 100px; align-items: center; padding: 18px; }
 .whisky-entry-icon.spots { background: var(--navy-soft); color: var(--navy); }
 .spot-chip-gap { flex: none; width: 6px; }
 .chips .chip { flex: none; white-space: nowrap; }
