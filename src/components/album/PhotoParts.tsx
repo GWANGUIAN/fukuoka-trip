@@ -93,6 +93,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
   const reactions = usePhotoLikes();
   const [i, setI] = useState(index);
   const [editing, setEditing] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const swiper = useRef<SwiperInstance | null>(null);
   const p = photos[Math.min(i, photos.length - 1)];
 
@@ -126,13 +127,13 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
         <div className="lb-profile"><span className="lb-avatar" aria-hidden="true">{shortName(p.member).slice(0, 1)}</span><span><b>{shortName(p.member)}</b><small>{p.locationName || place?.name || '우리의 여행'} · {i + 1} / {photos.length}</small></span></div>
         <button className="lb-close" onClick={onClose} aria-label="닫기"><X size={22} /></button>
       </div>
-      <Swiper className="lb-swiper" modules={[Virtual]} virtual initialSlide={index} onSwiper={(instance) => { swiper.current = instance; }} onSlideChange={(instance) => { setI(instance.activeIndex); setEditing(false); }} touchStartPreventDefault={false} aria-label="사진과 댓글, 좌우로 밀어 이동">
+      <Swiper className="lb-swiper" modules={[Virtual]} virtual initialSlide={index} onSwiper={(instance) => { swiper.current = instance; }} onSlideChange={(instance) => { setI(instance.activeIndex); setEditing(false); }} onTouchStart={() => setDragging(true)} onTouchEnd={() => setDragging(false)} touchStartPreventDefault={false} aria-label="사진과 댓글, 좌우로 밀어 이동">
         {photos.map((photo, photoIndex) => {
           const photoPlace = photo.placeId ? placeMap[photo.placeId] : undefined;
           const title = itemTitle(photo);
           const reaction = reactions.likes?.find((item) => item.photoId === photo.id);
           return <SwiperSlide key={photo.id} virtualIndex={photoIndex}>
-            {({ isActive }) => isActive ? <div className="lb-details">
+            {({ isActive }) => <div className="lb-details" aria-hidden={!isActive} ref={(element) => { if (element) element.inert = !isActive && !dragging; }}>
         <PhotoComments key={photo.id} photoId={photo.id}>
         <div className="lb-img"><img src={photo.thumbUrl} alt={photo.caption || '여행 사진'} draggable={false} onDragStart={(event) => event.preventDefault()} /></div>
         <div className="lb-actions">
@@ -161,7 +162,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
         </div>
         <div className="lb-caption">{photo.caption && <p><b>{shortName(photo.member)}</b> {photo.caption}</p>}{!!photo.tags?.length && <p className="lb-tags">{photo.tags.map(t => `#${t}`).join(' ')}</p>}<p className="lb-meta">{[fmtTaken(photo.takenAt), photo.day ? `DAY ${photo.day}` : '', title, photo.locationName || photoPlace?.name].filter(Boolean).join(' · ')} {photo.googlePlaceId && <GoogleName id={photo.googlePlaceId} />}</p>{reactions.error && <p className="lb-like-error" role="status">{reactions.error}</p>}</div>
         </PhotoComments>
-      </div> : <div className="lb-slide-preview" aria-hidden="true"><img src={photo.thumbUrl} alt="" draggable={false} onDragStart={(event) => event.preventDefault()} /></div>}
+      </div>}
           </SwiperSlide>;
         })}
       </Swiper>

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { CalendarDays, ChevronDown, Grid2X2, Images, RefreshCw, SlidersHorizontal, X } from 'lucide-react';
 import { trip } from '../../data/trip';
 import { shortName } from '../../lib/api';
 import { DAY_COLOR } from '../../lib/labels';
@@ -7,6 +7,7 @@ import { formatDate } from '../../lib/date';
 import { refreshPhotos, usePhotos, type Photo } from '../../lib/photos';
 import { useLocalStorage } from '../../lib/storage';
 import { Lightbox, Thumbs, UploadButton } from './PhotoParts';
+import './album.css';
 
 interface Group {
   key: string;
@@ -52,47 +53,46 @@ export function Album() {
   const flat = useMemo(() => gallery.flatMap((g) => g.photos), [gallery]);
 
   return (
-    <div className="stack" style={{ gap: 16 }}>
-      <div className="row" style={{ gap: 8 }}>
-        <div style={{ flex: 1, display: 'grid' }}>
-          <UploadButton />
-        </div>
-        <button className="icon-btn" onClick={() => refreshPhotos()} aria-label="새로고침"><RefreshCw size={16} /></button>
-      </div>
-      <div className="xs faint" style={{ marginTop: -8 }}>
-        촬영 시각으로 일정에 자동 분류돼요 · 원본도 함께 저장 · {all ? `${all.length}장` : '불러오는 중…'}
+    <div className="album">
+      <div className="album-heading">
+        <div className="album-heading-copy"><h2>여행 사진 <span>{all ? all.length : '…'}</span></h2><p>함께 남긴 우리의 순간</p></div>
+        <button className="album-refresh" onClick={() => refreshPhotos()} aria-label="사진 새로고침"><RefreshCw size={17} /></button>
+        <UploadButton label="사진 추가" className="album-upload" />
       </div>
 
       {all && all.length === 0 && (
-        <div className="card small muted" style={{ textAlign: 'center', padding: 28 }}>
-          아직 사진이 없어요. 여행 중 찍은 사진을 올려 같이 봐요 📷
+        <div className="album-empty">
+          <Images size={24} aria-hidden="true" /><strong>아직 사진이 없어요</strong><span>여행의 첫 장면을 함께 남겨보세요.</span>
         </div>
       )}
 
       {all && all.length > 0 && (
-        <div className="stack">
-          <div className="seg wide">
-            <button className={view === 'gallery' ? 'on' : ''} aria-pressed={view === 'gallery'} onClick={() => setView('gallery')}>모아보기</button>
-            <button className={view === 'schedule' ? 'on' : ''} aria-pressed={view === 'schedule'} onClick={() => setView('schedule')}>일정별</button>
+        <div className="album-controls">
+          <div className="album-view" role="group" aria-label="사진 보기 방식">
+            <button className={view === 'gallery' ? 'on' : ''} aria-pressed={view === 'gallery'} onClick={() => setView('gallery')}><Grid2X2 size={16} aria-hidden="true" /> 모아보기</button>
+            <button className={view === 'schedule' ? 'on' : ''} aria-pressed={view === 'schedule'} onClick={() => setView('schedule')}><CalendarDays size={16} aria-hidden="true" /> 일정별</button>
           </div>
-          <div className="chips">
-            <button className={`chip${member === null ? ' active' : ''}`} onClick={() => setMember(null)}>모두</button>
+          <div className="album-filter-head"><span><SlidersHorizontal size={14} aria-hidden="true" /> 올린 사람</span>{(member || tag) && <button onClick={() => { setMember(null); setTag(''); }}><X size={13} aria-hidden="true" /> 초기화</button>}</div>
+          <div className="album-members" role="group" aria-label="사진 올린 사람">
+            <button className={`album-member${member === null ? ' active' : ''}`} aria-pressed={member === null} onClick={() => setMember(null)}>모두 <span>{all.length}</span></button>
             {trip.members.map((m) => (
-              <button key={m} className={`chip${member === m ? ' active' : ''}`} onClick={() => setMember(m)}>
-                {shortName(m)} {all.filter((p) => p.member === m).length}
+              <button key={m} className={`album-member${member === m ? ' active' : ''}`} aria-pressed={member === m} onClick={() => setMember(m)}>
+                {shortName(m)} <span>{all.filter((p) => p.member === m).length}</span>
               </button>
             ))}
           </div>
-          {tags.length > 0 && <label className="photo-label">해시태그 필터<select value={tag} onChange={e => setTag(e.target.value)}><option value="">전체 태그</option>{tags.map(t => <option key={t} value={t}>#{t}</option>)}</select></label>}
-          {photos?.length === 0 && <div className="small faint">아직 올린 사진이 없어요</div>}
+          {tags.length > 0 && <label className="album-tag"><span>태그</span><select value={tag} onChange={e => setTag(e.target.value)}><option value="">전체 태그</option>{tags.map(t => <option key={t} value={t}>#{t}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></label>}
+          {(member || tag) && photos && <p className="album-filter-result">조건에 맞는 사진 {photos.length}장</p>}
         </div>
       )}
 
+      {all && all.length > 0 && photos?.length === 0 && <div className="album-empty"><Images size={24} aria-hidden="true" /><strong>조건에 맞는 사진이 없어요</strong><span>다른 멤버나 태그를 선택해 보세요.</span><button onClick={() => { setMember(null); setTag(''); }}>필터 초기화</button></div>}
+
       {view === 'gallery' &&
         gallery.map((g) => (
-          <section key={g.key}>
-            <h2 className="section-title" style={{ color: g.color }}>
-              {g.title} <span className="more">{g.photos.length}장</span>
+          <section key={g.key} className="album-group">
+            <h2 className="album-group-title">
+              <span className="album-day-dot" style={{ background: g.color ?? 'var(--text-3)' }} />{g.title} <span className="album-group-count">{g.photos.length}장</span>
             </h2>
             <div className="gallery">
               <Thumbs photos={g.photos} onOpen={(i) => setOpen({ key: null, i: flat.indexOf(g.photos[i]) })} />
@@ -102,11 +102,11 @@ export function Album() {
 
       {view === 'schedule' &&
         groups.map((g) => (
-          <section key={g.key} className="stack">
-            <h2 className="section-title" style={{ color: g.color, marginBottom: 0 }}>{g.title}</h2>
+          <section key={g.key} className="album-group album-schedule-group">
+            <h2 className="album-group-title"><span className="album-day-dot" style={{ background: g.color ?? 'var(--text-3)' }} />{g.title}</h2>
             {g.sub.map((s) => (
-              <div key={s.key} className="stack" style={{ gap: 6 }}>
-                {s.title && <div className="xs muted" style={{ fontWeight: 650 }}>{s.title}</div>}
+              <div key={s.key} className="album-schedule-item">
+                {s.title && <div className="album-schedule-title">{s.title}</div>}
                 <Thumbs photos={s.photos} onOpen={(i) => setOpen({ key: s.key, i })} />
               </div>
             ))}

@@ -1,0 +1,41 @@
+.album { display: flex; flex-direction: column; gap: 14px; }
+.album-heading { display: flex; align-items: center; gap: 8px; }
+.album-heading-copy { min-width: 0; flex: 1; }
+.album-heading-copy h2 { font-size: 17px; letter-spacing: -.035em; }
+.album-heading-copy h2 span { margin-left: 3px; color: var(--primary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.album-heading-copy p { margin-top: 1px; color: var(--text-2); font-size: 12px; }
+.album-refresh { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; color: var(--text-2); }
+.album-upload { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; flex: none; padding: 0 17px; border-radius: 13px; background: var(--primary); color: #1f2937; font-weight: 750; font-size: 14px; }
+.album-controls { display: flex; flex-direction: column; gap: 8px; }
+.album-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 13px; background: var(--surface-2); }
+.album-view button { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; color: var(--text-2); font-size: 13px; font-weight: 700; }
+.album-view button.on { color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+.album-filter-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-2); font-size: 12px; font-weight: 700; }
+.album-filter-head > span, .album-filter-head > button { display: flex; align-items: center; gap: 5px; }
+.album-filter-head > button { min-height: 32px; color: var(--text-2); font-size: 12px; }
+.album-members { display: flex; flex-wrap: wrap; gap: 7px; }
+.album-member { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-2); background: var(--surface); font-size: 13px; font-weight: 700; }
+.album-member span { color: var(--text-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.album-member.active { border-color: var(--navy); background: var(--navy-soft); color: var(--navy); }
+.album-member.active span { color: var(--navy); }
+.album-tag { position: relative; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border-radius: 11px; background: var(--surface-2); color: var(--text-2); font-size: 12px; font-weight: 700; }
+.album-tag select { flex: 1; min-width: 0; min-height: 42px; padding: 0 24px 0 0; border: 0; appearance: none; background: transparent; color: var(--text); font: inherit; font-size: 13px; }
+.album-tag > svg { position: absolute; right: 12px; pointer-events: none; }
+.album-filter-result { color: var(--text-2); font-size: 12px; }
+.album-empty { display: grid; justify-items: center; gap: 7px; padding: 34px 16px; border: 1px dashed var(--line); border-radius: 18px; color: var(--text-2); text-align: center; font-size: 13px; }
+.album-empty svg { margin-bottom: 4px; color: var(--navy); }
+.album-empty strong { color: var(--text); font-size: 15px; }
+.album-empty button { min-height: 40px; padding: 0 13px; margin-top: 4px; color: var(--primary); font-weight: 700; }
+.album-group { min-width: 0; }
+.album-group-title { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 14px; font-weight: 750; }
+.album-day-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+.album-group-count { margin-left: auto; color: var(--text-2); font-size: 12px; font-weight: 600; }
+.album .gallery .photo-grid { gap: 4px; margin: 0; }
+.album .photo-grid { gap: 4px; }
+.album .gallery .photo-cell, .album .photo-cell { border-radius: 8px; }
+.album-schedule-group { display: grid; gap: 13px; }
+.album-schedule-group .album-group-title { margin: 0; }
+.album-schedule-item { display: grid; gap: 7px; }
+.album-schedule-title { color: var(--text-2); font-size: 12px; font-weight: 650; }
+.album button:focus-visible, .album select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 340px) { .album-heading { gap: 4px; } .album-upload { padding-inline: 11px; } }
