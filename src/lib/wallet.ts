@@ -72,6 +72,7 @@ export function useWallet(enabled: boolean) {
   const [rateInfo, setRateInfo] = useState<{ source: RateSource; date: string | null }>({ source: cached?.rateSource ?? 'default', date: cached?.rateDate ?? null });
   const [outbox, setOutbox] = useState<Op[]>(() => readJson<Op[]>(OUTBOX_KEY, []));
   const [loading, setLoading] = useState(!cached);
+  const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
 
   const saveOutbox = (next: Op[]) => {
@@ -91,6 +92,7 @@ export function useWallet(enabled: boolean) {
       setError((e as Error).message);
     } finally {
       setLoading(false);
+      setReady(true);
     }
   }, []);
 
@@ -143,6 +145,8 @@ export function useWallet(enabled: boolean) {
     rateSource: rateInfo.source,
     rateDate: rateInfo.date,
     loading,
+    ready,
+    reload,
     error,
     pending: outbox.length,
     save: (e: Expense, isNew: boolean) => run({ kind: isNew ? 'create' : 'update', expense: e }),

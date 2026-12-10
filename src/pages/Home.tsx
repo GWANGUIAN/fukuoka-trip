@@ -14,6 +14,7 @@ import { rainSummary, useWeather, useWeatherWeek, weatherInfo } from '../lib/wea
 import { WeatherArt } from '../components/WeatherArt';
 import { WeatherChip } from '../components/Weather';
 import { LivingHero } from '../components/LivingHero';
+import { RecapEntry } from '../components/recap/Recap';
 
 const PICKS = [
   { to: '/info/conbini', tone: 'cvs', label: '편의점', sub: `추천 ${conbiniItems.length}개` },
@@ -36,6 +37,8 @@ export function Home() {
   return (
     <div className="page">
       <LivingHero weather={currentWeather?.now} />
+
+      <RecapEntry />
 
       <Link to="/info/weather" state={{ from: 'home' }} className="home-weather" aria-label="후쿠오카 날씨 자세히 보기">
         {currentWeather ? (
