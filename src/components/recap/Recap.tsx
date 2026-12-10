@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ArrowRight, MapPin, Pause, Play, RotateCcw, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, LockKeyhole, MapPin, Pause, Play, RotateCcw, Sparkles, X } from 'lucide-react';
 import { AuthGate } from '../AuthGate';
 import { apiFetch } from '../../lib/api';
 import { usePhotos, type Photo } from '../../lib/photos';
@@ -11,7 +11,7 @@ import type { Place } from '../../data/types';
 import sky from '../../assets/hero/fukuoka-sky.webp';
 import './recap.css';
 
-const DURATION = 7500;
+const DURATION = 4500;
 
 export function RecapEntry() {
   const opens = recapOpensAt();
@@ -24,12 +24,17 @@ export function RecapEntry() {
     document.addEventListener('visibilitychange', refresh);
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', refresh); };
   }, [opens, now]);
-  if (opens == null || now < opens) return null;
+  const available = opens !== null && now >= opens;
+  const openingLabel = opens === null ? null : new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(opens);
   return <>
-    <button className="recap-card" onClick={() => setOpen(true)}>
+    <button className={`recap-card${available ? '' : ' recap-card--locked'}`} onClick={() => setOpen(true)} disabled={!available}>
       <span className="recap-card-icon"><Sparkles size={22} /></span>
-      <span className="recap-card-copy"><span>OUR FUKUOKA STORY</span><strong>우리의 여행 리캡</strong><small>함께한 순간을 다시 만나보세요</small></span>
-      <span className="recap-card-play"><Play size={18} fill="currentColor" /></span>
+      <span className="recap-card-copy"><span>OUR FUKUOKA STORY</span><strong>우리의 여행 리캡</strong>{available
+        ? <small>함께한 순간을 다시 만나보세요</small>
+        : <><small>귀국 항공편 출발 3시간 전부터 볼 수 있어요</small><small className="recap-card-opening">{openingLabel ? `${openingLabel} 공개` : '귀국 항공편을 확인하면 공개 시간이 표시돼요'}</small></>}</span>
+      <span className="recap-card-play" aria-hidden="true">{available ? <Play size={18} fill="currentColor" /> : <LockKeyhole size={18} />}</span>
     </button>
     {open && <RecapDialog onClose={() => setOpen(false)} />}
   </>;
