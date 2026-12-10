@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { trip } from '../data/trip';
 import { currentTime, daysUntil, formatDate, tripPhase } from '../lib/date';
-import { useAuth } from '../lib/api';
+import { apiFetch, useAuth } from '../lib/api';
 import planeImage from '../assets/hero/plane-friends.webp';
 import jinairLogo from '../assets/hero/jinair-color.png';
 import gwangui from '../assets/hero/friend-0.webp';
@@ -45,6 +46,32 @@ function Precipitation({ kind }: { kind: 'rain' | 'snow' }) {
     return () => cancelAnimationFrame(frame);
   }, [kind]);
   return <canvas ref={ref} className="hero-precipitation" aria-hidden="true" />;
+}
+
+function BookingReference() {
+  const [reference, setReference] = useState<string | null>(null);
+  const [status, setStatus] = useState('');
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ reference: string | null }>('/flight-booking', { cache: 'no-store' })
+      .then((data) => { if (active) setReference(data.reference); })
+      .catch(() => { if (active) setStatus('예약번호를 불러오지 못했어요'); });
+    return () => { active = false; };
+  }, []);
+  const copy = async () => {
+    if (!reference) return;
+    try {
+      await navigator.clipboard.writeText(reference);
+      setStatus('복사했어요');
+    } catch {
+      setStatus('복사하지 못했어요');
+    }
+  };
+  return <div className="ticket-booking" onClick={(event) => event.stopPropagation()}>
+    <div><span>BOOKING REFERENCE · 항공사 예약번호</span>{reference && <b>{reference}</b>}</div>
+    {reference && <button type="button" onClick={copy} aria-label="항공사 예약번호 복사">{status === '복사했어요' ? <Check size={17} /> : <Copy size={17} />}</button>}
+    {status && <span className="ticket-booking-status" role="status">{status}</span>}
+  </div>;
 }
 
 export function LivingHero({ weather }: { weather?: NowWeather }) {
@@ -99,6 +126,7 @@ export function LivingHero({ weather }: { weather?: NowWeather }) {
       <div className="ticket-heading">FUKUOKA TRIP <span>여행 탑승권</span></div>
       <div className="ticket-route"><div><strong>ICN</strong><span>인천</span></div><div className="ticket-route-mark"><span>✈</span><i /></div><div><strong>FUK</strong><span>후쿠오카</span></div></div>
       <div className="ticket-details"><div><span>DATE</span><b>{formatDate(trip.startDate)}</b></div><div><span>FLIGHT</span><b>{flight.code}</b></div><div><span>DEPARTURE</span><b>{flight.depTime}</b></div><div><span>ARRIVAL</span><b>{flight.arrTime}</b></div></div>
+      {auth && flipped && <BookingReference key={auth.token} />}
       <div className="ticket-divider" />
       <div className="ticket-bottom">
         {auth ? <div className="ticket-passenger">

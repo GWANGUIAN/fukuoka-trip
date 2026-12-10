@@ -5,6 +5,8 @@ export interface Env {
   MEMBERS: string;
   INVITE_CODE: string;
   TOKEN_SECRET: string;
+  /** 항공사 예약번호 (Worker secret) */
+  FLIGHT_BOOKING_REFERENCE?: string;
   NOTIFY_SOURCE: string;
   VAPID_PUBLIC: string;
   VAPID_SUBJECT: string;

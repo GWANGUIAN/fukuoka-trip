@@ -27,6 +27,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   const member = await requireMember(req, env);
 
   if (m === 'GET' && pathname === '/me') return json({ member });
+  if (m === 'GET' && pathname === '/flight-booking') return json({ reference: env.FLIGHT_BOOKING_REFERENCE ?? null }, 200, { 'Cache-Control': 'private, no-store' });
   if (m === 'GET' && pathname === '/stamps') return listStamps(env);
   if (m === 'POST' && pathname === '/stamps') return earnStamp(req, env, member);
 
