@@ -10,7 +10,7 @@ import { useLocalStorage } from '../../lib/storage';
 import { EXPENSE_CATEGORY_LABEL, money, rawMoney, summarize, toKrw, type Currency, type Expense } from '../../lib/settle';
 import { useWallet } from '../../lib/wallet';
 import { ExpenseForm, newExpense } from './ExpenseForm';
-import { KakaoPayButton } from './KakaoPayButton';
+import { PayButtons } from './PayButtons';
 
 export function Wallet() {
   const auth = useAuth()!;
@@ -135,7 +135,7 @@ export function Wallet() {
                 <b>{shortName(t.to)}</b>
                 <span style={{ marginLeft: 'auto', fontWeight: 800 }}>{fmt(t.krw)}</span>
               </div>
-              {t.from === auth.member && <KakaoPayButton krw={t.krw} />}
+              {t.from === auth.member && <PayButtons krw={t.krw} />}
             </div>
           ))
         )}

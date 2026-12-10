@@ -324,9 +324,12 @@ h1, h2, h3, p { margin: 0; }
 .expense-row { width: 100%; text-align: left; }
 .expense-row:disabled { cursor: default; color: inherit; }
 .transfer { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
-.kpay-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-.kpay-btn { display: block; line-height: 0; }
-.kpay-btn:active { transform: scale(0.97); }
+.pay-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.pay-row > span { width: 100%; text-align: right; }
+.pay-btn { display: block; line-height: 0; }
+.pay-btn:active { transform: scale(0.97); }
+/* 토스 브랜드 컬러·심볼은 변형하지 않는다 */
+.pay-btn.toss { display: flex; align-items: center; justify-content: center; gap: 6px; width: 140px; height: 40px; border-radius: 999px; background: #0064ff; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
 
 /* ───── 캘린더에 추가 ───── */
 .tl-actions { display: flex; align-items: center; gap: 6px; flex: none; }
