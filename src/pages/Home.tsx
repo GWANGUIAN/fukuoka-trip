@@ -13,6 +13,7 @@ import { DAY_COLOR } from '../lib/labels';
 import { rainSummary, useWeather, useWeatherWeek, weatherInfo } from '../lib/weather';
 import { WeatherArt } from '../components/WeatherArt';
 import { WeatherChip } from '../components/Weather';
+import { LivingHero } from '../components/LivingHero';
 
 const PICKS = [
   { to: '/info/conbini', tone: 'cvs', label: '편의점', sub: `추천 ${conbiniItems.length}개` },
@@ -34,23 +35,7 @@ export function Home() {
 
   return (
     <div className="page">
-      <section className="hero">
-        <div className="hero-kicker">FUKUOKA · 2027</div>
-        <h1 className="hero-title">지연이와 아이들의<br />후쿠오카 여행</h1>
-        <div className="hero-date">
-          {formatDate(trip.startDate)} – {formatDate(trip.endDate)} · 2박 3일
-        </div>
-        <div className="hero-dday">
-          <div className="members">
-            {trip.members.map((m) => (
-              <span key={m} className="member">{m}</span>
-            ))}
-          </div>
-          <div className="num">
-            {phase.kind === 'before' ? `D-${phase.days}` : phase.kind === 'during' ? `DAY ${phase.day}` : '끝!'}
-          </div>
-        </div>
-      </section>
+      <LivingHero weather={currentWeather?.now} />
 
       <Link to="/info/weather" state={{ from: 'home' }} className="home-weather" aria-label="후쿠오카 날씨 자세히 보기">
         {currentWeather ? (

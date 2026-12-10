@@ -5,7 +5,7 @@ import pngToIco from 'png-to-ico';
 import { writeFile } from 'node:fs/promises';
 
 const SRC = 'assets/icon-only.png';
-const BG = '#162F4B';
+const BG = '#79c8f9';
 
 const out = [
   ['public/favicon-32.png', 32],
@@ -31,6 +31,6 @@ const icoSizes = await Promise.all([16, 32, 48].map((s) => sharp(SRC).resize(s, 
 await writeFile('public/favicon.ico', await pngToIco(icoSizes));
 console.log('✔ public/favicon.ico');
 
-// Android notification badges use only the alpha channel.
-await sharp('assets/icon-foreground.png').trim().resize(72, 72, { fit: 'contain', background: '#0000' })
-  .png().toFile('public/notification-badge.png');
+// 알림 배지는 안드로이드가 알파 채널만 사용하므로 비행기 실루엣을 사용한다.
+const badge = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><path fill="white" d="M68 32 42 26 31 7h-7l5 19-14 1-7-7H3l4 13-4 13h5l7-7 14 1-5 19h7l11-19 26-6c3-1 3-3 0-4z"/></svg>`);
+await sharp(badge).resize(72, 72).png().toFile('public/notification-badge.png');

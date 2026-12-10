@@ -625,3 +625,97 @@ h1, h2, h3, p { margin: 0; }
 .spot-viewer-nav.l { left: 8px; }
 .spot-viewer-nav.r { right: 8px; }
 .spot-viewer-count { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 16px); color: #fff; font-size: 13px; }
+@font-face { font-family: Hippie; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@hippie/hippie/hippie_히피체.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+.living-hero { isolation: isolate; background: #5685a0; }
+:root[data-theme='dark'] .living-hero { background: #5685a0; }
+.living-hero::before { inset: 0; width: auto; height: auto; border-radius: 0; opacity: 1; background: linear-gradient(180deg, rgba(31,55,78,.72), rgba(31,55,78,.14) 70%, rgba(31,55,78,.52)), url('../assets/hero/fukuoka-sky.webp') center 57% / cover; z-index: -2; }
+.living-hero::after { inset: 0; width: auto; height: auto; border-radius: 0; opacity: 1; background: transparent; z-index: -1; pointer-events: none; }
+.living-hero--sunset::after { background: rgba(150, 65, 54, .30); mix-blend-mode: multiply; }
+.living-hero--night::after { background: rgba(10, 24, 63, .65); mix-blend-mode: multiply; }
+.living-hero .hero-title, .living-hero .num { font-family: Hippie, sans-serif; font-weight: 400; color: #fff9e9; -webkit-text-stroke: .8px #8f6158; paint-order: stroke fill; text-shadow: 1px 2px 0 #8f6158, 2px 4px 0 rgba(79,55,68,.35); }
+.living-hero .hero-title { font-size: 28px; line-height: 1.25; }
+.living-hero .hero-dday { margin-top: 12px; }
+.living-hero .hero-dday .num { font-size: 48px; }
+.hero-scene { height: 150px; position: relative; margin: 8px -4px 0; }
+.hero-route { position: absolute; bottom: 24px; left: 3%; right: 3%; display: flex; align-items: center; justify-content: space-between; line-height: 16px; font-size: 10px; letter-spacing: .13em; font-weight: 800; text-shadow: 0 1px 4px #263e4e; }
+.hero-route-line { position: absolute; left: 5%; right: 5%; bottom: 31px; border-top: 2px dashed rgba(255,255,255,.75); }
+.hero-plane-position { position: absolute; bottom: 29px; width: 40%; max-width: 180px; min-width: 135px; transform: translateX(-15%); transition: left 1s ease; }
+.hero-plane { position: relative; animation: hero-float 3s ease-in-out infinite; }
+.hero-passengers { position: absolute; left: 27%; top: 31%; width: 44%; display: flex; justify-content: space-between; }
+.hero-friend { background: #d0e8ed; border: 2px solid #7599a6; border-radius: 50%; width: 29%; aspect-ratio: 1; padding: 0; cursor: pointer; overflow: visible; }
+.hero-friend:focus-visible, .hero-controls button:focus-visible { outline: 3px solid #ffe5a7; outline-offset: 2px; }
+.hero-bubble { position: absolute; bottom: 100%; left: 3%; white-space: nowrap; border-radius: 13px 13px 13px 3px; padding: 7px 10px; background: #fffdf6; color: #344c59; font-size: 12px; font-weight: 700; box-shadow: 0 2px 8px #233b4d55; }
+.hero-precipitation { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-lights { position: absolute; bottom: 13px; left: 2%; display: flex; gap: 8px; pointer-events: none; }
+.hero-lights i { width: 5px; height: 5px; background: #ffe7a3; border-radius: 50%; box-shadow: 0 0 9px 4px #ffc66c; }
+@keyframes hero-float { 50% { transform: translateY(-5px); } }
+@keyframes hero-jump { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .hero-plane, .hero-friend.is-talking { animation: none; } .hero-plane-position { transition: none; } }
+/* 앞면과 탑승권 뒷면 */
+.hero-flip { perspective: 1200px; }
+.hero-flip-inner { display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.hero-flip-inner.is-flipped { transform: rotateY(180deg); }
+.hero-face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.living-hero { cursor: pointer; }
+.hero-plane-position { width: 58%; max-width: 245px; min-width: 0; bottom: 28px; }
+.hero-plane img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 4px rgba(33,54,75,.25)); }
+.hero-passengers { left: 21%; top: 27%; width: 59%; height: 39%; gap: 0; }
+.hero-friend { width: 33.333%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 50%; background: transparent; }
+.hero-friend:hover { background: rgba(255,255,255,.15); }
+.hero-flip-hint { display: block; margin-left: auto; padding: 8px 12px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(27,52,70,.38); color: white; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.hero-flip-hint:focus-visible, .ticket-back:focus-visible { outline: 3px solid #edac67; outline-offset: 2px; }
+.hero-ticket { position: relative; display: flex; flex-direction: column; overflow: hidden; transform: rotateY(180deg); border-radius: 24px; padding: 0 21px 15px; background: #fcfcf8; color: #28302b; box-shadow: inset 0 0 0 1px #e2e5d6; cursor: pointer; }
+.ticket-shine { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(112deg, transparent 28%, rgba(255,255,255,.58) 44%, transparent 56%); transform: translateX(-110%); animation: ticket-glint 6s ease-in-out infinite; }
+.ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 -21px; padding: 12px 21px; background: #c6d700; color: #25341b; font-weight: 900; font-size: 12px; letter-spacing: .06em; }
+.ticket-top span:last-child { font-size: 10px; letter-spacing: .13em; }
+.ticket-heading { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: #343e31; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.ticket-heading span { color: #7c8575; font-size: 10px; letter-spacing: 0; }
+.ticket-route { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 14px; }
+.ticket-route > div:not(.ticket-route-mark) { display: flex; flex-direction: column; gap: 1px; }
+.ticket-route > div:last-child { text-align: right; }
+.ticket-route strong { font-size: 34px; line-height: 1; letter-spacing: -.04em; }
+.ticket-route > div > span { font-size: 11px; color: #6c7869; font-weight: 700; }
+.ticket-route-mark { display: flex; flex: 1; align-items: center; color: #8ea929; }
+.ticket-route-mark span { font-size: 20px !important; color: #8ea929 !important; }
+.ticket-route-mark i { flex: 1; border-top: 1px dashed #9aa586; }
+.ticket-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.ticket-details div { min-width: 0; border: 1px solid #b3c876; border-radius: 4px; padding: 5px; }
+.ticket-details span, .ticket-bottom span { display: block; color: #76816e; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+.ticket-details b { display: block; margin-top: 2px; font-size: 13px; white-space: nowrap; }
+.ticket-divider { margin: 14px -21px 11px; border-top: 1px dashed #b3bba9; }
+.ticket-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ticket-bottom b { display: block; margin-top: 4px; font-size: 12px; }
+.ticket-barcode { width: 93px; height: 29px; flex: none; background: repeating-linear-gradient(90deg,#30392e 0 2px,transparent 2px 4px,#30392e 4px 5px,transparent 5px 8px,#30392e 8px 11px,transparent 11px 13px); opacity: .8; }
+.ticket-back { margin: auto 0 0 auto; padding: 8px 0 0 8px; border: 0; background: none; color: #647546; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+@keyframes ticket-glint { 0%, 20% { transform: translateX(-110%); } 60%, 100% { transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) { .hero-flip-inner { transition: none; } .ticket-shine { animation: none; } }
+.hero-plane.is-talking { animation: hero-jump .45s ease; }
+@media (max-width: 350px) { .living-hero .hero-title { font-size: 25px; } }
+@media (prefers-reduced-motion: reduce) { .hero-plane.is-talking { animation: none; } }
+/* 출발지에서 도착지까지의 진행 위치 */
+.hero-route-line { left: 22%; right: 22%; bottom: 31px; height: 2px; border: 0; background: rgba(255,255,255,.48); border-radius: 4px; }
+.hero-route-line::before, .hero-route-line::after { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; border: 2px solid #fff; border-radius: 50%; background: #7795a2; transform: translate(-50%, -50%); }
+.hero-route-line::before { left: 0; }
+.hero-route-line::after { left: 100%; }
+.hero-route-progress { position: absolute; left: 0; top: 0; height: 100%; background: #fff4d7; border-radius: inherit; }
+.hero-route-dot { position: absolute; top: 50%; z-index: 1; width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; background: #f19a86; box-shadow: 0 0 0 4px rgba(255,255,255,.25); transform: translate(-50%, -50%); }
+.hero-plane-position { width: 44%; max-width: 190px; bottom: 43px; transform: translateX(-50%); }
+.hero-bubble { text-shadow: none; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); border-radius: 12px; padding: 7px 10px; }
+.hero-bubble::after { content: ''; position: absolute; left: 50%; top: 100%; border: 5px solid transparent; border-top-color: #fffdf6; transform: translateX(-50%); }
+.ticket-logo { display: block; width: 96px; height: 27px; object-fit: contain; object-position: left center; }
+/* 도시 이름의 실제 너비에 맞춰 항로를 늘리고 줄인다. */
+.hero-route { gap: 10px; }
+.hero-route > span { flex: none; white-space: nowrap; }
+.hero-route-line { position: relative; left: auto; right: auto; bottom: auto; flex: 1 1 0; min-width: 0; }
+.hero-plane-position { bottom: 12px; width: clamp(110px, 40vw, 190px); }
+@media (max-width: 360px) {
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .hero-route { left: 0; right: 0; gap: 7px; font-size: 9px; letter-spacing: .08em; }
+  .living-hero .hero-dday .num { font-size: 40px; }
+  .ticket-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ticket-bottom { flex-wrap: wrap; }
+}
+.ticket-passenger { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ticket-passenger b { font-size: 15px; }
+.ticket-portrait { flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 50%; background: #e7f2f1; border: 1px solid #d5e5dc; }
+.ticket-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); transform-origin: center 29%; }
