@@ -3,11 +3,13 @@ import { placeMap } from '../data/places';
 import type { Day, Place } from '../data/types';
 import type { Photo } from './photos';
 import type { Expense } from './settle';
+import type { PhotoLike } from './photoLikes';
 
 export type RecapSlide =
   | { type: 'intro' | 'end' }
   | { type: 'day'; day: Day; places: Place[] }
   | { type: 'photo'; day: Day; photo: Photo }
+  | { type: 'favorite'; photo: Photo; count: number; commentCount: number }
   | { type: 'expenses'; yen: number; won: number; pending: boolean };
 
 /** The flight's schedule is Japan local time, regardless of the device time zone. */
@@ -35,7 +37,7 @@ function photosForDay(photos: Photo[], day: Day): Photo[] {
   return selected.sort((a, b) => (a.takenAt ?? a.createdAt).localeCompare(b.takenAt ?? b.createdAt) || a.id.localeCompare(b.id));
 }
 
-export function makeRecap(photos: Photo[], expenses: Expense[], pending: boolean): RecapSlide[] {
+export function makeRecap(photos: Photo[], expenses: Expense[], pending: boolean, reactions: PhotoLike[] = []): RecapSlide[] {
   const slides: RecapSlide[] = [{ type: 'intro' }];
   for (const day of trip.days) {
     const seen = new Set<string>();
@@ -48,6 +50,11 @@ export function makeRecap(photos: Photo[], expenses: Expense[], pending: boolean
     slides.push({ type: 'day', day, places });
     for (const photo of photosForDay(photos, day)) slides.push({ type: 'photo', day, photo });
   }
+  const ranked = reactions.filter((r) => r.count + (r.commentCount ?? 0) > 0 && photos.some((p) => p.id === r.photoId))
+    .sort((a, b) => (b.count + (b.commentCount ?? 0)) - (a.count + (a.commentCount ?? 0)) || a.photoId.localeCompare(b.photoId));
+  const winner = ranked[0];
+  const favorite = winner && photos.find((p) => p.id === winner.photoId);
+  if (winner && favorite) slides.push({ type: 'favorite', photo: favorite, count: winner.count, commentCount: winner.commentCount ?? 0 });
   if (expenses.length) slides.push({ type: 'expenses', yen: expenses.filter((e) => e.currency === 'JPY').reduce((n, e) => n + e.amount, 0), won: expenses.filter((e) => e.currency === 'KRW').reduce((n, e) => n + e.amount, 0), pending });
   slides.push({ type: 'end' });
   return slides;

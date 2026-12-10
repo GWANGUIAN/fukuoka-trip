@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Download, ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Heart, ImagePlus, RotateCcw, Trash2, X } from 'lucide-react';
 import { PhotoEditor, GoogleName } from './PhotoEditor';
 import { trip } from '../../data/trip';
 import { placeMap } from '../../data/places';
 import { shortName, useAuth } from '../../lib/api';
 import { deletePhoto, dismissFailed, downloadUrl, retryFailed, useUploadJobs, type Photo, type UploadContext } from '../../lib/photos';
+import { usePhotoLikes } from '../../lib/photoLikes';
+import { PhotoComments } from './PhotoComments';
 
 /** 사진 올리기 버튼 (숨긴 file input) */
 export function UploadButton({ ctx, label = '사진 올리기', className = 'btn primary big' }: { ctx?: UploadContext; label?: string; className?: string }) {
@@ -83,6 +85,7 @@ const fmtTaken = (s: string | null) => {
 /** 전체 화면 보기 · 스와이프 · 원본 다운로드 · 내 사진 삭제 */
 export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: number; onClose: () => void }) {
   const auth = useAuth();
+  const reactions = usePhotoLikes();
   const [i, setI] = useState(index);
   const [editing, setEditing] = useState(false);
   const touch = useRef<number | null>(null);
@@ -91,6 +94,7 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowLeft') setI((x) => Math.max(0, x - 1));
       if (e.key === 'ArrowRight') setI((x) => Math.min(photos.length - 1, x + 1));
     };
@@ -110,42 +114,36 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
   if (!p) return null;
   const place = p.placeId ? placeMap[p.placeId] : undefined;
   const title = itemTitle(p);
+  const reaction = reactions.likes?.find((item) => item.photoId === p.id);
 
   return createPortal(
-    <div
-      className="lightbox"
-      data-no-ptr
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
+    <div className="lightbox" data-no-ptr>
+      <div className="lb-content">
+      <div className="lb-top">
+        <div className="lb-profile"><span className="lb-avatar" aria-hidden="true">{shortName(p.member).slice(0, 1)}</span><span><b>{shortName(p.member)}</b><small>{p.locationName || place?.name || '우리의 여행'} · {i + 1} / {photos.length}</small></span></div>
+        <button className="lb-close" onClick={onClose} aria-label="닫기"><X size={22} /></button>
+      </div>
+      <div className="lb-img" onTouchStart={(e) => (touch.current = e.touches[0].clientX)} onTouchEnd={(e) => {
         if (touch.current === null) return;
         const dx = e.changedTouches[0].clientX - touch.current;
         touch.current = null;
         if (dx > 50) setI((x) => Math.max(0, x - 1));
         if (dx < -50) setI((x) => Math.min(photos.length - 1, x + 1));
-      }}
-    >
-      <div className="lb-top">
-        <span className="xs">{i + 1} / {photos.length}</span>
-        <button className="icon-btn dark" onClick={onClose} aria-label="닫기"><X size={18} /></button>
-      </div>
-      <div className="lb-img">
-        <img key={p.id} src={p.thumbUrl} alt="" />
+      }}>
+        <img key={p.id} src={p.thumbUrl} alt={p.caption || '여행 사진'} />
         {i > 0 && <button className="lb-nav left" onClick={() => setI(i - 1)} aria-label="이전"><ChevronLeft size={22} /></button>}
         {i < photos.length - 1 && <button className="lb-nav right" onClick={() => setI(i + 1)} aria-label="다음"><ChevronRight size={22} /></button>}
       </div>
-      <div className="lb-info">
-        <div className="small">
-          <b>{shortName(p.member)}</b> · {fmtTaken(p.takenAt)}
-          {(title || place || p.locationName || p.googlePlaceId) && <div className="xs" style={{ opacity: 0.75 }}>{[p.day ? `DAY ${p.day}` : '', title, p.locationName || place?.name].filter(Boolean).join(' · ')} {p.googlePlaceId && <GoogleName id={p.googlePlaceId} />}</div>}
-          {p.caption && <div>{p.caption}</div>}
-          {!!p.tags?.length && <div>{p.tags.map(t => `#${t}`).join(' ')}</div>}
-        </div>
-        <div className="row">
-          <a className="btn" href={downloadUrl(p)} target="_blank" rel="noreferrer"><Download size={14} /> 원본</a>
-          {auth?.member === p.member && <button className="btn" onClick={() => setEditing(true)}>기록 수정</button>}
+      <div className="lb-details">
+        <div className="lb-actions">
+          <button className={`lb-action lb-like${reaction?.liked ? ' is-liked' : ''}`} disabled={!reactions.likes || reactions.busy} aria-pressed={!!reaction?.liked} aria-label={`좋아요 ${reaction?.count ?? 0}개${reaction?.liked ? ', 취소' : ', 누르기'}`} onClick={() => void reactions.toggle(p.id)}>
+            <Heart size={25} fill={reaction?.liked ? 'currentColor' : 'none'} /> <span>{reaction?.count ?? 0}</span>
+          </button>
+          <div className="lb-tools"><a className="lb-action" href={downloadUrl(p)} target="_blank" rel="noreferrer"><Download size={17} /> 원본</a>
+          {auth?.member === p.member && <button className="lb-action" onClick={() => setEditing(true)}>수정</button>}
           {auth?.member === p.member && (
             <button
-              className="btn"
+              className="lb-action"
               onClick={async () => {
                 if (!confirm('이 사진을 지울까요? 3명 모두에게서 사라져요.')) return;
                 try {
@@ -156,10 +154,14 @@ export function Lightbox({ photos, index, onClose }: { photos: Photo[]; index: n
                 }
               }}
             >
-              <Trash2 size={14} /> 삭제
+              <Trash2 size={16} /> 삭제
             </button>
           )}
+          </div>
         </div>
+        <div className="lb-caption">{p.caption && <p><b>{shortName(p.member)}</b> {p.caption}</p>}{!!p.tags?.length && <p className="lb-tags">{p.tags.map(t => `#${t}`).join(' ')}</p>}<p className="lb-meta">{[fmtTaken(p.takenAt), p.day ? `DAY ${p.day}` : '', title, p.locationName || place?.name].filter(Boolean).join(' · ')} {p.googlePlaceId && <GoogleName id={p.googlePlaceId} />}</p>{reactions.error && <p className="lb-like-error" role="status">{reactions.error}</p>}</div>
+        <PhotoComments key={p.id} photoId={p.id} />
+      </div>
       </div>
       {editing && <PhotoEditor photo={p} onClose={() => setEditing(false)} />}
     </div>,

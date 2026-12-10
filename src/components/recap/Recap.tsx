@@ -6,6 +6,7 @@ import { apiFetch } from '../../lib/api';
 import { usePhotos, type Photo } from '../../lib/photos';
 import { useWallet } from '../../lib/wallet';
 import { makeRecap, recapOpensAt, type RecapSlide } from '../../lib/recap';
+import { fetchPhotoLikes, type PhotoLike } from '../../lib/photoLikes';
 import { trip } from '../../data/trip';
 import type { Place } from '../../data/types';
 import sky from '../../assets/hero/fukuoka-sky.webp';
@@ -71,21 +72,26 @@ function RecapLoader() {
   cacheRef.current = cachedPhotos;
   const wallet = useWallet(true);
   const [photos, setPhotos] = useState<Photo[] | null>(null);
+  const [reactions, setReactions] = useState<PhotoLike[]>([]);
   const [photoDone, setPhotoDone] = useState(false);
   const [photoError, setPhotoError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     setPhotoDone(false);
-    apiFetch<{ photos: Photo[] }>('/photos').then((result) => {
-      if (active) { setPhotos(result.photos); setPhotoError(false); }
-    }).catch(() => { if (active) { setPhotos(cacheRef.current); setPhotoError(true); } }).finally(() => { if (active) setPhotoDone(true); });
+    Promise.allSettled([apiFetch<{ photos: Photo[] }>('/photos'), fetchPhotoLikes()]).then(([photoResult, reactionResult]) => {
+      if (!active) return;
+      setPhotos(photoResult.status === 'fulfilled' ? photoResult.value.photos : cacheRef.current);
+      setReactions(reactionResult.status === 'fulfilled' ? reactionResult.value : []);
+      setPhotoError(photoResult.status === 'rejected' || reactionResult.status === 'rejected');
+      setPhotoDone(true);
+    });
     return () => { active = false; };
     // Snapshot the available cache at the start of each request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt]);
   if (!photoDone || !wallet.ready) return <div className="recap-loading"><span className="spinner" /> 여행의 순간을 모으고 있어요</div>;
-  return <RecapPlayer key={attempt} initialSlides={makeRecap(photos ?? [], wallet.expenses, wallet.pending > 0)}
+  return <RecapPlayer key={attempt} initialSlides={makeRecap(photos ?? [], wallet.expenses, wallet.pending > 0, reactions)}
     incomplete={photoError || !!wallet.error} pending={wallet.pending > 0} onRetry={() => { void wallet.reload().then(() => setAttempt((n) => n + 1)); }} />;
 }
 
@@ -112,7 +118,7 @@ function RecapPlayer({ initialSlides, incomplete: initialIncomplete, pending: in
   const [broken, setBroken] = useState<string[]>([]);
   const slide = slides[index];
   useEffect(() => {
-    if (slide.type === 'photo' && broken.includes(slide.photo.id)) { setIndex((i) => Math.min(i + 1, slides.length - 1)); setElapsed(0); }
+    if ((slide.type === 'photo' || slide.type === 'favorite') && broken.includes(slide.photo.id)) { setIndex((i) => Math.min(i + 1, slides.length - 1)); setElapsed(0); }
   }, [slide, broken, slides.length]);
   useEffect(() => {
     const change = () => setHidden(document.hidden);
@@ -151,6 +157,7 @@ function RecapPlayer({ initialSlides, incomplete: initialIncomplete, pending: in
       {slide.type === 'intro' && <><img className="recap-cover" src={sky} alt="" /><div className="recap-shade" /><div className="recap-intro"><span>{trip.startDate.slice(0, 4)} · FUKUOKA</span><h1>우리의 여행,<br /><em>다시 여기서.</em></h1><p>함께 걷고 웃었던 순간을<br />천천히 다시 만나볼까요?</p><div className="recap-members">{trip.members.join(' · ')}</div></div></>}
       {slide.type === 'day' && <div className="recap-day"><span className="recap-eyebrow">CHAPTER 0{slide.day.day} / {slide.day.date.replace(/-/g, '.')}</span><h2>{slide.day.title}</h2><p>{slide.day.theme}</p><RouteArt places={slide.places} /><div className="recap-places">{slide.places.slice(0, 5).map((p) => p.name).join('  ·  ')}</div></div>}
       {slide.type === 'photo' && <><div className="recap-photo-bg" />{!broken.includes(slide.photo.id) && <img className="recap-photo" src={slide.photo.thumbUrl} alt={slide.photo.caption || `${slide.day.day}일차 여행 사진`} onError={() => { setBroken((items) => [...items, slide.photo.id]); move(1); }} />}<div className="recap-photo-copy"><span>DAY 0{slide.day.day} · OUR MOMENTS</span><h2>{slide.photo.caption || slide.photo.locationName || '그날의 한 장면'}</h2><p>{slide.photo.takenAt?.slice(0, 10).replace(/-/g, '.') || slide.day.date.replace(/-/g, '.')}</p></div></>}
+      {slide.type === 'favorite' && <><div className="recap-photo-bg" />{!broken.includes(slide.photo.id) && <img className="recap-photo" src={slide.photo.thumbUrl} alt={slide.photo.caption || '가장 많은 반응을 받은 사진'} onError={() => { setBroken((items) => [...items, slide.photo.id]); move(1); }} />}<div className="recap-photo-copy"><span>OUR FAVORITE MOMENT</span><h2>우리의 마음이<br />모인 순간</h2><p>좋아요 {slide.count} · 댓글 {slide.commentCount}</p>{slide.photo.caption && <p>{slide.photo.caption}</p>}</div></>}
       {slide.type === 'expenses' && <div className="recap-spend"><span className="recap-eyebrow">THE JOURNEY IN NUMBERS</span><h2>함께 만든<br />여행의 기록</h2><p>사전 정산을 포함한 전체 지출</p><div className="recap-money"><div><small>JAPANESE YEN</small><strong>¥{slide.yen.toLocaleString('ja-JP')}</strong></div><div><small>KOREAN WON</small><strong>₩{slide.won.toLocaleString('ko-KR')}</strong></div></div>{slide.pending && <p className="recap-pending">이 기기의 동기화 대기 지출이 포함되어 있어요.</p>}</div>}
       {slide.type === 'end' && <div className="recap-end"><Sparkles size={36} /><span>UNTIL OUR NEXT JOURNEY</span><h2>함께여서<br />더 특별했어.</h2><p>우리의 후쿠오카, 오래 기억하자.</p><button onClick={restart}><RotateCcw size={16} /> 다시 보기</button></div>}
     </div>

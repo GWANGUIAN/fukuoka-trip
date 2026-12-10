@@ -7,6 +7,7 @@ import { HttpError, corsHeaders, json, withCors, type Env } from './http';
 import { deletePhoto, listPhotos, serveImage, updatePhoto, uploadPhoto } from './photos';
 import { pushKey, runCron, subscribe, testPush, unsubscribe } from './notify';
 import { earnStamp, listStamps } from './stamps';
+import { createPhotoComment, deletePhotoComment, listPhotoComments, listPhotoLikes, setPhotoLike } from './likes';
 
 async function route(req: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(req.url);
@@ -25,6 +26,16 @@ async function route(req: Request, env: Env): Promise<Response> {
   if (m === 'GET' && seg[0] === 'img' && seg.length === 3) return serveImage(req, env, seg[1], seg[2]);
 
   const member = await requireMember(req, env);
+
+  if (m === 'GET' && pathname === '/photo-likes') return listPhotoLikes(env, member);
+  if (seg[0] === 'photos' && seg.length === 3 && seg[2] === 'like' && (m === 'PUT' || m === 'DELETE')) {
+    return setPhotoLike(env, seg[1], member, m === 'PUT');
+  }
+  if (seg[0] === 'photos' && seg[2] === 'comments') {
+    if (seg.length === 3 && m === 'GET') return listPhotoComments(env, seg[1]);
+    if (seg.length === 3 && m === 'POST') return createPhotoComment(req, env, seg[1], member);
+    if (seg.length === 4 && m === 'DELETE') return deletePhotoComment(env, seg[1], seg[3], member);
+  }
 
   if (m === 'GET' && pathname === '/me') return json({ member });
   if (m === 'GET' && pathname === '/flight-booking') return json({ reference: env.FLIGHT_BOOKING_REFERENCE ?? null }, 200, { 'Cache-Control': 'private, no-store' });
