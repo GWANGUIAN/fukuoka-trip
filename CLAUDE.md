@@ -31,6 +31,8 @@ src/
   lib/
     date.ts        parseDate·daysUntil·ddayLabel·formatDate·weekday·tripPhase(before/during/after)·timeToMinutes
     maps.ts        구글맵 URL 생성(placeUrl·directionsUrl·legUrl·routeUrl), MAPS_KEY·MAP_ID(env)
+    placeUrl.ts    placeUrl 본체 (env를 안 써서 vite.config.ts에서도 import 가능)
+    calendar.ts    일정 → 구글 캘린더 링크·.ics (시간 규칙: "오후" 13–17시, "밤" 19–22시, 종료 = 제목의 ~HH:MM → 다음 일정(3시간 이내) → 1시간). vite 플러그인이 `dist/ics/<일정id>.ics` 생성 → 개발 서버엔 없음
     geo.ts         distanceM(하버사인), estimateLeg(직선×1.3, 도보 75m/분, 2.5km 초과 → '지하철·택시 권장')
     labels.ts      STATUS/CATEGORY/AREA 라벨, DAY_COLOR(css var)·DAY_HEX(지도용)
     storage.ts     useLocalStorage (체크 상태·환율 등 기기별 저장)
@@ -76,8 +78,8 @@ android/           Capacitor 생성 프로젝트(커밋됨)
 
 ## 화면별 기능
 - **홈**: 히어로(D-day / 여행 중엔 DAY N / 끝!), 여행 중 "오늘 일정" 카드(남은 시간 비 소식), 일자별 카드(날씨 칩 최고/최저), 항공편, 숙소 카드(상태·details·notes·지도 버튼), 다가오는 할 일, `pending` 일정만 모은 "아직 조율 중"(없으면 숨김), 마지막 업데이트.
-- **일정**: DAY 탭(`?day=N`, 여행 당일엔 오늘 자동 선택), 날씨·옷차림 줄, 타임라인, 직전 일정 마지막 장소 → 이번 첫 장소 이동, 장소 간 이동, 대안 접기, 워크인 후보, 현재 시각 하이라이트(1분 갱신, 진입 시 현재 일정으로 스크롤), 영업 배지(당일 = 지금 기준 live, 그 외 = 일정 HH:MM 기준 plan), 로그인 시 일정별 사진 줄·업로드, 제외 목록.
-- **함께**: 초대 코드 + 멤버 선택 로그인(AuthGate). 앨범(모아보기 = 일자별 3열 갤러리·촬영 시각 순·전체 이어 넘기기 / 일정별 그리드, 보기 방식 `fk-album-view` 저장, 올린 사람 필터, 라이트박스 스와이프·원본·내 사진 삭제) / 지갑(표시 통화 ₩/¥, 3인 공통 환율 `settings.rate`, 총비용·인당, 송금 목록 100원 반올림, 분류별, 일자별 목록). 사전 정산분(`settled=1`, category `prepaid` — 항공·호텔)은 총비용에만 포함, 수정·삭제 불가. 장소 상세 "지출 추가" → `/together?tab=wallet&add=<placeId>&day=N`.
+- **일정**: DAY 탭(`?day=N`, 여행 당일엔 오늘 자동 선택), 날씨·옷차림 줄, 타임라인, 직전 일정 마지막 장소 → 이번 첫 장소 이동, 장소 간 이동, 대안 접기, 워크인 후보, 현재 시각 하이라이트(1분 갱신, 진입 시 현재 일정으로 스크롤), 영업 배지(당일 = 지금 기준 live, 그 외 = 일정 HH:MM 기준 plan), 일정별 "캘린더에 추가"(CalendarButton: Google 캘린더 / .ics, APK에선 Google만), 로그인 시 일정별 사진 줄·업로드, 제외 목록.
+- **함께**: 초대 코드 + 멤버 선택 로그인(AuthGate). 앨범(모아보기 = 일자별 3열 갤러리·촬영 시각 순·전체 이어 넘기기 / 일정별 그리드, 보기 방식 `fk-album-view` 저장, 올린 사람 필터, 라이트박스 스와이프·원본·내 사진 삭제) / 지갑(표시 통화 ₩/¥, 3인 공통 환율 `settings.rate`, 총비용·인당, 송금 목록 100원 반올림, 내가 보낼 줄에 카카오페이 공식 버튼(`public/kakaopay/`, 변형 금지) → 금액 복사 + `kakaopay://money/to/bank?amount=` (받는 계좌는 카카오페이에서 입력, 휴대폰만. 송금 API는 사업자 전용이라 안 씀), 분류별, 일자별 목록). 사전 정산분(`settled=1`, category `prepaid` — 항공·호텔)은 총비용에만 포함, 수정·삭제 불가. 장소 상세 "지출 추가" → `/together?tab=wallet&add=<placeId>&day=N`.
 - **지도**: 날짜 필터, 일자 색 번호 핀(AdvancedMarker)·폴리라인, fitBounds, 권역별 목록, 바텀시트. API 키 없으면 목록+외부 링크로 fallback.
 - **체크**: 푸시 알림 켜기 카드(PushCard: 켜기·테스트·끄기, 아이폰 비설치·APK·차단 안내), 예약 오픈 D-day + 🔔 남은 알림 시각, risks, packing 체크(localStorage).
 - **날씨**(`/info/weather`, 정보 탭 맨 위 카드): JMA 특보 배너(후쿠오카시 4013000, 경보=빨강·주의보=노랑) · 지금(체감·습도·바람·옷차림) · 24시간 가로 스트립 · 7일(최저~최고 막대, 여행일 D 태그) · 여행 3일(7일 밖이면) · 최근 지진(후쿠오카현 체감). 여행 당일 일정 탭 날씨 줄 아래 특보 배지.

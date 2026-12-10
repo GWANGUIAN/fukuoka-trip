@@ -10,6 +10,7 @@ import { useLocalStorage } from '../../lib/storage';
 import { EXPENSE_CATEGORY_LABEL, money, rawMoney, summarize, toKrw, type Currency, type Expense } from '../../lib/settle';
 import { useWallet } from '../../lib/wallet';
 import { ExpenseForm, newExpense } from './ExpenseForm';
+import { KakaoPayButton } from './KakaoPayButton';
 
 export function Wallet() {
   const auth = useAuth()!;
@@ -127,11 +128,14 @@ export function Wallet() {
           <div className="row small muted"><CheckCircle2 size={16} color="var(--st-confirmed)" /> 서로 보낼 돈이 없어요</div>
         ) : (
           s.transfers.map((t) => (
-            <div key={`${t.from}-${t.to}`} className="row small transfer">
-              <b>{shortName(t.from)}</b>
-              <ArrowRight size={14} className="faint" />
-              <b>{shortName(t.to)}</b>
-              <span style={{ marginLeft: 'auto', fontWeight: 800 }}>{fmt(t.krw)}</span>
+            <div key={`${t.from}-${t.to}`} className="transfer">
+              <div className="row small">
+                <b>{shortName(t.from)}</b>
+                <ArrowRight size={14} className="faint" />
+                <b>{shortName(t.to)}</b>
+                <span style={{ marginLeft: 'auto', fontWeight: 800 }}>{fmt(t.krw)}</span>
+              </div>
+              {t.from === auth.member && <KakaoPayButton krw={t.krw} />}
             </div>
           ))
         )}

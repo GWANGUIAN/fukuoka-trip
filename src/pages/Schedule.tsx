@@ -14,6 +14,7 @@ import { DayWeatherLine } from '../components/Weather';
 import { useWeather } from '../lib/weather';
 import { hasWarning, useWeatherAlerts } from '../lib/live';
 import { ItemPhotos } from '../components/album/ItemPhotos';
+import { CalendarButton } from '../components/CalendarButton';
 
 function nowItemId(items: ScheduleItem[]): string | null {
   const d = currentTime();
@@ -42,7 +43,10 @@ function TimelineItem({ item, day, isNow, color, prev, next, at }: { item: Sched
         <div className="tl-card">
           <div className="tl-title">
             <h3>{item.title}</h3>
-            <StatusBadge status={item.status} />
+            <div className="tl-actions">
+              <StatusBadge status={item.status} />
+              <CalendarButton day={day} item={item} />
+            </div>
           </div>
           {item.note && <div className="tl-note">{item.note}</div>}
           {prev && mains[0] && (

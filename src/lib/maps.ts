@@ -1,14 +1,7 @@
 import type { Place } from '../data/types';
+import { placeQuery as query } from './placeUrl';
 
-function query(p: Place) {
-  if (p.address) return encodeURIComponent(p.address);
-  return encodeURIComponent(p.nameJa ? `${p.nameJa} 福岡` : `${p.name} 후쿠오카`);
-}
-
-/** 구글맵에서 장소 열기 */
-export function placeUrl(p: Place): string {
-  return p.mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${query(p)}`;
-}
+export { placeUrl } from './placeUrl';
 
 /** 현재 위치 → 장소 길찾기 (대중교통/도보) */
 export function directionsUrl(p: Place, mode: 'transit' | 'walking' = 'transit'): string {

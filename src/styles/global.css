@@ -324,6 +324,15 @@ h1, h2, h3, p { margin: 0; }
 .expense-row { width: 100%; text-align: left; }
 .expense-row:disabled { cursor: default; color: inherit; }
 .transfer { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+.kpay-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.kpay-btn { display: block; line-height: 0; }
+.kpay-btn:active { transform: scale(0.97); }
+
+/* ───── 캘린더에 추가 ───── */
+.tl-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.cal-btn { width: 28px; height: 28px; margin: -4px -4px -4px 0; }
+.cal-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-weight: 650; font-size: 14px; }
+.cal-option img, .cal-option svg { width: 28px; height: 28px; flex: none; }
 
 /* ───── 앨범 ───── */
 .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }

@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { trip } from './src/data/trip';
+import { calendarEvent, icsText } from './src/lib/calendar';
 
 const APP_NAME = '지연이와 아이들의 후쿠오카 여행';
 
@@ -19,11 +20,26 @@ function notifyJson(): Plugin {
   };
 }
 
+/** 일정별 캘린더 파일 ics/<일정id>.ics */
+function calendarFiles(): Plugin {
+  return {
+    name: 'calendar-files',
+    generateBundle() {
+      for (const day of trip.days) {
+        for (const item of day.items) {
+          this.emitFile({ type: 'asset', fileName: `ics/${item.id}.ics`, source: icsText(calendarEvent(day, item)) });
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
   base: '/fukuoka-trip/',
   plugins: [
     react(),
     notifyJson(),
+    calendarFiles(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'og-image.png'],
@@ -44,8 +60,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,ico,svg}', 'whisky/*.webp', 'conbini/*.webp'],
+        globPatterns: ['**/*.{js,css,html,png,ico,svg}', 'whisky/*.webp', 'conbini/*.webp', 'ics/*.ics'],
         navigateFallback: 'index.html',
+        // .ics는 앱 화면이 아니라 파일 그대로 열어야 한다
+        navigateFallbackDenylist: [/\.ics$/],
         // 여행지 사진은 용량이 커서 프리캐시 대신 본 만큼만 캐시
         runtimeCaching: [
           {
