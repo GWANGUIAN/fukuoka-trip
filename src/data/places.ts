@@ -196,7 +196,8 @@ export const places: Place[] = [
     lng: 130.3989,
     hours: '10:00–20:00',
     openHours: [{ days: [0, 1, 2, 3, 4, 5, 6], ranges: [['10:00', '20:00']] }],
-    memo: '면세 일괄 쇼핑(7F) · 신관 7F 면세카운터에서 여권 제시 → 5% 게스트카드. 불가리(신관 1F)·까르띠에·셀린느·꼼데가르송',
+    memo: '면세 일괄 쇼핑(7F) · 신관 7F 면세카운터에서 여권 제시 → 5% 게스트카드. 불가리(신관 1F)·까르띠에(신관 1F)·셀린느(신관 2F)·꼼데가르송(신관 3F / Pocket 본관 1F)',
+    reservation: { required: false, note: '1/23 불가리 14:00 방문예약 확정 · 셀린느 15:00 3명 요청(회신 대기) · 까르띠에·꼼데가르송 워크인' },
     blogs: [
       { title: '후쿠오카 쇼핑리스트 총정리 (브런치)', url: 'https://brunch.co.kr/@ssoxxl/526' },
       { title: '후쿠오카 명품 쇼핑 스트릿 다이묘 (트립스토어)', url: 'https://www.tripstore.kr/blog/%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4-%EC%87%BC%ED%95%91-%EB%AA%85%ED%92%88-%EC%8A%A4%ED%8A%B8%EB%A6%BF-%EB%8B%A4%EC%9D%B4%EB%AC%98' },

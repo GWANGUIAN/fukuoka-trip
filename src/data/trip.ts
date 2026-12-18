@@ -11,7 +11,7 @@ export const trip: Trip = {
   startDate: '2027-01-22',
   endDate: '2027-01-24',
   members: ['조수빈', '이지연', '안광의'],
-  updatedAt: '2026-12-03 19:15',
+  updatedAt: '2026-12-18 20:34',
 
   flights: [
     {
@@ -150,17 +150,18 @@ export const trip: Trip = {
         {
           id: 'd2-taxfree',
           time: '13:00',
-          title: '면세 일괄 쇼핑 (~15:00)',
-          status: 'candidate',
+          title: '면세 일괄 쇼핑 (~16:00)',
+          status: 'booked',
           places: ['iwataya'],
-          note: '귀국 시 입국 관세 예상액은 정보 탭 "입국 관세 계산기"로 확인 (면세 한도 800달러)',
+          note: '매장 방문예약: 불가리(신관 1F) 14:00 확정 · 셀린느(신관 2F) 15:00 3명 요청 — 회신 대기 · 까르띠에(신관 1F)·꼼데가르송(신관 3F / Pocket 본관 1F)은 당일 워크인 · 귀국 시 입국 관세 예상액은 정보 탭 "입국 관세 계산기"로 확인 (면세 한도 800달러)',
         },
         {
           id: 'd2-route',
-          time: '15:30',
+          time: '16:00',
           title: '쇼핑 · 카페 루트 (~19:00)',
           status: 'candidate',
           places: ['montbell', 'kego', 'northface', 'latte-mania', 'onitsuka', 'tenjin-chika', 'donki-tenjin'],
+          note: '케고 신사는 16:30 마감 — 이와타야 끝나고 먼저 들르거나, 빠듯하면 생략',
         },
         {
           id: 'd2-dinner1',
@@ -244,6 +245,7 @@ export const trip: Trip = {
   ],
 
   risks: [
+    '이와타야 셀린느(신관 2F) 1/23 15:00 3명 방문예약은 요청만 제출 — 매장 회신 대기, 확정되면 반영',
     '야구라 카츠동(やぐら): 구글맵상 임시 휴업 표시 — 1월 중순 재개 여부 재확인',
     '1/23 12:00 히키니쿠 토 코메는 기장·대기 기준 시간 — 10분 이상 지각 시 취소라 12:00 전 도착',
     '히키니쿠 토 코메 예약 번호·실결제 영수증·좌석/코스 세부는 아직 미공유 — 받으면 정산·일정에 반영',
