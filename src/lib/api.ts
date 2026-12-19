@@ -22,7 +22,10 @@ export function getAuth(): Auth | null {
 
 function setAuth(a: Auth | null) {
   if (a) localStorage.setItem(AUTH_KEY, JSON.stringify(a));
-  else localStorage.removeItem(AUTH_KEY);
+  else {
+    localStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem('fk-vjw'); // 오프라인용 QR 사본
+  }
   window.dispatchEvent(new Event(AUTH_EVENT));
 }
 
