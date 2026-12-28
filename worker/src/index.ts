@@ -7,6 +7,7 @@ import { getRates } from './rates';
 import { HttpError, corsHeaders, json, withCors, type Env } from './http';
 import { deletePhoto, listPhotos, serveImage, updatePhoto, uploadPhoto } from './photos';
 import { pushKey, runCron, subscribe, testPush, unsubscribe } from './notify';
+import { deleteEsim, getEsim, putEsim } from './esim';
 import { deleteVjw, getVjw, putVjw } from './vjw';
 import { earnStamp, listStamps } from './stamps';
 import { createPhotoComment, deletePhotoComment, listPhotoComments, listPhotoLikes, setPhotoLike } from './likes';
@@ -46,6 +47,12 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (m === 'GET') return getVjw(env, member);
     if (m === 'PUT') return putVjw(req, env, member);
     if (m === 'DELETE') return deleteVjw(env, member);
+  }
+
+  if (pathname === '/esim/me') {
+    if (m === 'GET') return getEsim(env, member);
+    if (m === 'PUT') return putEsim(req, env, member);
+    if (m === 'DELETE') return deleteEsim(env, member);
   }
 
   if (m === 'GET' && pathname === '/me') return json({ member });

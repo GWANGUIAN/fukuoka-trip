@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from './api';
+import { scanQr } from './qr';
 
 export const VJW_URL = 'https://www.vjw.digital.go.jp/';
 
@@ -60,22 +61,7 @@ export function useVjw(member: string) {
 
 /** 스크린샷에서 QR 부분만 여백을 두고 잘라 PNG로 */
 async function cropQr(file: File): Promise<Blob> {
-  const { default: jsQR } = await import('jsqr');
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => {
-    throw new Error('이미지를 열 수 없어요');
-  });
-  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-  const src = document.createElement('canvas');
-  src.width = Math.round(bmp.width * scale);
-  src.height = Math.round(bmp.height * scale);
-  const ctx = src.getContext('2d', { willReadFrequently: true })!;
-  ctx.drawImage(bmp, 0, 0, src.width, src.height);
-  bmp.close();
-
-  const found = jsQR(ctx.getImageData(0, 0, src.width, src.height).data, src.width, src.height);
-  if (!found) throw new Error('QR 코드를 찾지 못했어요. QR이 또렷하게 보이는 캡처를 올려 주세요');
-
-  const l = found.location;
+  const { canvas: src, location: l } = await scanQr(file);
   const corners = [l.topLeftCorner, l.topRightCorner, l.bottomLeftCorner, l.bottomRightCorner];
   const xs = corners.map((p) => p.x);
   const ys = corners.map((p) => p.y);

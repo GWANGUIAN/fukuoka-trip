@@ -60,6 +60,10 @@ export async function readJson<T>(req: Request): Promise<T> {
   }
 }
 
+/** 멤버별 비공개 파일의 R2 키: 멤버 이름의 UTF-8 hex (CLI로 넣을 때 한글 인코딩이 깨지지 않게) */
+export const memberKey = (dir: string, member: string) =>
+  `${dir}/${[...new TextEncoder().encode(member)].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+
 export const nowIso = () => new Date().toISOString();
 
 /** 일본/한국 기준(UTC+9) 날짜 YYYY-MM-DD */

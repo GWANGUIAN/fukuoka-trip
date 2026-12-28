@@ -786,3 +786,43 @@ h1, h2, h3, p { margin: 0; }
 .vjw-delete { border: 0; background: none; color: #666; font-size: 13px; text-decoration: underline; padding: 8px; }
 .vjw-error { margin: 0; color: #c62828; font-size: 13px; text-align: center; }
 .vjw-note { margin: 0; color: #777; font-size: 12px; text-align: center; }
+
+/* ───── 내 여행 eSIM ───── */
+.esim-card { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; }
+.esim-card:focus-visible { outline: 3px solid var(--st-booked); outline-offset: 3px; }
+.esim-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 13px; background: var(--navy-soft); color: var(--navy); }
+.esim-card-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.esim-card-copy b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.esim-card-copy small { font-size: 12px; color: var(--text-2); }
+.esim-card .esim-bar { height: 6px; margin-top: 8px; }
+.esim-sheet .btn.big { min-height: 44px; }
+.esim-period-head { justify-content: space-between; }
+.esim-left { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.esim-left small { font-size: 15px; font-weight: 700; color: var(--text-2); }
+.esim-link { align-self: center; padding: 6px 8px; font-size: 13px; font-weight: 600; color: var(--text-2); text-decoration: underline; }
+.esim-start-edit { display: flex; gap: 8px; }
+.esim-start-edit .field { flex: 1; min-width: 0; }
+.esim-start-edit .btn { flex: none; padding-inline: 16px; }
+.esim-h { font-size: 15px; font-weight: 700; }
+.esim-warn { display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--st-pending-bg); color: var(--text); }
+.esim-warn svg { flex: none; margin-top: 2px; color: var(--st-pending); }
+.esim-steps { margin: 0; padding: 0; list-style: none; counter-reset: esim; display: grid; gap: 10px; font-size: 13.5px; color: var(--text-2); }
+.esim-steps li { position: relative; padding-left: 32px; counter-increment: esim; }
+.esim-steps li::before { content: counter(esim); position: absolute; left: 0; top: 0; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--navy-soft); color: var(--navy); font-size: 12px; font-weight: 800; }
+.esim-steps b { color: var(--text); }
+.esim-fallback summary { padding: 6px 0; font-size: 13px; font-weight: 650; color: var(--text-2); cursor: pointer; }
+.esim-fallback[open] > summary { margin-bottom: 6px; }
+.esim-again > summary { text-align: center; }
+/* 스캔이 잘 되도록 테마와 상관없이 흰 배경 */
+.esim-qr { display: block; width: min(100%, 220px); margin: 0 auto; border-radius: 12px; background: #fff; image-rendering: pixelated; }
+.esim-copy { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.esim-copy > span { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.esim-copy small { font-size: 12px; color: var(--text-3); }
+.esim-copy code { font-size: 13px; overflow-wrap: anywhere; word-break: break-all; }
+.esim-copy .btn { flex: none; background: var(--surface); }
+.esim-code { resize: vertical; word-break: break-all; }
+.esim-days { width: 84px; }
+.esim-ok { display: flex; align-items: center; gap: 4px; color: var(--st-confirmed); font-weight: 650; }
+.esim-error { color: var(--primary); }
+.esim-manage { justify-content: center; }
+.esim-note { text-align: center; }
