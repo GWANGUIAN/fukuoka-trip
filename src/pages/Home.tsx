@@ -15,6 +15,7 @@ import { WeatherArt } from '../components/WeatherArt';
 import { WeatherChip } from '../components/Weather';
 import { LivingHero } from '../components/LivingHero';
 import { VjwEntry } from '../components/Vjw';
+import { EsimEntry } from '../components/Esim';
 import { RecapEntry } from '../components/recap/Recap';
 
 const PICKS = [
@@ -42,6 +43,8 @@ export function Home() {
       <RecapEntry />
 
       <VjwEntry />
+
+      <EsimEntry />
 
       <Link to="/info/weather" state={{ from: 'home' }} className="home-weather" aria-label="후쿠오카 날씨 자세히 보기">
         {currentWeather ? (

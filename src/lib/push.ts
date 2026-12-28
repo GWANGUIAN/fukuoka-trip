@@ -4,7 +4,7 @@ export type PushState = 'loading' | 'unsupported' | 'ios-needs-install' | 'capac
 
 type CapWindow = Window & { Capacitor?: { isNativePlatform?: () => boolean } };
 export const isCapacitor = () => !!(window as CapWindow).Capacitor?.isNativePlatform?.();
-const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isStandalone = () =>
   window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 

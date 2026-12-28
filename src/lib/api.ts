@@ -25,6 +25,7 @@ function setAuth(a: Auth | null) {
   else {
     localStorage.removeItem(AUTH_KEY);
     localStorage.removeItem('fk-vjw'); // 오프라인용 QR 사본
+    localStorage.removeItem('fk-esim'); // 오프라인용 eSIM 사본
   }
   window.dispatchEvent(new Event(AUTH_EVENT));
 }

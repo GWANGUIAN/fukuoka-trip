@@ -1,11 +1,10 @@
-import { HttpError, json, type Env } from './http';
+import { HttpError, json, memberKey, type Env } from './http';
 
 // Visit Japan Web QR. 입국심사용 개인정보라 본인 것만 읽고 쓸 수 있다 (남의 QR을 읽는 경로는 없음).
 const MAX_BYTES = 1024 * 1024;
 const TYPES = ['image/png', 'image/webp', 'image/jpeg'];
 
-/** R2 키: 멤버 이름의 UTF-8 hex (CLI로 넣을 때 한글 인코딩이 깨지지 않게) */
-const keyOf = (member: string) => `vjw/${[...new TextEncoder().encode(member)].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+const keyOf = (member: string) => memberKey('vjw', member);
 
 const reply = (image: string | null) => json({ image }, 200, { 'Cache-Control': 'private, no-store' });
 
