@@ -94,7 +94,8 @@ npx wrangler deploy          # 배포
 ## 배포
 
 - **웹**: `main`에 push → GitHub Actions `Deploy to GitHub Pages` 자동 실행
-- **백엔드**: `cd worker && npx wrangler deploy` (수동, Cloudflare CLI 로그인 필요)
+- **백엔드**: `main`에 `worker/` 또는 백엔드 배포 워크플로 변경을 push하면 GitHub Actions `Deploy Cloudflare Worker`가 타입 검사, 운영 D1 미적용 마이그레이션, Worker 배포를 순서대로 실행합니다. Actions에서 수동 실행할 수도 있습니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`과 `CLOUDFLARE_ACCOUNT_ID`가 필요하며, 토큰에 Workers Scripts Edit 및 D1 Edit 권한을 부여해야 합니다.
+  - 마이그레이션이 실패하면 Worker는 배포되지 않습니다. 마이그레이션은 새 Worker 배포 전에 적용되므로 기존 Worker와도 호환되도록 작성하세요.
 - **안드로이드 APK**: Actions → `Android APK` → *Run workflow* → Releases에 `fukuoka-trip.apk` 업로드
   - 앱은 웹 페이지를 띄우는 구조(Capacitor, `capacitor.config.ts`의 `server.url`)라서 **아이콘/앱 이름을 바꿀 때만** 다시 빌드하면 됩니다.
   - 디버그 서명 APK라 새 버전을 설치할 때 "앱이 설치되지 않음"이 뜨면 기존 앱을 삭제 후 설치하세요.
